@@ -68,3 +68,42 @@
 .end .nx{align-self:flex-start}
 
 @media (prefers-reduced-motion: reduce){.bk{transition:none}}
+
+/* Grafiken nach Canvas „WMEW Grafiken 11.25“ (25.11.2026): Schriftfarben als Klassen.
+   .am Betrag/Name (Text), .nm Beschriftung grau, .lt hellgrau (Nummern), .wh weiß auf Farbe (ohne Lichthof), .bl dunkelblau */
+.fl .am{fill:var(--ink)}
+.fl .lt{fill:#9d9d9c}
+.fl .bl{fill:#005b94}
+.fl text.wh{fill:#fff;stroke:none}
+.fl .gl,.fl .nl{fill:none}
+.fl text.in{stroke:none}
+
+/* money/: Blöcke mit Beträgen (Grafik 44/45, 25.11.2026). Fläche ≈ Anteil, keine Prozentzahlen. */
+.mblk{display:flex;flex-direction:column;gap:6px;margin:0}
+.mblk .b{border-radius:18px;padding:14px 16px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;color:var(--ink);min-width:0}
+.mblk .l{font-size:13px;line-height:1.25;letter-spacing:.04em;text-transform:uppercase}
+.mblk .v{line-height:.95;letter-spacing:-.01em;white-space:nowrap}
+.mblk .con{background:#bad150;height:210px}.mblk .con .v{font-size:46px}
+.mblk .row{display:flex;gap:6px;height:196px}
+.mblk .call{background:#005b94;color:#fff;flex:0 0 57%}.mblk .call .v{font-size:32px}
+.mblk .side{flex:1 1 auto;display:flex;flex-direction:column;gap:6px;min-width:0}
+.mblk .fel{background:#cfcfce;height:101px}
+.mblk .bio{background:#ec6a61;flex:1 1 auto}
+.mblk .fel,.mblk .bio{padding:10px 12px}
+.mblk .fel .v,.mblk .bio .v{font-size:20px}
+.mblk .fel .l,.mblk .bio .l{font-size:12px}
+.mtot{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--ink);padding-top:10px;margin:18px 0 0}
+.mtot .l{font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+.mtot .v{font-size:18px}
+.mblk+.mtot+.flow{margin-top:56px}
+@media (min-width:900px){
+  .mblk{flex-direction:row;height:440px}
+  .mblk .con{flex:0 0 64%;height:auto;border-radius:20px;padding:20px}.mblk .con .v{font-size:64px}
+  .mblk .row{flex:1 1 auto;flex-direction:column;height:auto}
+  .mblk .call{flex:0 0 269px;border-radius:20px}.mblk .call .v{font-size:40px}
+  .mblk .fel{height:86px;border-radius:20px}
+  .mblk .bio{border-radius:20px}
+  .mblk .fel .v,.mblk .bio .v{font-size:28px}
+  .mblk .l,.mtot .l{font-size:15px}.mblk .fel .l,.mblk .bio .l{font-size:13px}
+  .mblk+.mtot+.flow{margin-top:72px}
+}

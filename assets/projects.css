@@ -68,3 +68,13 @@
 @media (max-width:899px){.end:not(:has(details)){flex-direction:row;justify-content:space-between;gap:16px}}
 
 @media (prefers-reduced-motion: reduce){.tw .slab .fl,.tw .slab .fr,.tw .slab .ft,.tw .slab .pl,.tw .slab .ld{transition:none}}
+
+/* Turm als Kästchen (25.11.2026, Grafik 42/43): ein Kästchen pro Projekt/Konsortium, Höhe = Betrag */
+.tw .bx{fill:#cfcfce;transition:fill 160ms cubic-bezier(.4,0,.2,1)}
+.tw:not(.call) .bx.p{fill:var(--navy,#005b94)}
+.tw.call .bx.c{fill:#bad150}
+.tw .lt{fill:#9d9d9c}
+.tw .blk .pl,.tw .blk .tx{fill:var(--mute)}
+.tw .slab:hover .bx,.tw .slab:focus-visible .bx{fill:#003f66}
+.tw.call .slab:hover .bx.p,.tw.call .slab:focus-visible .bx.p{fill:var(--navy,#005b94)}
+@media (prefers-reduced-motion: reduce){.tw .bx{transition:none}}

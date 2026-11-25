@@ -21,7 +21,7 @@
 .map .bt{fill:var(--ink);letter-spacing:.03em}
 .map .bs{fill:var(--mute)}
 .map .num{fill:var(--ink)}
-.map .nt{fill:var(--paper);text-anchor:middle}
+.map .nt{fill:var(--light);text-anchor:middle} /* 25.11.: Kästchen und schwarze Nummernkreise weg, Nummer hellgrau davor (Grafik 02/04) */
 .map .out{fill:none;stroke:var(--ink);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
 /* Schriftgrößen: sub.css, .tx-s (01.11.2026) */
 .vmap figcaption{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:max(9.5px,calc(9.5*var(--u)));text-transform:uppercase;letter-spacing:.03em;color:var(--mute);line-height:1.3}
@@ -62,3 +62,5 @@
 @media (min-width:900px){.who p{font-size:max(15px,calc(17*var(--u)))}}
 .who .wn{display:block;margin-bottom:4px;font-size:max(9.5px,calc(11*var(--u)));text-transform:uppercase;letter-spacing:.03em;color:var(--mute)}
 .side .xr .bk{display:block}
+/* 25.11.2026: ohne Kästchen bekommt die Schrift im Plan einen weißen Lichthof, damit Linien sie nicht durchkreuzen */
+.map .bt,.map .bs,.map .nt,.map .rn{paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}

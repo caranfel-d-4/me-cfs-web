@@ -252,5 +252,3 @@ html,body{overflow-x:clip}
 }
 
 /* biobank/ Discover-Me-Vergleich als Kreise wie die Jury-Punkte (25.11.2026): Fläche = Betrag */
-.fl .dm-f{fill:#005b94}
-.fl .dm-o{fill:none;stroke:#005b94;stroke-width:1.5}
