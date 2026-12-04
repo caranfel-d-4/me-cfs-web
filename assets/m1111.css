@@ -3,9 +3,9 @@
 @font-face{font-family:"Source Sans 3";src:url(fonts/source-sans-3-600.woff2) format("woff2");font-weight:600;font-display:swap}
 @media (max-width:899px){
 /* Überschriften halbfett 600, enger */
-h1.big,.head .big,main>.big,body>.sub-hd~main>.big:first-child{font-weight:600!important;letter-spacing:-.02em!important}
+h1.big,.head .big,main>.big,body>.sub-hd~main>.big:first-child{font-weight:400!important;letter-spacing:-.02em!important}
 /* Startseite LI-2: Satz, Untertitel, Impact halbfett; Tabelle regular, Zahl hellgrau mittig, Striche Rand zu Rand */
-.stage .sent.b1,.stage .lh,.stage .b3 .sent{font-weight:600;letter-spacing:-.02em}
+.stage .sent.b1,.stage .lh,.stage .b3 .sent{font-weight:400;letter-spacing:-.02em}
 .stage .sent.b1,.stage .b3 .sent{font-size:44px!important}
 .stage .list{padding-left:0;padding-right:0}
 .stage .it{padding-left:var(--pad);padding-right:var(--pad)}
@@ -35,7 +35,7 @@ h1.big,.head .big,main>.big,body>.sub-hd~main>.big:first-child{font-weight:600!i
 
 @media (max-width:899px){
 /* Zwischenüberschriften und Tabellenüberschriften: 24 px halbfett Versalien */
-.sh,h2.cap,.gh,.lens h3,.pv-th{font-size:24px!important;font-weight:600!important;text-transform:none!important;letter-spacing:-.01em!important;line-height:1.1!important;color:#181715!important}
+.sh,h2.cap,.gh,.lens h3,.pv-th{font-size:24px!important;font-weight:400!important;text-transform:none!important;letter-spacing:-.01em!important;line-height:1.1!important;color:#181715!important}
 .gh{padding-top:40px!important;padding-bottom:10px!important}
 /* keine Untertitel unter Titeln */
 .head .hsub{display:none!important}
@@ -77,15 +77,15 @@ a.op::after{content:"";display:inline-block;width:.8em;height:.8em;margin-left:.
 .pv-mo{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #181715;border-left:1px solid #181715;margin-top:12px}
 .pv-mo>div{border-right:1px solid #181715;border-bottom:1px solid #181715;padding:12px;min-height:120px;display:flex;flex-direction:column;justify-content:space-between}
 .pv-mo .w{grid-column:1/-1;min-height:150px}
-.pv-mo b{font-weight:600;font-size:24px;line-height:1.05;text-transform:none}
+.pv-mo b{font-weight:400;font-size:24px;line-height:1.05;text-transform:none}
 .pv-mo span{font-size:14px;text-transform:none;letter-spacing:0;color:#4c4c4b}
 }
 @media (max-width:899px){
 .pv-dir{border-top:1px solid #181715;margin-top:18px}
 .pv-dir+.pv-dir{margin-top:0}
 .pv-dir .hdr{display:flex;align-items:center;justify-content:space-between;min-height:80px;box-sizing:border-box}
-.pv-dir .hdr .lb{font-size:24px;font-weight:600;text-transform:none;letter-spacing:-.01em}
-.pv-dir .hdr .num{font-size:44px;font-weight:600;line-height:1;letter-spacing:-.02em}
+.pv-dir .hdr .lb{font-size:24px;font-weight:400;text-transform:none;letter-spacing:-.01em}
+.pv-dir .hdr .num{font-size:44px;font-weight:400;line-height:1;letter-spacing:-.02em}
 .pv-dir.green .hdr .num{background:#bad150;border-radius:99px;padding:2px 16px 4px}
 .pv-mx{grid-template-columns:minmax(0,1fr) repeat(3,58px)!important}
 .pv-mx .h{font-size:13px!important;letter-spacing:0!important}
@@ -195,8 +195,8 @@ a.op::after{content:"";display:inline-block;width:.8em;height:.8em;margin-left:.
 .ar-t{display:inline-block;width:.9em;height:.9em;vertical-align:-.1em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 /* Zwischenüberschriften und Knöpfe: 22 px halbfett, wie die Tabellenüberschriften (11.11.) */
 @media (max-width:899px){
-.sh,h2.sh,.pv-th{font-size:22px!important;font-weight:600!important}
-.stage .rb,.pv-btn,.sub-hd .sb-res{font-size:22px!important;font-weight:600!important;letter-spacing:.02em!important}
+.sh,h2.sh,.pv-th{font-size:22px!important;font-weight:400!important}
+.stage .rb,.pv-btn,.sub-hd .sb-res{font-size:22px!important;font-weight:400!important;letter-spacing:.02em!important}
 .sub-hd .sb-res{height:34px!important}
 }
 @media (max-width:899px){.pv-mo b{font-size:22px!important}}
@@ -262,4 +262,25 @@ html,body{overflow-x:clip}
 .pv-tab details{padding-left:0!important;padding-right:0!important}
 .pv-tab details>summary>.pv-row{padding-left:var(--pad);padding-right:var(--pad)}
 .pv-tab details>.pv-d{padding-left:calc(var(--pad) + 48px);padding-right:var(--pad)}
+}
+
+/* Handy ohne Unterstreichungen (04.12.2026, ihr Wunsch): kein Strich beim Antippen eines Satzglieds, keine unterstrichenen Links.
+   Links färben sich beim Antippen dunkelblau (#005b94); auf der dunkelblauen Satzleiste werden sie weiß. Pfeil ↗ an externen Links bleibt. */
+@media (max-width:899px){
+  a{-webkit-tap-highlight-color:transparent}
+  .kw,.kw .u,.kw:hover,.kw:focus-visible,.kw:active,.kw:hover .u,.kw:focus-visible .u,.kw:active .u,.ri .t .u{background-image:none!important;background-size:0 0!important}
+  a.pl,a.op,.lead a.il,.sib a[aria-current],.nws .nk .u,.duo .x a,.foot a,.hd .r a{text-decoration:none!important}
+  .sb-trk a,.sb-trk a.cur,.sb-trk a:hover{text-decoration:none!important}
+  main a:active,main a:focus-visible,.kw:active,.kw:focus-visible,.foot a:active{color:#005b94!important}
+  main a:active .pl,main a:active .t{color:#005b94!important}
+  .tw .slab:active .bx{fill:#005b94}
+  .sb-trk a:active{color:#fff!important}
+}
+/* 04.12.2026: kein Fett (ihre Entscheidung), Zwischentitel größer: Handy 28 px (= WWTF-DS h2), Computer 36 px */
+b,strong{font-weight:inherit}
+@media (max-width:899px){
+.sh,h2.sh,h2.cap,.gh,.lens h3,.pv-th,main>.grp .gh{font-size:28px!important;line-height:1.1!important;font-weight:400!important}
+}
+@media (min-width:900px){
+.sh,h2.sh,main>.grp .gh{font-size:36px!important;line-height:1.1!important;font-weight:400!important}
 }

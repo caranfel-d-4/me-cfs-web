@@ -26,7 +26,7 @@ a{color:inherit}
 
 /* Kopfzeile nach #1 */
 .hd{position:absolute;top:0;left:0;right:0;display:grid;grid-template-columns:1fr 1.3fr auto;gap:10px;align-items:start;padding:34px var(--pad) 0;font-size:max(8.5px,calc(8.5*var(--u)));line-height:1.2;text-transform:none;letter-spacing:0}
-.hd b{display:block;font-weight:700;font-size:1.25em;letter-spacing:.03em}
+.hd b{display:block;font-weight:400;font-size:1.25em;letter-spacing:.03em}
 .hd .m{color:var(--mute)}
 .hd .r{text-align:right}
 .hd .r a{text-underline-offset:2px}

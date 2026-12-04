@@ -35,6 +35,7 @@ function tower(desk, mode, hP, hC, pid) {
   const nx = w + (desk ? 24 : 16);     // Beginn der Namen
   const sx = W;                        // Summen rechtsbündig
   const yc = [], ys = [];
+  const BIG = 44 * K;                  // Summe groß wie auf money/ und biobank/ (44 px)
   // projects/ seit 04.12.2026 umgedreht (ihr Wunsch): oben 001–018, darunter Wielscher, Haider. call/ unverändert.
   const flip = !call;
   let yy, conTop, conBottom, pTop, bottom;
@@ -42,9 +43,13 @@ function tower(desk, mode, hP, hC, pid) {
     yy = conTop = top;
     for (let i = C.length - 1; i >= 0; i--) { const hh = C[i].eur / 100000 * U; yc[i] = [yy, hh]; yy += hh + gC; }
     conBottom = yy - gC;
-    yy = pTop = conBottom + gap;
-    for (let i = P.length - 1; i >= 0; i--) { const hh = P[i].eur / 100000 * U; ys[i] = [yy, hh]; yy += hh + gP; }
-    bottom = yy - gP;
+    // Seit 04.12.2026 (ihr Wunsch): Summe der Consolidation Call zwischen den beiden Calls, die 2024-Projekte in derselben
+    // Reihenfolge wie auf projects/ (oben SevereME/CFS … unten OxMRI), darunter ihre Summe in Hellgrau
+    var sumC = conBottom + 18 * K;
+    yy = pTop = sumC + BIG + SS * 2.2 + 22 * K;
+    for (let i = 0; i < P.length; i++) { const hh = P[i].eur / 100000 * U; ys[i] = [yy, hh]; yy += hh + gP; }
+    var sumP = yy - gP + 18 * K;
+    bottom = sumP + BIG + SS * 2.2;
   } else {
     yy = pTop = top;
     for (let i = 0; i < P.length; i++) { const hh = P[i].eur / 100000 * U; ys[i] = [yy, hh]; yy += hh + gP; }
@@ -68,6 +73,9 @@ function tower(desk, mode, hP, hC, pid) {
     h += call ? `<a class="slab" href="${hC}${c.nr}/" aria-label="Consortium ${c.ac}, ${c.t}, ${eur(c.eur)}"><title>${c.ac} · ${eur(c.eur)}</title>${inner}</a>` : `<g class="blk">${inner}</g>`;
   });
   // Seit 04.12.2026 keine Summen mehr in der Grafik: Gesamtsumme groß unter der Grafik (div.total, wie money/ und biobank/)
+  // call/: Summen in der Grafik, je unter ihrem Call (Consolidation dunkel, 2024 hellgrau)
+  const sumBlock = (y, big, d, grey) => `<text class="tot${grey ? ' lt' : ''}" x="0" y="${f1(y + BIG * .78)}" style="font-size:calc(44px*var(--k))">${big}</text><text class="tx tx-s${grey ? ' lt' : ''}" x="0" y="${f1(y + BIG + SS * 1.35)}">${d}</text>`;
+  if (call) h += sumBlock(sumC, eur(CTOT), 'In total · 2 consortia · ME/CFS Consolidation Call 2026', false) + sumBlock(sumP, eur(TOT), 'In total · 7 projects · ME/CFS 2024', true);
   const H = bottom + 4;
   return `<svg data-fit class="tw ${desk ? 'dk' : 'ph'}${call ? ' call' : ''}" viewBox="0 0 ${W} ${f1(H)}" aria-hidden="true">` + h + '</svg>';
 }
@@ -75,7 +83,7 @@ function tower(desk, mode, hP, hC, pid) {
 const list = (hP, hC, call) => [...(call ? C : []).map(c => `          <li><a class="bk" href="${hC}${c.nr}/"><span class="t">${c.ac}</span><span class="a">${eur(c.eur)}</span></a></li>`),
   ...P.map(p => `          <li><a class="bk" href="${hP}${p.nr}/"><span class="t">${p.ac}</span><span class="a">${eur(p.eur)}</span></a></li>`)].join('\n');
 const AL = {
-  call: 'A tower of boxes, each as high as its amount: on top, two large green boxes for the Consolidation Call, € 1,999,099 for two consortia awarded in October 2026: Haider, building on OxMRI, and Wielscher, building on CSF genetics. Below, seven small grey boxes, the exploratory projects they build on, € 695,445. Each box links to its page.',
+  call: 'A tower of boxes, each as high as its amount: on top, two large green boxes for the Consolidation Call, € 1,999,099 for two consortia awarded in October 2026: Haider, building on OxMRI, and Wielscher, building on CSF genetics. Below, € 1,999,099 in total. Then seven small grey boxes, the exploratory projects they build on, € 695,445 in total. Each box links to its page.',
   proj: 'A tower of boxes, each as high as its amount: seven blue boxes, one per exploratory project, about € 100,000 each, € 695,445 in total. Each box links to its page.'
 };
 for (const [file, mode, hP, hC, pid] of [['call/index.html', 'call', '../projects/', '', 'hc'], ['projects/index.html', 'proj', '', '../call/', 'hp']]) {
@@ -86,9 +94,9 @@ for (const [file, mode, hP, hC, pid] of [['call/index.html', 'call', '../project
   s = s.replace(/(<figure class="tower" aria-label=")[^"]*/, (m, a) => a + AL[mode]);
   s = s.replace(/(<figcaption class="tl">\s*<ul>\n)[\s\S]*?(\n\s*<\/ul>)/, (m, a, b) => a + list(hP, hC, mode === 'call') + b);
   const tot = mode === 'call'
-    ? `<div class="total"><span class="sum">${eur(CTOT)}</span><span class="d">In total · 2 consortia · ME/CFS Consolidation Call 2026</span></div>`
+    ? ''   // call/: Summen stehen in der Grafik
     : `<div class="total"><span class="sum">${eur(TOT)}</span><span class="d">In total · 7 projects · ME/CFS 2024</span></div>`;
-  s = s.replace(/(<figure class="tower"[\s\S]*?<\/figure>)(\s*<div class="total">[\s\S]*?<\/div><\/div>|\s*<div class="total">.*?<\/span><\/div>)?/, (m, fig) => fig + '\n    ' + tot);
+  s = s.replace(/(<figure class="tower"[\s\S]*?<\/figure>)(\s*<div class="total">[\s\S]*?<\/div><\/div>|\s*<div class="total">.*?<\/span><\/div>)?/, (m, fig) => fig + (tot ? '\n    ' + tot : ''));
   fs.writeFileSync(f, s);
 }
 console.log('Turm neu: call/, projects/');

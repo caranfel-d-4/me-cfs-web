@@ -1,11 +1,13 @@
 /* Grafiken zeichnen sich einmal beim Ankommen (Audit 04.12.2026, Idee E).
    Linien ziehen sich wie der Ladebalken des Vorspanns (stroke-dashoffset), Flächen wachsen entlang ihrer langen Seite,
-   Kreise aus der Mitte, Beschriftungen blenden danach ein. Einmal pro Grafik, ca. 0,7 s, leicht gestaffelt.
+   Kreise aus der Mitte, Beschriftungen blenden danach ein. Einmal pro Grafik, ca. 1,5 s je Form, ruhig gestaffelt.
    Nur sichtbare Grafikfassung (Handy oder Computer); bei „Bewegung reduzieren“ oder ohne IntersectionObserver passiert nichts. */
 (function(){
   if(!('IntersectionObserver' in window))return;
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  var EASE='cubic-bezier(.4,0,.2,1)';
+  // Seit 04.12.2026 ruhiger (ihr Feedback „stressig“): weich auslaufende Kurve (easeOutSine-artig), doppelte Dauer,
+  // größere Staffelung, Flächen wachsen aus 60 % statt aus 0, Schrift erst, wenn die Formen fast stehen.
+  var EASE='cubic-bezier(.33,.0,.2,1)',DS=1500,DL=1600,STEP=120,MAXD=720,TXT=1000,TXD=900;
   var svgs=[].filter.call(document.querySelectorAll('main figure svg, main svg.tw, main svg.fl'),function(s){var r=s.getBoundingClientRect();return r.width>0&&r.height>0;});
   if(!svgs.length)return;
 
@@ -25,9 +27,10 @@
       var bb;try{bb=el.getBBox();}catch(_){return;}
       if(!bb.width||!bb.height)return;
       el.style.transformBox='fill-box';
-      if(tag==='circle'||tag==='ellipse'){el.style.transformOrigin='center';el.style.transform='scale(0)';}
-      else if(bb.width>=bb.height){el.style.transformOrigin='left center';el.style.transform='scaleX(0)';}
-      else{el.style.transformOrigin='center top';el.style.transform='scaleY(0)';}
+      el.style.opacity='0';
+      if(tag==='circle'||tag==='ellipse'){el.style.transformOrigin='center';el.style.transform='scale(.6)';}
+      else if(bb.width>=bb.height){el.style.transformOrigin='left center';el.style.transform='scaleX(.6)';}
+      else{el.style.transformOrigin='center top';el.style.transform='scaleY(.6)';}
       items.push({el:el,k:'s'});
     });
     return items;
@@ -37,10 +40,10 @@
     var ns=0,nl=0,last=0;
     items.forEach(function(it){
       var el=it.el,d;
-      if(it.k==='s'){d=Math.min(ns++*45,450);el.style.transition='transform .7s '+EASE+' '+d+'ms';el.style.transform='';}
-      else if(it.k==='l'){d=Math.min(nl++*45,450);el.style.transition='stroke-dashoffset .8s '+EASE+' '+d+'ms';el.style.strokeDashoffset='0';}
-      else{d=350;el.style.transition='opacity .45s '+EASE+' '+d+'ms';el.style.opacity='';}
-      last=Math.max(last,d+800);
+      if(it.k==='s'){d=Math.min(ns++*STEP,MAXD);el.style.transition='transform '+DS+'ms '+EASE+' '+d+'ms, opacity '+(DS*.6)+'ms '+EASE+' '+d+'ms';el.style.transform='';el.style.opacity='';}
+      else if(it.k==='l'){d=Math.min(nl++*STEP,MAXD);el.style.transition='stroke-dashoffset '+DL+'ms '+EASE+' '+d+'ms';el.style.strokeDashoffset='0';}
+      else{d=TXD;el.style.transition='opacity '+TXT+'ms '+EASE+' '+d+'ms';el.style.opacity='';}
+      last=Math.max(last,d+Math.max(DS,DL,TXT));
     });
     // danach aufräumen, damit Hover-Übergänge (z. B. Farbe der Turmkästchen) wieder wie vorher laufen
     setTimeout(function(){items.forEach(function(it){var s=it.el.style;s.transition='';s.transform='';s.transformBox='';s.transformOrigin='';s.opacity='';
