@@ -53,7 +53,7 @@
       else if(it.k==='c'){d=Math.min(400+ns++*60,800);el.style.transition='opacity 1200ms '+EASE+' '+d+'ms';el.style.opacity='';}
       else if(it.k==='s'){d=Math.min(ns++*STEP,MAXD);el.style.transition='transform '+DS+'ms '+EASE+' '+d+'ms, opacity '+(DS*.6)+'ms '+EASE+' '+d+'ms';el.style.transform='';el.style.opacity='';}
       else if(it.k==='l'){d=Math.min(nl++*STEP,MAXD);el.style.transition='stroke-dashoffset '+DL+'ms '+EASE+' '+d+'ms';el.style.strokeDashoffset='0';}
-      else{d=TXD;el.style.transition='opacity '+TXT+'ms '+EASE+' '+d+'ms';el.style.opacity='';}
+      else{d=it.now?0:TXD;el.style.transition='opacity '+TXT+'ms '+EASE+' '+d+'ms';el.style.opacity='';}
       last=Math.max(last,d+Math.max(DS,DL,TXT));
     });
     // danach aufräumen, damit Hover-Übergänge (z. B. Farbe der Turmkästchen) wieder wie vorher laufen
@@ -65,5 +65,23 @@
     if(!e.isIntersecting)return;io.unobserve(e.target);var it=e.target.__dw;
     requestAnimationFrame(function(){requestAnimationFrame(function(){play(it);});});
   });},{threshold:.25});
-  svgs.forEach(function(s){s.__dw=prep(s);io.observe(s);});
+  // Türme (svg.tw) seit 04.12.2026: jedes Kästchen und jede Zahl erscheint erst, wenn es selbst in den Bildschirm kommt.
+  // Der hohe Turm auf call/ ist größer als ein Bildschirm; vorher lief er ganz ab, während der untere Teil noch unsichtbar war.
+  var pend=[],tick=0;
+  function check(){
+    tick=0;var lim=innerHeight*.92,b=[];
+    pend=pend.filter(function(it){var r=it.el.getBoundingClientRect();if(r.top<lim){b.push(it);return false;}return true;});
+    if(!b.length)return;
+    b.sort(function(x,y){return x.y-y.y;});
+    if(!b.some(function(it){return it.k!=='t';}))b.forEach(function(it){it.now=1;});
+    play(b); // Ausgangszustand steht seit prep(), darum direkt starten
+    if(!pend.length){removeEventListener('scroll',req);removeEventListener('resize',req);}
+  }
+  function req(){if(!tick){tick=1;setTimeout(check,40);}}
+  svgs.forEach(function(s){
+    var it=prep(s);
+    if(s.classList.contains('tw')){it.forEach(function(x){try{x.y=x.el.getBBox().y;}catch(_){x.y=0;}pend.push(x);});}
+    else{s.__dw=it;io.observe(s);}
+  });
+  if(pend.length){addEventListener('scroll',req,{passive:true});addEventListener('resize',req);req();}
 })();
