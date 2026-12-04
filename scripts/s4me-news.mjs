@@ -2,7 +2,9 @@
 // Läuft jeden Montag über GitHub Actions (.github/workflows/s4me-news.yml), lokal: node scripts/s4me-news.mjs
 //
 // Regeln (Carolina, 03.11.2026):
-// - Quelle nur S4ME, alle Links führen zur Forenseite FORUM, keine Originalquellen, keine Termine.
+// - Quelle nur S4ME, keine Originalquellen, keine Termine. Seit 04.12.2026: Schlagzeilen verlinken auf den
+//   Monatsthread, aus dem sie stammen (z. B. /threads/news-in-brief-november-2026.53495/), der News-Knopf
+//   und „All news“ auf die Forenseite FORUM.
 // - Datum = Startdatum des neuesten Monatsthreads, wie es in der Forenübersicht steht.
 // - Bis zu 3 Schlagworte = fett gesetzter Titelanfang unter „ME/CFS research“ im neuesten Wochenbeitrag.
 //   Gibt es dort weniger als 3, wird mit Überschriften aus „Research news and commentary“ aufgefüllt,
@@ -107,8 +109,9 @@ for (const t of ts.slice(0, 2)) {           // neuester Monatsthread, sonst der 
 if (!hit) throw new Error("Kein Wochenbeitrag mit ME/CFS-Studien gefunden (Aufbau geändert?)");
 
 const date = fmt(hit.thread.start);
+const THREAD = BASE + hit.thread.path;   // geöffneter Monatsthread
 const row = `<!--news--><li class="ri nws"><a class="np" href="${FORUM}" target="_blank" rel="noopener">News · ${date}<span aria-hidden="true"> ↗︎</span></a>`
-  + `<div class="nk">${hit.k.map((k) => `<a href="${FORUM}" target="_blank" rel="noopener"><span class="u">${esc(k)}</span></a>`).join("")}</div></li><!--/news-->`;
+  + `<div class="nk">${hit.k.map((k) => `<a href="${THREAD}" target="_blank" rel="noopener"><span class="u">${esc(k)}</span></a>`).join("")}</div></li><!--/news-->`;
 
 const page = await readFile(PAGE, "utf8");
 if (!/<!--news-->[\s\S]*?<!--\/news-->/.test(page)) throw new Error("Platzhalter <!--news--> fehlt in resources/index.html");

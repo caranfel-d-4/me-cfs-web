@@ -168,3 +168,12 @@ h1 a.pl::after{width:.42em;height:.42em;margin-left:.12em;vertical-align:.12em}
 /* Mindesthöhe (Audit 04.12.2026): kurze Seiten (mecfs/, Projektseiten) füllen das Fenster, Satzleiste und Fußzeile sitzen unten statt mit leerem Weiß darunter */
 body:has(>.sub-hd){min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
 body:has(>.sub-hd)>main{flex:1 0 auto}
+/* Abstände nach WWTF-Designsystem (4-px-Raster, Skala 4·8·12·16·24·32·48·64·96; Audit 04.12.2026):
+   nach einer Zwischenüberschrift immer 16 px (--space-4), davor 96 px am Computer (--space-9), 64 px am Handy (--space-8).
+   Absätze im Textblock ebenfalls 16 px statt 14. */
+.body{gap:16px}
+.body>.sh{margin-top:48px!important}
+@media (min-width:900px){.body>.sh{margin-top:80px!important}}
+main .sh+*{margin-top:0!important}
+main .sh{margin-bottom:0!important}
+.body>.sh+*{margin-top:0!important}

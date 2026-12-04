@@ -255,3 +255,11 @@ html,body{overflow-x:clip}
 }
 
 /* biobank/ Discover-Me-Vergleich als Kreise wie die Jury-Punkte (25.11.2026): Fläche = Betrag */
+/* 04.12.2026: alle Tabellenstriche am Handy bis zum Bildschirmrand (Wien-Legende, Ausklapp-Zeilen) */
+@media (max-width:899px){
+.vleg{margin-left:calc(-1*var(--pad));margin-right:calc(-1*var(--pad))}
+.vleg li{padding-left:var(--pad);padding-right:var(--pad)}
+.pv-tab details{padding-left:0!important;padding-right:0!important}
+.pv-tab details>summary>.pv-row{padding-left:var(--pad);padding-right:var(--pad)}
+.pv-tab details>.pv-d{padding-left:calc(var(--pad) + 48px);padding-right:var(--pad)}
+}

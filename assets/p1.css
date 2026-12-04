@@ -92,3 +92,21 @@ a{color:inherit}
   .foot{flex-direction:row;justify-content:space-between;margin-top:calc(120*var(--u));padding:calc(10*var(--u)) var(--pad) calc(26*var(--u));font-size:max(11px,calc(11*var(--u)))}
 }
 @media (prefers-reduced-motion: reduce){.kw,.kw .u{transition:none}}
+
+/* Seitenübergänge (Audit 04.12.2026, Idee A; Logik in assets/vt.js). Ohne „Bewegung reduzieren“, nur unterstützende Browser. */
+@media (prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  ::view-transition-old(root),::view-transition-new(root){animation-duration:.32s;animation-timing-function:cubic-bezier(.4,0,.2,1)}
+  ::view-transition-group(vt-head){animation-duration:.6s;animation-timing-function:cubic-bezier(.4,0,.2,1)}
+  ::view-transition-old(vt-head),::view-transition-new(vt-head){height:100%;object-fit:contain;object-position:left top;animation-duration:.6s}
+  .sub-hd{view-transition-name:vt-hd}
+  .sbar{view-transition-name:vt-bar}
+  html:active-view-transition-type(fwd)::view-transition-old(root){animation:.42s cubic-bezier(.4,0,.2,1) both vt-out-l}
+  html:active-view-transition-type(fwd)::view-transition-new(root){animation:.42s cubic-bezier(.4,0,.2,1) both vt-in-r}
+  html:active-view-transition-type(back)::view-transition-old(root){animation:.42s cubic-bezier(.4,0,.2,1) both vt-out-r}
+  html:active-view-transition-type(back)::view-transition-new(root){animation:.42s cubic-bezier(.4,0,.2,1) both vt-in-l}
+}
+@keyframes vt-out-l{to{opacity:0;transform:translateX(-56px)}}
+@keyframes vt-in-r{from{opacity:0;transform:translateX(56px)}}
+@keyframes vt-out-r{to{opacity:0;transform:translateX(56px)}}
+@keyframes vt-in-l{from{opacity:0;transform:translateX(-56px)}}

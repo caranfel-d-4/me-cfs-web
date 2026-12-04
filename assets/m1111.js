@@ -65,7 +65,7 @@ function run(){
   if(acc){var ds=acc.querySelectorAll('details');var per=ds[1]&&ds[1].querySelector('.ac-b p').innerHTML,fun=ds[2]&&ds[2].querySelector('.ac-b p').innerHTML;
    if(ds[1]&&ds[2]){ds[1].querySelector('summary').textContent='Period & funding';ds[1].querySelector('.ac-b p').innerHTML=per+'<br>'+fun;ds[2].remove();}}
   var cur=document.querySelector('.sib [aria-current]');var h=document.querySelector('.cols.proj .head h1.big');
-  if(cur&&h&&!document.querySelector('.pv-num')){var p=document.createElement('p');p.className='big pv-num';p.style.margin='0';p.textContent=cur.textContent.trim();h.parentNode.insertBefore(p,h);fitH(h);}
+  // Große Projektnummer über dem Titel seit 04.12.2026 entfernt: Nummern sind intern (Audit 04.12.)
  }
  // mecfs/: Tabelle zu den Personen
  var ppl=document.querySelector('ol.ins.ppl');
