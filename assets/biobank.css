@@ -17,3 +17,9 @@
 .fl .b-open{stroke:var(--ink);stroke-width:1.2;stroke-dasharray:4 3}
 .fl .b-line{fill:none;stroke:var(--ink);stroke-width:1.2}
 .side .xr .bk{display:block}
+
+/* Summe wie auf money/ (04.12.2026): Betrag groß, Erklärung darunter grau – vorher liefen beide am Computer ohne Abstand ineinander („€ 200,000In total“) */
+.total{display:flex;flex-direction:column;gap:2px;margin:24px 0 0}
+div.total .d{font-size:13px;line-height:1.3;color:var(--mute)}
+@media (min-width:900px){div.total .d{font-size:15px}}
+div.total .sum{font-size:44px!important;line-height:1!important;letter-spacing:-.01em}
