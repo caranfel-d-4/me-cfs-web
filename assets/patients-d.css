@@ -1,0 +1,40 @@
+/* patients/d/ – Variante D „One seat, from the start“ als Bild (Audit 04.12.2026).
+   Sechs Plätze, dreimal: Die Leiste bleibt beim Scrollen stehen, die drei Sitzungen wechseln nacheinander,
+   nur die Namen auf den Plätzen, die sich ändern, blenden um. Der Platz in Koralle (Expert by experience) steht still. */
+.sd{margin:0;position:relative}
+.sd-pin{position:sticky;top:96px;background:var(--paper);padding:8px 0 16px;z-index:1}
+.sd-when{display:flex;gap:0;border-bottom:1px solid var(--ink);margin-bottom:24px}
+.sd-w{flex:1;display:flex;flex-direction:column;gap:2px;align-items:flex-start;background:none;border:0;padding:0 8px 8px 0;margin:0;font:inherit;color:#9d9d9c;cursor:pointer;text-align:left;transition:color 240ms cubic-bezier(.4,0,.2,1)}
+.sd-w b{font-weight:400;font-size:18px;line-height:1.1}
+.sd-w span{font-size:14px;line-height:1.2}
+.sd-w.on{color:var(--ink)}
+.sd-w:focus-visible{outline:2px solid #005b94;outline-offset:2px}
+.sd-row{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 16px}
+@media (min-width:900px){.sd-row{grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}}
+.sd-seat{display:flex;flex-direction:column;gap:4px;min-width:0}
+.sd-seat .sq{display:block;width:100%;aspect-ratio:1;box-sizing:border-box;border:1px solid var(--ink);border-radius:12px;margin-bottom:8px}
+.sd-seat.ex .sq{background:#ec6a61;border-color:#ec6a61}
+.sd-seat .nm{font-size:16px;line-height:1.2;color:var(--ink)}
+.sd-seat .af{font-size:14px;line-height:1.25;color:#6f6f6e}
+.sd-seat .nm,.sd-seat .af{transition:opacity 280ms cubic-bezier(.4,0,.2,1)}
+.sd-seat.chg .nm,.sd-seat.chg .af{opacity:0}
+.sd .seat-cap{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:16px}
+.sd .seat-cap .k{display:inline-block;width:11px;height:11px;border:1px solid var(--ink);border-radius:3px;box-sizing:border-box}
+.sd .seat-cap .k.ex{background:#ec6a61;border-color:#ec6a61}
+/* Scrollstrecke: drei Abschnitte, je einer pro Sitzung (nur mit JS; ohne JS bleibt die erste Sitzung stehen, die Liste darunter nennt alle) */
+.sd-trig{display:none}
+.js-sd .sd-trig{display:block}
+.js-sd .sd-trig>div{height:45vh}
+.sd-all{margin-top:16px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.sd-all summary{cursor:pointer;padding:12px 0;font-size:18px;list-style:none}
+.sd-all summary::-webkit-details-marker{display:none}
+.sd-all summary::after{content:"+";float:right}
+.sd-all[open] summary::after{content:"–"}
+.sd-all dl{margin:0 0 16px}
+.sd-all dt{font-size:14px;color:#6f6f6e;margin-top:12px}
+.sd-all dd{margin:2px 0 0;font-size:16px;line-height:1.35}
+@media (prefers-reduced-motion:reduce){.sd-w,.sd-seat .nm,.sd-seat .af{transition:none}}
+/* Computer: Plätze ruhiger, Quadrat höchstens 112 px */
+@media (min-width:900px){.sd-seat .sq{max-width:112px}}
+.sd .seat-cap{white-space:normal}
+.sd .seat-cap>span.k+*{white-space:nowrap}

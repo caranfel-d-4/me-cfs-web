@@ -9,10 +9,10 @@
   var KEY='vt-dir';
   function norm(u){try{u=new URL(u,location.href);return u.origin+u.pathname.replace(/index\.html$/,'');}catch(e){return '';}}
   function head(){return document.querySelector('h1.big');}
-  function kwFor(url){var n=norm(url),ks=document.querySelectorAll('.sent a.kw');for(var i=0;i<ks.length;i++){if(norm(ks[i].href)===n)return ks[i];}return null;}
+  function kwFor(url){var n=norm(url),ks=document.querySelectorAll('a.kw');for(var i=0;i<ks.length;i++){if(norm(ks[i].href)===n)return ks[i];}return null;}
   function name(el,v){if(el)el.style.viewTransitionName=v;}
   // alte Namen (z. B. nach Zurück-Taste aus dem Cache) entfernen, sonst gibt es „vt-head“ doppelt und der Übergang fällt aus
-  function clear(){[].forEach.call(document.querySelectorAll('.sent a.kw,h1.big'),function(el){el.style.viewTransitionName='';});}
+  function clear(){[].forEach.call(document.querySelectorAll('a.kw,h1.big'),function(el){el.style.viewTransitionName='';});}
 
   // Richtung merken, wenn ein Kopfzeilenpfeil geklickt wird
   document.addEventListener('click',function(e){
