@@ -105,7 +105,7 @@ svg[data-fit] .tx-xl{font-size:calc(var(--tx)*var(--k,1));letter-spacing:-.01em}
    Striche in Textfarbe, rechts „+“, offen „–“. Inhalt in Fließtextgröße. Zuerst auf den Projektseiten (Team, Period, Funding, Description). */
 .acc{margin-top:26px;border-top:1px solid var(--ink)}
 .acc details{border-bottom:1px solid var(--ink)}
-.acc summary{list-style:none;display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:.34em 0 .18em;font-size:24px;line-height:1.05;text-transform:uppercase;cursor:pointer;transition:color 160ms cubic-bezier(.4,0,.2,1)}
+.acc summary{list-style:none;display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:.34em 0 .18em;font-size:24px;line-height:1.05;text-transform:none;cursor:pointer;transition:color 160ms cubic-bezier(.4,0,.2,1)}
 .acc summary::-webkit-details-marker{display:none}
 .acc summary::after{content:"+";flex:none}
 .acc details[open]>summary::after{content:"–"}
@@ -136,7 +136,7 @@ svg[data-fit] .tx-xl{font-size:calc(var(--tx)*var(--k,1));letter-spacing:-.01em}
   .cols>.side,.cols:has(>.pic,>.vmap)>.side{grid-column:1/-1;grid-row:auto;padding-top:0;margin-top:40px}
 }
 /* 11.11.: Geschwisterleiste auf Unterunterseiten (Buch-Navigation) */
-.sib{display:flex;flex-wrap:nowrap;gap:0 14px;margin:0 var(--pad) 22px;overflow-x:auto;scrollbar-width:none;white-space:nowrap;font-size:14px;line-height:1.2;text-transform:uppercase;letter-spacing:.03em}
+.sib{display:flex;flex-wrap:nowrap;gap:0 14px;margin:0 var(--pad) 22px;overflow-x:auto;scrollbar-width:none;white-space:nowrap;font-size:14px;line-height:1.2;text-transform:none;letter-spacing:0}
 .sib::-webkit-scrollbar{display:none}
 .sib a{color:#9d9d9c;text-decoration:none;transition:color 160ms cubic-bezier(.4,0,.2,1)}
 .sib a.sib-up{color:#4c4c4b}

@@ -12,12 +12,12 @@
 .ar{display:inline-block;width:1.75em;height:.95em;flex:none;overflow:visible;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
 .ar path{stroke-width:1.35px;vector-effect:non-scaling-stroke}
 
-.big{margin:0;font-weight:400;text-transform:uppercase;letter-spacing:-.008em;line-height:.85;font-size:calc(50*var(--u));padding:6px var(--pad) 14px}
+.big{margin:0;font-weight:400;text-transform:none;letter-spacing:-.008em;line-height:.85;font-size:calc(50*var(--u));padding:6px var(--pad) 14px}
 @media (min-width:900px){.big{font-size:calc(150*var(--u));padding:calc(4*var(--u)) var(--pad) calc(22*var(--u))}}
 
 /* Themenüberschrift mit Anzahl, stärkerer Strich */
 .grp{padding:0 var(--pad)}
-.gh{display:flex;justify-content:space-between;margin:0;font-weight:400;font-size:max(9.5px,calc(9.5*var(--u)));letter-spacing:.03em;text-transform:uppercase;color:var(--mute);padding:calc(18*var(--u)) 0 4px;border-bottom:1.5px solid var(--ink)}
+.gh{display:flex;justify-content:space-between;margin:0;font-weight:400;font-size:max(9.5px,calc(9.5*var(--u)));letter-spacing:0;text-transform:none;color:var(--mute);padding:calc(18*var(--u)) 0 4px;border-bottom:1.5px solid var(--ink)}
 @media (min-width:900px){.gh{font-size:max(11px,calc(12*var(--u)));padding-top:calc(26*var(--u))}}
 /* erste Themenzeile näher an die Überschrift (13.10.) */
 .big+.grp .gh{padding-top:calc(4*var(--u))}
@@ -27,12 +27,12 @@
 .rl{list-style:none;margin:0;padding:0}
 .ri{display:grid;grid-template-columns:calc(26*var(--u)) 1fr;column-gap:calc(6*var(--u));row-gap:3px;padding:calc(8*var(--u)) 0 calc(9*var(--u));border-bottom:1px solid var(--ink)}
 .ri .n{font-size:max(11.5px,calc(11.5*var(--u)));line-height:1.35;font-variant-numeric:tabular-nums}
-.ri .t{text-transform:uppercase;letter-spacing:-.008em;line-height:1.05;font-size:calc(15*var(--u));text-decoration:none}
+.ri .t{text-transform:none;letter-spacing:-.008em;line-height:1.05;font-size:calc(15*var(--u));text-decoration:none}
 /* Unterstrich nur unter der Schrift: liegt auf dem inneren span, bei zwei Zeilen unter jeder Zeile (box-decoration-break), nie in die leere Spalte hinein */
 .ri .t .u{background-image:linear-gradient(currentColor,currentColor);background-repeat:no-repeat;background-position:0 calc(100% - .30em);background-size:0% 1px;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size .4s ease}
 .ri .t:hover .u,.ri .t:focus-visible .u{background-size:100% 1px}
 .ri .d{grid-column:2;font-size:max(11.5px,calc(11.5*var(--u)));line-height:1.35}
-.ri .m{grid-column:2;font-size:max(9.5px,calc(9.5*var(--u)));text-transform:uppercase;letter-spacing:.03em;color:var(--mute)}
+.ri .m{grid-column:2;font-size:max(9.5px,calc(9.5*var(--u)));text-transform:none;letter-spacing:0;color:var(--mute)}
 .ri .go{display:none}
 @media (min-width:900px){
   .ri{grid-template-columns:calc(48*var(--u)) 5fr 4fr calc(170*var(--u)) calc(20*var(--u));column-gap:calc(18*var(--u));align-items:baseline}
@@ -82,8 +82,8 @@ main>.grp .gh{color:var(--ink)}
    Handy wie die Landing: Kleintext unter dem Titel. Kein Pfeil mehr (die Landing hat keinen); Hover: Unterstrich unter dem Titel */
 .gh{border-bottom-width:1px}
 .ri{font-size:18px;grid-template-columns:1.25em minmax(0,1fr);column-gap:.25em;row-gap:4px;padding:.34em 0 .3em}
-.ri .n,.ri .t{font-size:18px;line-height:1.05;letter-spacing:-.008em;text-transform:uppercase}
-.ri .d,.ri .m{grid-column:2;font-size:14px;line-height:1.2;text-transform:uppercase;letter-spacing:.03em;color:var(--mute)}
+.ri .n,.ri .t{font-size:18px;line-height:1.05;letter-spacing:-.008em;text-transform:none}
+.ri .d,.ri .m{grid-column:2;font-size:14px;line-height:1.2;text-transform:none;letter-spacing:0;color:var(--mute)}
 .ri .d{padding-top:2px}
 .ri .go{display:none}
 @media (min-width:900px){
@@ -105,7 +105,7 @@ main>.grp .gh{color:var(--ink)}
 .nws .np:hover,.nws .np:focus-visible{background:var(--navy);border-color:var(--navy);color:#fff;outline:none}
 .nws .nk{flex:1;min-width:0;display:flex;overflow-x:auto;overflow-y:hidden;touch-action:pan-x pan-y;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent)}
 .nws .nk::-webkit-scrollbar{display:none}
-.nws .nk a{flex:none;white-space:nowrap;font-size:24px;line-height:1.15;text-transform:uppercase;letter-spacing:-.008em;color:inherit;text-decoration:none}
+.nws .nk a{flex:none;white-space:nowrap;font-size:24px;line-height:1.15;text-transform:none;letter-spacing:-.008em;color:inherit;text-decoration:none}
 .nws .nk a+a::before{content:"·";display:inline-block;margin:0 .6em}
 .nws .nk a:last-child{padding-right:48px}
 .nws .nk .u{text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:1px;text-underline-offset:.2em}

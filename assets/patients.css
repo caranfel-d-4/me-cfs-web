@@ -6,7 +6,7 @@
 .seats .col,.seats ul{display:contents}
 .seats .jh{display:flex;flex-direction:column;gap:2px;min-height:72px;box-sizing:border-box;padding-bottom:8px;margin-bottom:4px;border-bottom:1px solid var(--ink)}
 .seats .jh b{font-weight:400;font-size:18px;line-height:1.1;letter-spacing:-.008em}
-.seats .jh span{font-size:14px;line-height:1.2;text-transform:uppercase;letter-spacing:.03em;color:var(--mute)}
+.seats .jh span{font-size:14px;line-height:1.2;text-transform:none;letter-spacing:0;color:var(--mute)}
 /* Schrift wie in den übrigen Grafiken (01.11.2026): Daten 18 px (03.11., vorher 24), sonst 14 px Handy / 15 px Computer; auf dem Handy zweizeilig statt abgeschnitten */
 .seats li{list-style:none;min-height:var(--rh);padding:6px 0;box-sizing:border-box;display:flex;align-items:center;gap:7px;font-size:14px;line-height:1.2;color:var(--mute)}
 .seats li::before{content:"";flex:none;width:var(--sq);height:var(--sq);border:1px solid var(--mute);box-sizing:border-box}
@@ -23,7 +23,7 @@
 .seats .jh,.seats li{padding-right:var(--g)}
 .seats .jh{margin-bottom:0}
 .seats li{border-bottom:1px solid var(--ink)}
-.seat-cap{font-size:14px;text-transform:uppercase;letter-spacing:.03em;color:var(--mute);line-height:1.3;margin-top:8px}
+.seat-cap{font-size:14px;text-transform:none;letter-spacing:0;color:var(--mute);line-height:1.3;margin-top:8px}
 @media (min-width:900px){
   .seats{--rh:calc(30*var(--u));--g:calc(24*var(--u));--sq:max(9px,calc(11*var(--u)))}
   .seats{--rh:max(30px,calc(30*var(--u)))}
@@ -37,7 +37,7 @@
 @media (min-width:900px){.meta.one>div{grid-template-columns:7em 1fr;gap:10px}}
 .quote{margin:0;display:flex;flex-direction:column;gap:6px}
 .quote p{margin:0;padding-top:10px;border-top:1px solid var(--ink);font-size:max(20px,calc(20*var(--u)));line-height:1.2;letter-spacing:-.008em}
-.quote .src{font-size:max(9.5px,calc(9.5*var(--u)));text-transform:uppercase;letter-spacing:.03em;color:var(--mute);line-height:1.3}
+.quote .src{font-size:max(9.5px,calc(9.5*var(--u)));text-transform:none;letter-spacing:0;color:var(--mute);line-height:1.3}
 @media (min-width:900px){.quote p{font-size:max(22px,calc(30*var(--u)));max-width:calc(700*var(--u))}.quote .src{font-size:max(10.5px,calc(11*var(--u)))}}
 .tbc{color:var(--mute)}
 .side .bk{display:block}
@@ -49,7 +49,7 @@
 .dots span.ex{background:var(--ink);border-color:var(--ink)}
 .lens{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .lens>div{min-width:0}
-.lens h3{margin:0;font-weight:400;font-size:14px;line-height:1.2;text-transform:uppercase;letter-spacing:.03em;color:var(--mute);border-bottom:1px solid var(--ink);padding-bottom:6px;display:flex;gap:7px;align-items:center}
+.lens h3{margin:0;font-weight:400;font-size:14px;line-height:1.2;text-transform:none;letter-spacing:0;color:var(--mute);border-bottom:1px solid var(--ink);padding-bottom:6px;display:flex;gap:7px;align-items:center}
 .lens h3::before{content:"";flex:none;width:9px;height:9px;border:1px solid var(--mute);box-sizing:border-box}
 .lens .ex h3{color:var(--ink)}
 .lens .ex h3::before{background:var(--ink);border-color:var(--ink)}

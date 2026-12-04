@@ -20,7 +20,7 @@ img.photo{background:var(--wire-soft)}
 .duo.wide{display:grid;grid-template-columns:1fr;gap:40px}
 .duo figure{margin:0;min-width:0}
 .duo img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;background:var(--wire-soft)}
-.duo figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin-top:10px;font-size:24px;line-height:1.1;text-transform:uppercase}
+.duo figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin-top:10px;font-size:24px;line-height:1.1;text-transform:none}
 .duo .x{margin:6px 0 0;font-size:15px;line-height:1.35;color:var(--mute)}
 @media (min-width:900px){.duo.wide{grid-template-columns:1fr 1fr;column-gap:calc(52*var(--u))}}
 
@@ -30,7 +30,7 @@ img.photo{background:var(--wire-soft)}
 /* Zeile über dem Foto (01.11.2026, nach Referenzbild „Narrative“): Alter, Erkrankung seit, Dauer als kleine Versalien-Etiketten
    in einer Reihe knapp über dem Foto. Computer: Alter und „since“ links nebeneinander, Dauer rechts auf Höhe der rechten Spalte.
    Handy: drei Etiketten über die ganze Breite verteilt. Kleintext wie auf der Landing (14/15 px) */
-.head .hsub.pm{display:flex;justify-content:space-between;gap:12px;margin:18px 0 0;font-size:14px;line-height:1.2;text-transform:uppercase;letter-spacing:.01em}
+.head .hsub.pm{display:flex;justify-content:space-between;gap:12px;margin:18px 0 0;font-size:14px;line-height:1.2;text-transform:none;letter-spacing:.01em}
 .hsub.pm span{white-space:nowrap}
 .hsub.pm .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .cols:has(.hsub.pm)>.pic{margin-top:-14px}

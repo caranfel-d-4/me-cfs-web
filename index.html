@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex, nofollow">
   <title>ME/CFS research in Vienna</title>
   <link rel="preload" href="assets/fonts/source-sans-3-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/p1.css">
+  <link rel="stylesheet" href="assets/p1.css?v=1">
   <style>
     /* A2 neu (07.10.): P1 C ohne Kopfzeile, Satz oben statt ab halber Höhe; der ganze Satz samt Aufzählung passt auf den ersten Bildschirm */
     /* Rand am Computer 52u statt 80u, gleich wie die Unterseiten nach Entwurf B2 (26.10.2026): Text 52u, Home/Next 41u/43u; Handy bleibt 22 px */
@@ -37,7 +37,7 @@
     .stage .sent.b1{padding-bottom:calc(1.3*var(--fs))}
     .stage .kw.me{color:var(--navy)}
     /* „reviewed together with patients:“ als Überschrift der Aufzählung, so groß wie die Aufzählung (27.10.) */
-    .stage .lh{margin:0;padding:0 var(--pad) .3em;font-size:var(--fs);line-height:1.02;text-transform:uppercase;letter-spacing:-.008em}
+    .stage .lh{margin:0;padding:0 var(--pad) .3em;font-size:var(--fs);line-height:1.02;text-transform:none;letter-spacing:-.008em}
     /* Untertitel in der Tabelle: WWTF-DS „sm“, Handy 14 px, Computer 15 px wie Kleintext der Unterseiten */
     .stage .it .a{font-size:14px;line-height:1.2}
     @media (min-width:900px){.stage .it .a{font-size:15px}}
@@ -83,11 +83,11 @@
     .js .intro.out{opacity:0;pointer-events:none}
     .no-intro .intro{display:none!important}
     /* Hinweis in Fließtextgröße 24 px in Versalien (02.11.2026, Moodboard 11.2), „Loading“ klein wie der Kleintext der Tabelle (14/15 px) */
-    .intro .hint{margin:0;width:100%;max-width:22em;font-size:24px;line-height:1.25;text-transform:uppercase;letter-spacing:-.008em}
+    .intro .hint{margin:0;width:100%;max-width:22em;font-size:24px;line-height:1.25;text-transform:none;letter-spacing:-.008em}
     .intro .hint .tch{display:none}
     @media (hover:none){.intro .hint .tch{display:inline}.intro .hint .ptr{display:none}}
     .intro .ld{display:flex;flex-direction:column;align-items:center;gap:20px}
-    .intro .ld span{font-size:14px;line-height:1.2;letter-spacing:.03em;text-transform:uppercase;color:var(--mute)}
+    .intro .ld span{font-size:14px;line-height:1.2;letter-spacing:0;text-transform:none;color:var(--mute)}
     @media (min-width:900px){.intro .ld span{font-size:15px}}
     .intro svg{--track:#e7e7e6;--lead:#005b94}
     /* Ladezeichen C füllt sich einmal von links nach rechts und bleibt voll stehen */
@@ -109,8 +109,8 @@
       if(seen||(document.referrer&&document.referrer.indexOf(base)===0&&document.referrer!==base))document.documentElement.classList.add('no-intro');
     })();
   </script>
-  <link rel="stylesheet" href="assets/m1111.css?v=29">
-  <script defer src="assets/m1111.js?v=28"></script>
+  <link rel="stylesheet" href="assets/m1111.css?v=30">
+  <script defer src="assets/m1111.js?v=29"></script>
 </head>
 <body>
   <div class="intro" role="status">

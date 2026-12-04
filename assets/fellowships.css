@@ -2,7 +2,7 @@
 
 /* Drei hinaus, drei herein: je eine Zeile Herkunft – Linie mit Pfeilspitze – Ziel */
 .oi{margin:0;display:grid;grid-template-columns:1fr;gap:18px}
-.oi .k{display:block;padding-bottom:6px;border-bottom:1px solid var(--ink);font-size:max(9.5px,calc(9.5*var(--u)));text-transform:uppercase;letter-spacing:.03em;color:var(--mute)}
+.oi .k{display:block;padding-bottom:6px;border-bottom:1px solid var(--ink);font-size:max(9.5px,calc(9.5*var(--u)));text-transform:none;letter-spacing:0;color:var(--mute)}
 .oi ul{list-style:none;margin:0;padding:0}
 .oi li{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--wire-soft);font-size:max(17px,calc(17*var(--u)));letter-spacing:-.008em;line-height:1.1}
 .oi li i{position:relative;height:0;border-top:1px solid var(--ink)}
@@ -27,7 +27,7 @@
 .fn{display:block;width:100%;height:auto;overflow:visible}
 .fn.dk{display:none}
 @media (min-width:900px){.fn.ph{display:none}.fn.dk{display:block}}
-.fn text{font-family:var(--grot);text-transform:uppercase;letter-spacing:.03em}
+.fn text{font-family:var(--grot);text-transform:none;letter-spacing:0}
 .fn .fc{fill:var(--ink)}
 .fn .fm{fill:var(--mute)}
 .fn .fo{stroke:var(--ink);stroke-width:1.2}
@@ -35,11 +35,11 @@
 @media (min-width:900px){.fn .fi{stroke-width:6}}
 .fn .fv,.fn .ff{fill:var(--paper);stroke:var(--ink);stroke-width:1.2}
 .fn .fl{fill:var(--ink)}
-.fk{display:flex;flex-wrap:wrap;gap:6px 24px;font-size:14px;line-height:1.2;text-transform:uppercase;letter-spacing:.03em;color:var(--mute)}
+.fk{display:flex;flex-wrap:wrap;gap:6px 24px;font-size:14px;line-height:1.2;text-transform:none;letter-spacing:0;color:var(--mute)}
 .fk span{display:inline-flex;align-items:center;gap:8px}
 .fk i{display:inline-block;width:32px;border-top:1.2px solid var(--ink)}
 .fk i.ki{border-top:5px solid #9d9d9c}
-.fls{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:1fr;gap:14px;font-size:14px;line-height:1.3;text-transform:uppercase;letter-spacing:.03em}
+.fls{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:1fr;gap:14px;font-size:14px;line-height:1.3;text-transform:none;letter-spacing:0}
 .fls li{display:flex;flex-direction:column}
 .fls b{font-weight:400;color:var(--ink)}
 .fls span{color:var(--mute)}

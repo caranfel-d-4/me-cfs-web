@@ -25,7 +25,7 @@ a{color:inherit}
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 
 /* Kopfzeile nach #1 */
-.hd{position:absolute;top:0;left:0;right:0;display:grid;grid-template-columns:1fr 1.3fr auto;gap:10px;align-items:start;padding:34px var(--pad) 0;font-size:max(8.5px,calc(8.5*var(--u)));line-height:1.2;text-transform:uppercase;letter-spacing:.02em}
+.hd{position:absolute;top:0;left:0;right:0;display:grid;grid-template-columns:1fr 1.3fr auto;gap:10px;align-items:start;padding:34px var(--pad) 0;font-size:max(8.5px,calc(8.5*var(--u)));line-height:1.2;text-transform:none;letter-spacing:0}
 .hd b{display:block;font-weight:700;font-size:1.25em;letter-spacing:.03em}
 .hd .m{color:var(--mute)}
 .hd .r{text-align:right}
@@ -37,7 +37,7 @@ a{color:inherit}
 
 /* Satz: Einstieg auf halber Höhe, beim Ankommen nur bis „starting in 2024:“ */
 .hero{position:relative;min-height:100vh;min-height:100svh;padding:50vh var(--pad) calc(.9*var(--fs));padding-top:50svh}
-.sent{margin:0;font-weight:400;text-transform:uppercase;font-size:var(--fs);line-height:1.44;letter-spacing:-.022em}
+.sent{margin:0;font-weight:400;text-transform:none;font-size:var(--fs);line-height:1.44;letter-spacing:-.022em}
 .sent.b1{padding-top:.3em}
 .sent br.d{display:none}
 @media (min-width:900px){.sent br.d{display:inline}.sent br.m{display:none}}
@@ -57,11 +57,11 @@ a{color:inherit}
 /* Schrägstrich in ME/CFS reicht unter die Grundlinie: dort setzt der Strich kurz aus (Schatten in Papierfarbe, wie skip-ink) */
 .kw .sl{text-shadow:-.035em 0 var(--paper),.035em 0 var(--paper),-.07em 0 var(--paper),.07em 0 var(--paper)}
 
-.cue{position:absolute;left:var(--pad);bottom:16px;font-size:max(9px,calc(9*var(--u)));color:var(--mute);text-transform:uppercase;letter-spacing:.08em}
+.cue{position:absolute;left:var(--pad);bottom:16px;font-size:max(9px,calc(9*var(--u)));color:var(--mute);text-transform:none;letter-spacing:0}
 @media (min-width:900px){.cue{bottom:calc(16*var(--u));font-size:max(11px,calc(11*var(--u)))}}
 
 /* Scrollzeichen (C, gerader Pfeil), eingesetzt von scroll-cue.js: feiner Strich wie Pfeil B, zeichnet sich einmal nach, Hover Dunkelblau */
-.scroll-cue{display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-size:12px;line-height:1;text-transform:uppercase;letter-spacing:.03em;transition:color 160ms cubic-bezier(.4,0,.2,1)}
+.scroll-cue{display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-size:12px;line-height:1;text-transform:none;letter-spacing:0;transition:color 160ms cubic-bezier(.4,0,.2,1)}
 .scroll-cue:hover,.scroll-cue:focus-visible{color:#005b94}
 .scroll-cue:focus-visible{outline:1.35px solid currentColor;outline-offset:6px}
 .scroll-cue svg{display:block;width:48px;height:auto;overflow:visible;fill:none;stroke:currentColor;stroke-width:1.35px;stroke-linecap:round;stroke-linejoin:round}
@@ -74,9 +74,9 @@ a{color:inherit}
 .list{list-style:none;margin:0;padding:0 var(--pad);font-size:var(--fs)}
 .it{display:grid;grid-template-columns:.78em 1fr;column-gap:.18em;padding:.3em 0 .12em;border-bottom:1px solid var(--ink)}
 .it:first-child{border-top:1px solid var(--ink)}
-.it .n,.it .t{text-transform:uppercase;line-height:1.02;letter-spacing:-.022em}
+.it .n,.it .t{text-transform:none;line-height:1.02;letter-spacing:-.022em}
 .it .n{font-variant-numeric:tabular-nums}
-.it .a{grid-column:2;font-size:max(9.5px,calc(9.5*var(--u)));line-height:1.25;text-transform:uppercase;letter-spacing:.03em;color:var(--mute);padding-top:4px}
+.it .a{grid-column:2;font-size:max(9.5px,calc(9.5*var(--u)));line-height:1.25;text-transform:none;letter-spacing:0;color:var(--mute);padding-top:4px}
 @media (min-width:900px){
   .it{grid-template-columns:.78em 1fr calc(230*var(--u));align-items:end}
   .it .a{grid-column:3;font-size:max(11px,calc(11*var(--u)));text-align:right;padding:0 0 calc(6*var(--u))}
@@ -84,7 +84,7 @@ a{color:inherit}
 
 .b3{padding:calc(.9*var(--fs)) var(--pad) 0}
 
-.foot{display:flex;flex-direction:column;gap:6px;margin-top:80px;padding:10px var(--pad) 26px;border-top:1px solid var(--wire-soft);font-size:max(9.5px,calc(9.5*var(--u)));text-transform:uppercase;letter-spacing:.03em;color:var(--mute);line-height:1.3}
+.foot{display:flex;flex-direction:column;gap:6px;margin-top:80px;padding:10px var(--pad) 26px;border-top:1px solid var(--wire-soft);font-size:max(9.5px,calc(9.5*var(--u)));text-transform:none;letter-spacing:0;color:var(--mute);line-height:1.3}
 .foot .links{display:flex;flex-wrap:wrap;gap:4px 12px}
 .foot a{text-underline-offset:2px}
 .foot .res{color:var(--ink)}

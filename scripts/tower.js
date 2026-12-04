@@ -68,7 +68,7 @@ function tower(desk, mode, hP, hC, pid) {
   });
   // Gruppensummen rechts: Betrag groß (18 px), Callname klein darunter
   const sum = (ym, big, name) => `<text class="tot tx-l" x="${sx}" y="${f1(ym)}" text-anchor="end">${big}</text><text class="tx tx-s" x="${sx}" y="${f1(ym + SS * 1.4)}" text-anchor="end">${name}</text>`;
-  h += sum(conTop + (conBottom - conTop) / 2 + LS * .3, eur(CTOT), desk ? 'ME/CFS CONSOLIDATION CALL 2026' : 'CONSOLIDATION CALL 2026');
+  h += sum(conTop + (conBottom - conTop) / 2 + LS * .3, eur(CTOT), desk ? 'ME/CFS Consolidation Call 2026' : 'Consolidation Call 2026');
   const pEnd = flip ? projBottom : bottom;
   if (desk) h += sum(pTop + (pEnd - pTop) / 2 - SS * .4, eur(TOT), 'ME/CFS 2024 · 7 PROJECTS');
   else { // Handy: Summe in der Lücke über den Projekten, sonst stößt sie an die Namen

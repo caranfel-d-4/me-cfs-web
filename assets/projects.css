@@ -35,7 +35,7 @@
 .tl li{border-bottom:1px solid var(--wire-soft)}
 .tl li:first-child{border-top:1px solid var(--ink)}
 .tl a{display:grid;grid-template-columns:5.6em 1fr auto;gap:8px;padding:6px 0;width:100%}
-.tl .n,.tl .a{color:var(--mute);font-size:.85em;text-transform:uppercase;letter-spacing:.03em;align-self:center}
+.tl .n,.tl .a{color:var(--mute);font-size:.85em;text-transform:none;letter-spacing:0;align-self:center}
 .tl a:hover .n,.tl a:hover .a{color:inherit}
 /* Liste nur für Screenreader, auch auf dem Handy (01.11.2026: „extra Auflistung überflüssig“) */
 .tl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -47,14 +47,14 @@
 /* Projektseite: Foto (Platzhalter, bis die Freigabe da ist), Steckbrief, Text, Originaltitel */
 .pic{margin:0 var(--pad);display:flex;flex-direction:column;gap:6px}
 .pic .photo{display:block;width:100%;aspect-ratio:3/2;background:var(--wire-soft)}
-.pic figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;font-size:max(9.5px,calc(9.5*var(--u)));text-transform:uppercase;letter-spacing:.03em;color:var(--mute);line-height:1.3}
+.pic figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;font-size:max(9.5px,calc(9.5*var(--u)));text-transform:none;letter-spacing:0;color:var(--mute);line-height:1.3}
 @media (min-width:900px){.pic figcaption{font-size:max(10.5px,calc(11*var(--u)))}}
 .pic+.cols{margin-top:calc(40*var(--u))}
 @media (min-width:900px){.pic+.cols{margin-top:calc(64*var(--u))}}
 
 .meta{margin:0;display:grid;grid-template-columns:1fr;font-size:max(12.5px,calc(12.5*var(--u)));line-height:1.35}
 .meta>div{display:grid;grid-template-columns:5.5em 1fr;gap:10px;padding:5px 0;border-bottom:1px solid var(--wire-soft)}
-.meta dt{color:var(--mute);text-transform:uppercase;letter-spacing:.03em;font-size:.82em;padding-top:.15em}
+.meta dt{color:var(--mute);text-transform:none;letter-spacing:0;font-size:.82em;padding-top:.15em}
 .meta dd{margin:0}
 @media (min-width:900px){
   .meta{grid-template-columns:repeat(4,1fr);gap:0 calc(18*var(--u));font-size:max(13px,calc(14*var(--u)))}
