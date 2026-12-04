@@ -11,6 +11,7 @@ const P = [ // Call 2024, von unten nach oben
   {nr:'018', ac:'OxMRI', eur:96550}
 ];
 const C = [ // Consolidation Call 2026, von unten nach oben; from = Projekt aus dem Call 2024, auf dem es aufbaut
+  // seit 04.12.2026 steht im Turm der Projektname (t), nicht die Person (ac)
   {nr:'003', ac:'Wielscher', t:'Rare variants and epigenome', eur:999169, from:'002'},
   {nr:'004', ac:'Haider', t:'Treatment response', eur:999930, from:'018'}
 ];
@@ -70,8 +71,8 @@ function tower(desk, mode, hP, hC, pid) {
   });
   (call ? C : []).forEach((c, i) => {
     const [y, hh] = yc[i];
-    const inner = `${rect(y, hh, 'c', r)}<text class="pl tx-l" x="${f1(nx)}" y="${f1(y + hh / 2 + LS * .36)}">${c.ac}</text><text class="tx tx-s" x="${f1(nx)}" y="${f1(y + hh / 2 + LS * .36 + SS * 1.3)}">builds on ${P.find(p => p.nr === c.from).ac}</text>`;
-    h += call ? `<a class="slab" href="${hC}${c.nr}/" aria-label="Consortium ${c.ac}, ${c.t}, ${eur(c.eur)}"><title>${c.ac} · ${eur(c.eur)}</title>${inner}</a>` : `<g class="blk">${inner}</g>`;
+    const inner = `${rect(y, hh, 'c', r)}<text class="pl tx-l" x="${f1(nx)}" y="${f1(y + hh / 2 + LS * .36)}">${c.t}</text><text class="tx tx-s" x="${f1(nx)}" y="${f1(y + hh / 2 + LS * .36 + SS * 1.3)}">builds on ${P.find(p => p.nr === c.from).ac}</text>`;
+    h += call ? `<a class="slab" href="${hC}${c.nr}/" aria-label="Consortium ${c.ac}, ${c.t}, ${eur(c.eur)}"><title>${c.t} · ${eur(c.eur)}</title>${inner}</a>` : `<g class="blk">${inner}</g>`;
   });
   // Seit 04.12.2026 keine Summen mehr in der Grafik: Gesamtsumme groß unter der Grafik (div.total, wie money/ und biobank/)
   // call/: Summen in der Grafik, je unter ihrem Call (Consolidation dunkel, 2024 hellgrau)
@@ -81,7 +82,7 @@ function tower(desk, mode, hP, hC, pid) {
   return `<svg data-fit class="tw ${desk ? 'dk' : 'ph'}${call ? ' call' : ''}" viewBox="0 0 ${W} ${f1(H)}" aria-hidden="true">` + h + '</svg>';
 }
 
-const list = (hP, hC, call) => [...(call ? C : []).map(c => `          <li><a class="bk" href="${hC}${c.nr}/"><span class="t">${c.ac}</span><span class="a">${eur(c.eur)}</span></a></li>`),
+const list = (hP, hC, call) => [...(call ? C : []).map(c => `          <li><a class="bk" href="${hC}${c.nr}/"><span class="t">${c.t}</span><span class="a">${eur(c.eur)}</span></a></li>`),
   ...P.map(p => `          <li><a class="bk" href="${hP}${p.nr}/"><span class="t">${p.ac}</span><span class="a">${eur(p.eur)}</span></a></li>`)].join('\n');
 const AL = {
   call: 'A tower of boxes, each as high as its amount: on top, two large green boxes for the Consolidation Call, € 1,999,099 for two consortia awarded in October 2026: Haider, building on OxMRI, and Wielscher, building on CSF genetics. Below, € 1,999,099 in total. Then seven small grey boxes, the exploratory projects they build on, € 695,445 in total. Each box links to its page.',
