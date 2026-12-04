@@ -93,20 +93,19 @@ a{color:inherit}
 }
 @media (prefers-reduced-motion: reduce){.kw,.kw .u{transition:none}}
 
-/* Seitenübergänge (Audit 04.12.2026, Idee A; Logik in assets/vt.js). Ohne „Bewegung reduzieren“, nur unterstützende Browser. */
+/* Seitenübergänge seit 04.12.2026: nur ruhige Überblendung 0,5 s, kein „Satz wird Überschrift“ mehr (Logik in assets/vt.js).
+   Pfeile ←/→ mit einem Hauch Richtung (16 px). Kopfzeile und Satzleiste bleiben stehen. Ohne „Bewegung reduzieren“. */
 @media (prefers-reduced-motion:no-preference){
   @view-transition{navigation:auto}
-  ::view-transition-old(root),::view-transition-new(root){animation-duration:.32s;animation-timing-function:cubic-bezier(.4,0,.2,1)}
-  ::view-transition-group(vt-head){animation-duration:.6s;animation-timing-function:cubic-bezier(.4,0,.2,1)}
-  ::view-transition-old(vt-head),::view-transition-new(vt-head){height:100%;object-fit:contain;object-position:left top;animation-duration:.6s}
+  ::view-transition-old(root),::view-transition-new(root){animation-duration:.5s;animation-timing-function:cubic-bezier(.25,.1,.25,1)}
   .sub-hd{view-transition-name:vt-hd}
   .sbar{view-transition-name:vt-bar}
-  html:active-view-transition-type(fwd)::view-transition-old(root){animation:.42s cubic-bezier(.4,0,.2,1) both vt-out-l}
-  html:active-view-transition-type(fwd)::view-transition-new(root){animation:.42s cubic-bezier(.4,0,.2,1) both vt-in-r}
-  html:active-view-transition-type(back)::view-transition-old(root){animation:.42s cubic-bezier(.4,0,.2,1) both vt-out-r}
-  html:active-view-transition-type(back)::view-transition-new(root){animation:.42s cubic-bezier(.4,0,.2,1) both vt-in-l}
+  html:active-view-transition-type(fwd)::view-transition-old(root){animation:.5s cubic-bezier(.25,.1,.25,1) both vt-out-l}
+  html:active-view-transition-type(fwd)::view-transition-new(root){animation:.5s cubic-bezier(.25,.1,.25,1) both vt-in-r}
+  html:active-view-transition-type(back)::view-transition-old(root){animation:.5s cubic-bezier(.25,.1,.25,1) both vt-out-r}
+  html:active-view-transition-type(back)::view-transition-new(root){animation:.5s cubic-bezier(.25,.1,.25,1) both vt-in-l}
 }
-@keyframes vt-out-l{to{opacity:0;transform:translateX(-56px)}}
-@keyframes vt-in-r{from{opacity:0;transform:translateX(56px)}}
-@keyframes vt-out-r{to{opacity:0;transform:translateX(56px)}}
-@keyframes vt-in-l{from{opacity:0;transform:translateX(-56px)}}
+@keyframes vt-out-l{to{opacity:0;transform:translateX(-16px)}}
+@keyframes vt-in-r{from{opacity:0;transform:translateX(16px)}}
+@keyframes vt-out-r{to{opacity:0;transform:translateX(16px)}}
+@keyframes vt-in-l{from{opacity:0;transform:translateX(-16px)}}
