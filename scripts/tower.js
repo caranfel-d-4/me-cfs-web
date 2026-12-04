@@ -46,10 +46,10 @@ function tower(desk, mode, hP, hC, pid) {
     // Seit 04.12.2026 (ihr Wunsch): Summe der Consolidation Call zwischen den beiden Calls, die 2024-Projekte in derselben
     // Reihenfolge wie auf projects/ (oben SevereME/CFS … unten OxMRI), darunter ihre Summe in Hellgrau
     var sumC = conBottom + 18 * K;
-    yy = pTop = sumC + BIG + SS * 2.2 + 22 * K;
+    yy = pTop = sumC + BIG + 30 * K;   // seit 04.12.2026 ohne Unterzeile unter der Summe
     for (let i = 0; i < P.length; i++) { const hh = P[i].eur / 100000 * U; ys[i] = [yy, hh]; yy += hh + gP; }
     var sumP = yy - gP + 18 * K;
-    bottom = sumP + BIG + SS * 2.2;
+    bottom = sumP + BIG;
   } else {
     yy = pTop = top;
     for (let i = 0; i < P.length; i++) { const hh = P[i].eur / 100000 * U; ys[i] = [yy, hh]; yy += hh + gP; }
@@ -62,7 +62,8 @@ function tower(desk, mode, hP, hC, pid) {
   let h = '';
   const rect = (y, hh, cls, rr) => `<rect class="bx ${cls}" x="0" y="${f1(y)}" width="${w}" height="${f1(hh)}" rx="${rr}"/>`;
   // Seit 04.12.2026 ohne Projektnummern (intern, Audit 04.12.): nur der Name
-  const label = (y, hh, name) => `<text class="pl tx-s" x="${f1(nx)}" y="${f1(y + hh / 2 + SS * .36)}">${name}</text>`;
+  // Projektnamen seit 04.12.2026 in Fließtextgröße 18 px (ihr Wunsch)
+  const label = (y, hh, name) => `<text class="pl" x="${f1(nx)}" y="${f1(y + hh / 2 + 18 * K * .34)}" style="font-size:calc(18px*var(--k))">${name}</text>`;
   P.forEach((p, i) => {
     const [y, hh] = ys[i];
     h += `<a class="slab" href="${hP}${p.nr}/" aria-label="Project ${p.ac}, ${eur(p.eur)}"><title>${p.ac} · ${eur(p.eur)}</title>${rect(y, hh, 'p', rp)}${label(y, hh, p.ac)}</a>`;
@@ -74,7 +75,7 @@ function tower(desk, mode, hP, hC, pid) {
   });
   // Seit 04.12.2026 keine Summen mehr in der Grafik: Gesamtsumme groß unter der Grafik (div.total, wie money/ und biobank/)
   // call/: Summen in der Grafik, je unter ihrem Call (Consolidation dunkel, 2024 hellgrau)
-  const sumBlock = (y, big, d, grey) => `<text class="tot${grey ? ' lt' : ''}" x="0" y="${f1(y + BIG * .78)}" style="font-size:calc(44px*var(--k))">${big}</text><text class="tx tx-s${grey ? ' lt' : ''}" x="0" y="${f1(y + BIG + SS * 1.35)}">${d}</text>`;
+  const sumBlock = (y, big, d, grey) => `<text class="tot${grey ? ' lt' : ''}" x="0" y="${f1(y + BIG * .78)}" style="font-size:calc(44px*var(--k))">${big}</text>`;  // ohne Unterzeile (04.12.2026)
   if (call) h += sumBlock(sumC, eur(CTOT), 'In total · 2 consortia · ME/CFS Consolidation Call 2026', false) + sumBlock(sumP, eur(TOT), 'In total · 7 projects · ME/CFS 2024', true);
   const H = bottom + 4;
   return `<svg data-fit class="tw ${desk ? 'dk' : 'ph'}${call ? ' call' : ''}" viewBox="0 0 ${W} ${f1(H)}" aria-hidden="true">` + h + '</svg>';
@@ -95,7 +96,7 @@ for (const [file, mode, hP, hC, pid] of [['call/index.html', 'call', '../project
   s = s.replace(/(<figcaption class="tl">\s*<ul>\n)[\s\S]*?(\n\s*<\/ul>)/, (m, a, b) => a + list(hP, hC, mode === 'call') + b);
   const tot = mode === 'call'
     ? ''   // call/: Summen stehen in der Grafik
-    : `<div class="total"><span class="sum">${eur(TOT)}</span><span class="d">In total · 7 projects · ME/CFS 2024</span></div>`;
+    : `<div class="total"><span class="sum">${eur(TOT)}</span></div>`;
   s = s.replace(/(<figure class="tower"[\s\S]*?<\/figure>)(\s*<div class="total">[\s\S]*?<\/div><\/div>|\s*<div class="total">.*?<\/span><\/div>)?/, (m, fig) => fig + (tot ? '\n    ' + tot : ''));
   fs.writeFileSync(f, s);
 }

@@ -284,3 +284,11 @@ b,strong{font-weight:inherit}
 @media (min-width:900px){
 .sh,h2.sh,main>.grp .gh{font-size:36px!important;line-height:1.1!important;font-weight:400!important}
 }
+/* 04.12.2026: Jury-Grafik am Handy – letzte Spalte trägt den Randabstand, damit die drei Punktspalten gleich weit auseinander stehen */
+@media (max-width:899px){.pv-mx{grid-template-columns:minmax(0,1fr) 58px 58px calc(58px + var(--pad))!important}}
+/* 04.12.2026: Links innerhalb der Website im Text – unterstrichen, gerader Pfeil → nach dem Wort (wie ↗ bei externen Links) */
+a.in{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em;transition:color 160ms cubic-bezier(.4,0,.2,1)}
+a.in::after{content:"";display:inline-block;width:.8em;height:.8em;margin-left:.15em;vertical-align:-.05em;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h16M14 6l6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h16M14 6l6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat}
+a.in:hover,a.in:focus-visible{color:#005b94;outline:none}
+@media (max-width:899px){a.in{text-decoration:none!important}}
+@media (prefers-reduced-motion:reduce){a.in{transition:none}}
