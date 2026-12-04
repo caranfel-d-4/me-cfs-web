@@ -11,8 +11,10 @@
   var svgs=[].filter.call(document.querySelectorAll('main figure svg, main svg.tw, main svg.fl'),function(s){var r=s.getBoundingClientRect();return r.width>0&&r.height>0;});
   if(!svgs.length)return;
 
+  // Seit 04.12.2026 (ihr Feedback „zu wild“): Wien-Karte (.vmap) ruhig. Straßen und Donau ziehen sich nicht, sondern blenden gemeinsam ein,
+  // Orte blenden ohne Wachsen ein, kaum gestaffelt.
   function prep(svg){
-    var items=[];
+    var items=[],calm=!!svg.closest('.vmap');svg.__calm=calm;
     [].forEach.call(svg.querySelectorAll('rect,circle,ellipse,path,line,polyline,polygon,text'),function(el){
       if(el.closest('defs,clipPath,mask,title'))return;
       var cs=getComputedStyle(el),tag=el.tagName.toLowerCase();
@@ -20,6 +22,7 @@
       if(tag==='text'){items.push({el:el,k:'t'});el.style.opacity='0';return;}
       var stroked=cs.stroke&&cs.stroke!=='none',filled=cs.fill&&cs.fill!=='none'&&cs.fill!=='transparent'&&!/rgba\(.*,\s*0\)/.test(cs.fill);
       // Linien (ohne eigene Strichelung): ziehen sich
+      if(calm&&tag!=='text'){el.style.opacity='0';items.push({el:el,k:(stroked&&!filled)?'f':'c'});return;}
       if(stroked&&!filled&&(tag==='line'||tag==='path'||tag==='polyline')){
         if(cs.strokeDasharray&&cs.strokeDasharray!=='none'){items.push({el:el,k:'t'});el.style.opacity='0';return;}
         el.setAttribute('pathLength','1');el.style.strokeDasharray='1';el.style.strokeDashoffset='1';items.push({el:el,k:'l'});return;
@@ -33,6 +36,12 @@
       else{el.style.transformOrigin='center top';el.style.transform='scaleY(.6)';}
       items.push({el:el,k:'s'});
     });
+    // Türme (svg.tw): von oben nach unten erscheinen, egal in welcher Reihenfolge die Kästchen im Code stehen (call/ hat die 7 Projekte unten zuerst)
+    if(svg.classList.contains('tw')){
+      var ys=items.map(function(it){try{return it.el.getBBox().y;}catch(_){return 0;}});
+      var ix=items.map(function(_,i){return i;}).sort(function(a,b){return ys[a]-ys[b]||a-b;});
+      items=ix.map(function(i){return items[i];});
+    }
     return items;
   }
 
@@ -40,7 +49,9 @@
     var ns=0,nl=0,last=0;
     items.forEach(function(it){
       var el=it.el,d;
-      if(it.k==='s'){d=Math.min(ns++*STEP,MAXD);el.style.transition='transform '+DS+'ms '+EASE+' '+d+'ms, opacity '+(DS*.6)+'ms '+EASE+' '+d+'ms';el.style.transform='';el.style.opacity='';}
+      if(it.k==='f'){d=0;el.style.transition='opacity 1400ms '+EASE;el.style.opacity='';}
+      else if(it.k==='c'){d=Math.min(400+ns++*60,800);el.style.transition='opacity 1200ms '+EASE+' '+d+'ms';el.style.opacity='';}
+      else if(it.k==='s'){d=Math.min(ns++*STEP,MAXD);el.style.transition='transform '+DS+'ms '+EASE+' '+d+'ms, opacity '+(DS*.6)+'ms '+EASE+' '+d+'ms';el.style.transform='';el.style.opacity='';}
       else if(it.k==='l'){d=Math.min(nl++*STEP,MAXD);el.style.transition='stroke-dashoffset '+DL+'ms '+EASE+' '+d+'ms';el.style.strokeDashoffset='0';}
       else{d=TXD;el.style.transition='opacity '+TXT+'ms '+EASE+' '+d+'ms';el.style.opacity='';}
       last=Math.max(last,d+Math.max(DS,DL,TXT));
