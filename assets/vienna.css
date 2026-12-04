@@ -39,15 +39,16 @@
 .body>.sites+.lead{margin-top:32px}
 @media (min-width:900px){.body>.sites+.lead{margin-top:calc(48*var(--u))}}
 .sites{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
-.sites li{display:grid;grid-template-columns:1.6em 1fr;gap:10px;padding:8px 0;border-bottom:1px solid var(--wire-soft);font-size:max(13.5px,calc(13.5*var(--u)));line-height:1.4}
-.sites .n{display:inline-block;width:1.45em;height:1.45em;border-radius:50%;background:var(--ink);color:var(--paper);font-size:.8em;text-align:center;line-height:1.45em}
+.sites li{display:grid;grid-template-columns:2em 1fr;gap:10px;padding:8px 0;border-bottom:1px solid var(--ink);font-size:max(13.5px,calc(13.5*var(--u)));line-height:1.4}
+/* 04.12.2026: Zahl wie im festgelegten Tabellenformat – hellgrau, so groß wie der Name, kein Kreis */
+.sites .n{color:#9d9d9c;font-size:1.2em;line-height:1.1}
 .sites .nm{display:block;text-transform:uppercase;letter-spacing:-.008em;font-size:1.2em;line-height:1.1}
 .sites .ds{color:var(--mute)}
 @media (min-width:900px){.sites li{font-size:max(15px,calc(17*var(--u)));padding:calc(12*var(--u)) 0}}
 
 /* Fünf Wünsche */
 .wish{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink);counter-reset:w}
-.wish li{display:grid;grid-template-columns:2.2em 1fr;gap:10px;padding:8px 0;border-bottom:1px solid var(--wire-soft);font-size:max(13.5px,calc(13.5*var(--u)));line-height:1.4;counter-increment:w}
+.wish li{display:grid;grid-template-columns:2.2em 1fr;gap:10px;padding:8px 0;border-bottom:1px solid var(--ink);font-size:max(13.5px,calc(13.5*var(--u)));line-height:1.4;counter-increment:w}
 .wish li::before{content:counter(w);font-size:1.6em;line-height:1;letter-spacing:-.008em}
 @media (min-width:900px){.wish li{font-size:max(15px,calc(17*var(--u)));padding:calc(12*var(--u)) 0}}
 .body>.src{font-size:max(9.5px,calc(9.5*var(--u)));text-transform:uppercase;letter-spacing:.03em;color:var(--mute);line-height:1.3}

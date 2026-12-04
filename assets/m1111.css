@@ -246,9 +246,12 @@ html,body{overflow-x:clip}
 /* vienna/ Handy (25.11.2026, Audit-Notiz): in der Karte nur die Namen, Projekte/Rolle in der nummerierten Legende darunter */
 .vleg{display:none}
 @media (max-width:899px){
+/* 04.12.2026: Legende im festgelegten Tabellenformat (wie .pv-row): Zahl hellgrau in Textgröße, kein Kreis, Unterzeile 13 grau */
 .vleg{display:block;list-style:none;margin:14px 0 6px;padding:0;border-top:1px solid #181715}
-.vleg li{display:flex;gap:10px;align-items:baseline;padding:9px 0;border-bottom:1px solid #e4e4e3;font-size:13px;line-height:1.3;text-transform:uppercase;letter-spacing:.03em}
-.vleg .vn{flex:0 0 18px;height:18px;border-radius:50%;background:#181715;color:#fff;font-size:11px;line-height:18px;text-align:center;letter-spacing:0;transform:translateY(-1px)}
+.vleg li{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:8px;align-items:center;min-height:64px;box-sizing:border-box;padding:8px 0;border-bottom:1px solid #181715}
+.vleg .vn{font-size:22px;line-height:1;color:#9d9d9c}
+.vleg .vt{font-size:22px;line-height:1.05;text-transform:uppercase;letter-spacing:-.008em}
+.vleg .vs{display:block;margin-top:3px;font-size:13px;line-height:1.2;letter-spacing:.03em;color:#4c4c4b}
 }
 
 /* biobank/ Discover-Me-Vergleich als Kreise wie die Jury-Punkte (25.11.2026): Fläche = Betrag */

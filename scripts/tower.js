@@ -35,12 +35,25 @@ function tower(desk, mode, hP, hC, pid) {
   const nx = w + (desk ? 24 : 16);     // Beginn der Namen
   const sx = W;                        // Summen rechtsbündig
   const yc = [], ys = [];
-  let yy = top;
-  for (let i = C.length - 1; i >= 0; i--) { const hh = C[i].eur / 100000 * U; yc[i] = [yy, hh]; yy += hh + gC; }
-  const conBottom = yy - gC;
-  yy = conBottom + gap;
-  for (let i = P.length - 1; i >= 0; i--) { const hh = P[i].eur / 100000 * U; ys[i] = [yy, hh]; yy += hh + gP; }
-  const bottom = yy - gP;
+  // projects/ seit 04.12.2026 umgedreht (ihr Wunsch): oben 001–018, darunter Wielscher, Haider. call/ unverändert.
+  const flip = !call;
+  let yy, conTop, conBottom, pTop, bottom;
+  if (!flip) {
+    yy = conTop = top;
+    for (let i = C.length - 1; i >= 0; i--) { const hh = C[i].eur / 100000 * U; yc[i] = [yy, hh]; yy += hh + gC; }
+    conBottom = yy - gC;
+    yy = pTop = conBottom + gap;
+    for (let i = P.length - 1; i >= 0; i--) { const hh = P[i].eur / 100000 * U; ys[i] = [yy, hh]; yy += hh + gP; }
+    bottom = yy - gP;
+  } else {
+    yy = pTop = top + (desk ? 0 : 26);  // Handy: Platz für die Projektsumme über den Projekten
+    for (let i = 0; i < P.length; i++) { const hh = P[i].eur / 100000 * U; ys[i] = [yy, hh]; yy += hh + gP; }
+    const pBottom = yy - gP;
+    yy = conTop = pBottom + (desk ? gap : 18);
+    for (let i = 0; i < C.length; i++) { const hh = C[i].eur / 100000 * U; yc[i] = [yy, hh]; yy += hh + gC; }
+    conBottom = bottom = yy - gC;
+    var projBottom = pBottom;
+  }
   let h = '';
   const rect = (y, hh, cls, rr) => `<rect class="bx ${cls}" x="0" y="${f1(y)}" width="${w}" height="${f1(hh)}" rx="${rr}"/>`;
   const label = (y, hh, nr, name) => `<text class="pl tx-s" x="${f1(nx)}" y="${f1(y + hh / 2 + SS * .36)}"><tspan class="lt">${nr}</tspan><tspan dx="${f1(SS * .5)}">${name}</tspan></text>`;
@@ -55,10 +68,11 @@ function tower(desk, mode, hP, hC, pid) {
   });
   // Gruppensummen rechts: Betrag groß (18 px), Callname klein darunter
   const sum = (ym, big, name) => `<text class="tot tx-l" x="${sx}" y="${f1(ym)}" text-anchor="end">${big}</text><text class="tx tx-s" x="${sx}" y="${f1(ym + SS * 1.4)}" text-anchor="end">${name}</text>`;
-  h += sum(top + (conBottom - top) / 2 + LS * .3, eur(CTOT), desk ? 'ME/CFS CONSOLIDATION CALL 2026' : 'CONSOLIDATION CALL 2026');
-  if (desk) h += sum(ys[6][0] + (bottom - ys[6][0]) / 2 - SS * .4, eur(TOT), 'ME/CFS 2024 · 7 PROJECTS');
+  h += sum(conTop + (conBottom - conTop) / 2 + LS * .3, eur(CTOT), desk ? 'ME/CFS CONSOLIDATION CALL 2026' : 'CONSOLIDATION CALL 2026');
+  const pEnd = flip ? projBottom : bottom;
+  if (desk) h += sum(pTop + (pEnd - pTop) / 2 - SS * .4, eur(TOT), 'ME/CFS 2024 · 7 PROJECTS');
   else { // Handy: Summe in der Lücke über den Projekten, sonst stößt sie an die Namen
-    const yb = conBottom + gap - 12;
+    const yb = pTop - 12;
     h += `<text class="tx tx-s" x="${f1(nx)}" y="${f1(yb)}">ME/CFS 2024 · 7 PROJECTS</text><text class="tot tx-l" x="${sx}" y="${f1(yb)}" text-anchor="end">${eur(TOT)}</text>`;
   }
   const H = bottom + 4;
@@ -69,7 +83,7 @@ const list = (hP, hC, call) => [...(call ? C : []).map(c => `          <li><a cl
   ...P.map(p => `          <li><a class="bk" href="${hP}${p.nr}/"><span class="n">${p.nr}</span><span class="t">${p.ac}</span><span class="a">${eur(p.eur)}</span></a></li>`)].join('\n');
 const AL = {
   call: 'A tower of boxes, each as high as its amount: on top, two large green boxes for the Consolidation Call, € 1,999,099 for two consortia awarded in October 2026: 004 Haider, building on project 018, and 003 Wielscher, building on project 002. Below, seven small grey boxes, the exploratory projects they build on, € 695,445. Each box links to its page.',
-  proj: 'A tower of boxes, each as high as its amount: seven small blue boxes, one per exploratory project, about € 100,000 each, € 695,445 in total. On top, two large grey boxes for the two consortia of the Consolidation Call, € 1,999,099. Each project box links to its page.'
+  proj: 'A tower of boxes, each as high as its amount: seven small blue boxes, one per exploratory project from 001 to 018, about € 100,000 each, € 695,445 in total. Below them, two large grey boxes, Wielscher and Haider, for the two consortia of the Consolidation Call, € 1,999,099. Each project box links to its page.'
 };
 for (const [file, mode, hP, hC, pid] of [['call/index.html', 'call', '../projects/', '', 'hc'], ['projects/index.html', 'proj', '', '../call/', 'hp']]) {
   const f = path.join(ROOT, file);
