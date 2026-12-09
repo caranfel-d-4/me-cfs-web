@@ -340,3 +340,6 @@ a.in:hover,a.in:focus-visible{color:#005b94;outline:none}
 /* 09.12.2026: Abstand Kopfzeile → Überschrift kleiner, nach dem 4-px-Raster des WWTF-Designsystems (space-5 = 24 px sichtbar am Handy, space-6 = 32 px am Computer) */
 @media (max-width:899px){body:has(.sub-hd) main:not(:has(>.sib))::before{height:0!important}}
 @media (max-width:899px){.sib{height:0!important;margin-bottom:0!important;overflow:hidden!important}}
+
+/* 09.12.2026: Startseite am Handy, Resources-Knopf soll ohne Scrollen sichtbar sein: Tabellenzeilen 64 → 56 px, Rand oben 48 → 40 px, unten 16 → 12 px */
+@media (max-width:899px){.stage .it{min-height:56px!important;padding-top:5px!important;padding-bottom:5px!important}.stage{padding-top:40px!important;padding-bottom:12px!important}}

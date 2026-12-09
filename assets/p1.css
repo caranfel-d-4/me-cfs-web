@@ -156,3 +156,14 @@ main+.fwrap{--fh:calc(72px + 33px + 14*var(--u))}
 .fwrap .fin2 .logo-btn:focus-visible{outline-color:#fff}
 /* Nach-oben-Knopf (dunkelblau) bleibt über der dunkelblauen Fußzeile sichtbar: feiner weißer Ring, auf Weiß unsichtbar */
 html .btt{box-shadow:0 0 0 1.5px #fff,0 2px 12px rgba(0,0,0,.14)}
+
+/* S3 aus dem Design-Audit (09.12.2026, gewählt): Summen überall gleich wie auf projects/ – Computer 72 px, Handy 44 px,
+   darunter eine kleine graue Zeile (13 / 15 px). Gilt für money/, biobank/, fellowships/ und die Handy-Summe auf projects/.
+   Die Summen in der Turmgrafik auf call/ bleiben Beschriftungen der Grafik. */
+html div.total{display:flex;flex-direction:column;gap:4px}
+html div.total .sum{font-size:44px!important;line-height:1!important;letter-spacing:-.01em!important;text-transform:none}
+@media (min-width:900px){html div.total .sum{font-size:72px!important;letter-spacing:-.012em!important}}
+html div.total .d{font-size:13px!important;line-height:1.3!important;color:#4c4c4b}
+@media (min-width:900px){html div.total .d{font-size:15px!important}}
+.fnet+.total{margin-top:48px}
+.total+dl.meta{margin-top:32px}
