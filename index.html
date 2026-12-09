@@ -90,11 +90,11 @@
     .js .intro{display:block;position:relative;height:100vh;height:100svh;overflow:hidden;background:#fff}
     .no-intro .intro{display:none!important}
     /* Vierte Fassung (09.12., nach „background-image-parallax“): der Satz liegt auf einer weißen Slide (.stage), die beim Scrollen
-       von unten über den Einstieg gezogen wird; der Einstieg darunter wandert halb so schnell nach oben weg (Parallax; im Calm Mode scrollt er normal mit).
+       von unten über den Einstieg gezogen wird; der Einstieg wird als Ganzes wie ein Bild nach oben weggewischt (Schrift und Hintergrund gleich schnell).
        Fünfte Fassung (09.12. abends, ihr Vorbild: das erste Bild im Tutorial-Video): kein Schatten, keine Karte; der Einstieg wird
        wie das Bild weggewischt (sein unterer Rand schneidet ihn ab, der Inhalt wandert halb so schnell nach oben), der Satz folgt im normalen Fluss
        wie die erste Schrift im Tutorial. Lässt man auf halbem Weg los, rastet der Browser sanft ein (scroll-snap). */
-    .intro-in{position:absolute;inset:0;will-change:transform}
+    .intro-in{position:absolute;inset:0}
     .has-intro .stage{position:relative;z-index:1;background:#fff}
     /* Einrasten nur zwischen Einstieg und Satz (.snap setzt das Skript, solange man nicht weiter unten ist), sonst springt die Seite
        am Ende von der Fußzeile zurück zum Satz */
@@ -223,11 +223,8 @@
       var st=document.querySelector('.stage');
       function fs(){var v=st&&st.style.getPropertyValue('--fs');if(v)el.style.setProperty('--fs',v);}
       fs();if(document.fonts)document.fonts.ready.then(function(){setTimeout(fs,50);});addEventListener('resize',function(){setTimeout(fs,120);});
-      // Parallax (09.12. abends, ihr Wunsch): die Einleitung wandert nach oben weg, halb so schnell wie die Slide darüber.
-      // Calm Mode: sie scrollt einfach normal mit.
-      var inn=el.querySelector('.intro-in'),raf=0;
-      function par(){raf=0;var h=el.offsetHeight,y=Math.min(Math.max(scrollY,0),h);var f=(window.wmCalm&&wmCalm())?0:.5;inn.style.transform=y?'translate3d(0,'+(y*f).toFixed(1)+'px,0)':'';}
-      addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(par);},{passive:true});par();
+      // 09.12. abends (ihr Wunsch): kein Parallax mehr. Der Einstieg wird als Ganzes wie ein Bild weggewischt: Schrift und Hintergrund
+      // bewegen sich gleich schnell mit dem Finger nach oben, darunter kommt der Satz.
       // Einrasten: am Handy und ohne Lenis macht es der Browser (scroll-snap im CSS). Mit Lenis (Computer, Calm aus) übernimmt es dieses Stück:
       // kommt die Seite zwischen Einstieg und Satz zur Ruhe, gleitet sie weiter in die Scrollrichtung.
       function sn(){d.classList.toggle('snap',scrollY<el.offsetHeight+2);}
