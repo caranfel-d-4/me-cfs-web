@@ -313,3 +313,17 @@ a.in:hover,a.in:focus-visible{color:#005b94;outline:none}
 /* 09.12.2026 (Audit B5, A4): offene Ergebnisse und Quellenzeilen grau */
 .ac-b p.tbc{color:var(--mute)}
 .src-note{font-size:14px;line-height:1.4;margin-top:18px}
+
+/* 09.12.2026 (ihr Wunsch): Tabelle der Startseite am Computer im Tabellenformat der Unterseiten
+   (wie „Find out more about people living with ME/CFS“): 18 px, Call-Name grau rechts, „reviewed together with patients:“ als Tabellenkopf 18 px.
+   Am Handy hatte sie dieses Format schon (22 px / 13 px). Dazu Luft unter dem Resources-Knopf, damit er nie angeschnitten ist. */
+@media (min-width:900px){
+.stage .lh{font-size:18px!important;line-height:1.25!important;letter-spacing:0!important;padding:0 var(--pad) 8px!important}
+.stage .list{font-size:18px!important}
+.stage .it{grid-template-columns:1.4em minmax(0,1fr) auto!important;column-gap:0!important;align-items:baseline!important;padding:.34em 0 .18em!important}
+.stage .it .n,.stage .it .t{font-size:18px!important;line-height:1.05!important;letter-spacing:0!important}
+.stage .it .n{grid-row:auto!important;align-self:baseline!important}
+.stage .it .a{grid-column:3!important;font-size:15px!important;line-height:1.05!important;padding:0!important;letter-spacing:0!important}
+.stage .it .kw{--ul:1px!important;--ug:1px!important}
+.stage{padding-bottom:calc(28*var(--u) + 28px)!important}
+}

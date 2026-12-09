@@ -133,12 +133,12 @@ html.calm .rb,html.calm .sub-hd .sb-res,html.calm .logo-btn .lg-bg,html.calm .wm
    ans Ende aufgedeckt. Aufbau wie im Tutorial: Hülle .fwrap in Fußzeilenhöhe mit clip-path, darin .fin2 (100vh + Höhe), Fußzeile sticky unten.
    WWTF-Dunkelblau mit weißer Schrift (WWTF-Grau #9d9d9c hätte mit weißer Schrift zu wenig Kontrast). Auf den Unterseiten schließt sie
    direkt an die dunkelblaue Satzleiste an; eine feine helle Linie trennt beide. Oben groß der Titel der Website, unten Funded by. */
-.fwrap{--fh:300px;position:relative;height:var(--fh);margin-top:80px;clip-path:polygon(0% 0,100% 0%,100% 100%,0 100%)}
-@media (min-width:900px){.fwrap{--fh:max(340px,46vh);margin-top:calc(120*var(--u))}}
+.fwrap{--fh:96px;position:relative;height:var(--fh);margin-top:80px;clip-path:polygon(0% 0,100% 0%,100% 100%,0 100%)}
+@media (min-width:900px){.fwrap{--fh:104px;margin-top:calc(120*var(--u))}}
 .sbar+.fwrap{margin-top:0}
 .fwrap .fin2{position:relative;height:calc(100vh + var(--fh));top:-100vh}
-.fwrap .foot{position:sticky;top:calc(100vh - var(--fh));height:var(--fh);box-sizing:border-box;margin:0;border:0;display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding:28px var(--pad) calc(28px + env(safe-area-inset-bottom));background:#005b94;color:#fff;font-size:max(11.5px,calc(11.5*var(--u)))}
-@media (min-width:900px){.fwrap .foot{flex-direction:column;justify-content:space-between;padding:calc(28*var(--u)) var(--pad);font-size:max(13px,calc(13.5*var(--u)))}}
+.fwrap .foot{position:sticky;top:calc(100vh - var(--fh));height:var(--fh);box-sizing:border-box;margin:0;border:0;display:flex;flex-direction:column;justify-content:flex-end;gap:24px;padding:22px var(--pad) calc(28px + env(safe-area-inset-bottom));background:#005b94;color:#fff;font-size:max(11.5px,calc(11.5*var(--u)))}
+@media (min-width:900px){.fwrap .foot{flex-direction:column;justify-content:flex-end;padding:28px var(--pad);font-size:max(13px,calc(13.5*var(--u)))}}
 .sbar+.fwrap .foot{border-top:1px solid rgba(255,255,255,.28)}
 .fwrap .ft{margin:0;font-size:44px;line-height:1.02;letter-spacing:-.02em;text-transform:none;color:#fff}
 @media (min-width:900px){.fwrap .ft{font-size:clamp(44px,4.6vw,80px);letter-spacing:-.012em}}
