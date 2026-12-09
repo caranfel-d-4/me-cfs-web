@@ -54,7 +54,14 @@ function run(){
    tr.addEventListener('click',function(){if(sw){sw=false;return;}go(1);});
    tr.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();go(1);}else if(e.key==='ArrowLeft'){e.preventDefault();go(-1);}});
    ct.addEventListener('click',function(){go(1);});upd();
-   pic.innerHTML='';pic.appendChild(tr);pic.appendChild(ct);
+   // 09.12.2026 (ihr Wunsch): weißer Pfeil unten rechts im Foto, erscheint nach 2 s, damit man sieht, dass man weiterblättern kann
+   var nx=document.createElement('button');nx.type='button';nx.className='pv-nx';nx.setAttribute('aria-label','Next photo');
+   nx.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>';
+   nx.addEventListener('click',function(e){e.stopPropagation();go(1);});
+   nx.addEventListener('pointerdown',function(e){e.stopPropagation();});nx.addEventListener('pointerup',function(e){e.stopPropagation();});
+   tr.appendChild(nx);setTimeout(function(){nx.classList.add('on');},2000);
+   // Zähler 1/2 seit 09.12.2026 rechts über dem Foto
+   pic.innerHTML='';pic.appendChild(ct);pic.appendChild(tr);
   }
   [].slice.call(per.children).forEach(function(c){if(c!==pic&&!c.classList.contains('head'))c.remove();});
   per.appendChild(acc);
