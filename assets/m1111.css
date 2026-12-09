@@ -308,3 +308,7 @@ a.in:hover,a.in:focus-visible{color:#005b94;outline:none}
 .zq>cite{grid-column:2;display:block;font-style:normal;font-size:15px;line-height:1.35;letter-spacing:0;color:#4c4c4b}
 .hl{background:linear-gradient(to bottom,transparent 39%,#bad150 39%,#bad150 72%,transparent 72%);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .06em}
 @media (min-width:900px){.zq{margin-top:36px;column-gap:14px}.zq>.zq-m{font-size:150px}.zq>p{font-size:28px;line-height:1.28}.zq>cite{font-size:16px}}
+
+/* 09.12.2026 (Audit B5, A4): offene Ergebnisse und Quellenzeilen grau */
+.ac-b p.tbc{color:var(--mute)}
+.src-note{font-size:14px;line-height:1.4;margin-top:18px}

@@ -28,9 +28,9 @@ function net(desk) {
     b += `<a class="fa" href="${e.h}"><circle class="ff" cx="${f1(X(x))}" cy="${f1(Y(y))}" r="${desk ? 7 : 6}"/><text class="tx-s fm" x="${f1(a === 'end' ? X(x) - o : X(x) + o)}" y="${f1(dy ? Y(y) + dy : Y(y) - (desk ? 10 : 8))}"${a ? ' text-anchor="end"' : ''}>${e.n}</text></a>`; });
   return `<svg data-fit class="fn ${desk ? 'dk' : 'ph'}" viewBox="0 0 ${W} ${H}" aria-hidden="true">${b}</svg>`;
 }
-const LIST = [['Karen Giménez Orenga','Valencia → MedUni Wien','5 months'],['Leonardo Vincenzi','MedUni Wien → Cambridge','5 months'],
-  ['Daniel García de Otazo','TU Wien → Daejeon, South Korea','6 months'],['Maria Ljungström','Valencia → MedUni Wien','6 months'],
-  ['Jordan McGing','Oxford → MedUni Wien','5 months'],['Magdalena Eitenberger','University of Vienna → UC Dublin','6 months']];
+const LIST = [['Karen Giménez Orenga','Valencia → MedUni Vienna','5 months'],['Leonardo Vincenzi','MedUni Vienna → Cambridge','5 months'],
+  ['Daniel García de Otazo','TU Wien → Daejeon, South Korea','6 months'],['Maria Ljungström','Valencia → MedUni Vienna','6 months'],
+  ['Jordan McGing','Oxford → MedUni Vienna','5 months'],['Magdalena Eitenberger','University of Vienna → UC Dublin','6 months']];
 const fig = `<figure class="fnet" aria-label="Three fellows go from Vienna: Daniel García de Otazo to Daejeon, South Korea, Leonardo Vincenzi to Cambridge, UK, Magdalena Eitenberger to Dublin, Ireland. Three come to Vienna: Karen Giménez Orenga and Maria Ljungström from Valencia, Spain, Jordan McGing from Oxford, UK.">
           ${net(false)}
           ${net(true)}
