@@ -120,3 +120,7 @@
 /* 04.12.2026: Absatz unter der Grafik, wie die einzelnen Calls finanziert sind */
 .wide>.lead.fund{margin:calc(24*var(--u)) 0 0;max-width:62em}
 @media (min-width:900px){.wide>.lead.fund{margin-top:40px}}
+
+/* 09.12.2026 (V2, Canvas „WMEW Impact 12.04“): Kapseln mit runden Enden, Beträge groß am Ende der Kapsel */
+svg[data-fit] .amb{font-size:calc(30px*var(--k,1));letter-spacing:-.01em}
+@media (min-width:900px){svg[data-fit] .amb{font-size:calc(34px*var(--k,1))}}

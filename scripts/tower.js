@@ -61,7 +61,8 @@ function tower(desk, mode, hP, hC, pid) {
     var projBottom = pBottom;
   }
   let h = '';
-  const rect = (y, hh, cls, rr) => `<rect class="bx ${cls}" x="0" y="${f1(y)}" width="${w}" height="${f1(hh)}" rx="${rr}"/>`;
+  // Seit 09.12.2026 (V4, Canvas „WMEW Impact 12.04“): Projekt-Platten mit runden Enden wie die Kapseln auf money/
+  const rect = (y, hh, cls, rr) => `<rect class="bx ${cls}" x="0" y="${f1(y)}" width="${w}" height="${f1(hh)}" rx="${cls === 'p' ? f1(Math.min(hh, w) / 2) : rr}"/>`;
   // Seit 04.12.2026 ohne Projektnummern (intern, Audit 04.12.): nur der Name
   // Projektnamen seit 04.12.2026 in Fließtextgröße 18 px (ihr Wunsch)
   const label = (y, hh, name) => `<text class="pl" x="${f1(nx)}" y="${f1(y + hh / 2 + 18 * K * .34)}" style="font-size:calc(18px*var(--k))">${name}</text>`;
@@ -78,6 +79,8 @@ function tower(desk, mode, hP, hC, pid) {
   // call/: Summen in der Grafik, je unter ihrem Call (Consolidation dunkel, 2024 hellgrau)
   const sumBlock = (y, big, d, grey) => `<text class="tot${grey ? ' lt' : ''}" x="0" y="${f1(y + BIG * .78)}" style="font-size:calc(44px*var(--k))">${big}</text>`;  // ohne Unterzeile (04.12.2026)
   if (call) h += sumBlock(sumC, eur(CTOT), 'In total · 2 consortia · ME/CFS Consolidation Call 2026', false) + sumBlock(sumP, eur(TOT), 'In total · 7 projects · ME/CFS 2024', true);
+  // Seit 09.12.2026 (V4): auf projects/ am Computer die Summe groß rechts neben dem Turm (72 px), darunter 18 px
+  if (!call && desk) h += `<text class="tot" text-anchor="end" x="${W}" y="${f1(top + 72 * K * .78)}" style="font-size:calc(72px*var(--k))">${eur(TOT)}</text><text class="pl" text-anchor="end" x="${W}" y="${f1(top + 72 * K * .78 + 34 * K)}" style="font-size:calc(18px*var(--k))">${P.length} exploratory projects</text>`;
   const H = bottom + 4;
   return `<svg data-fit class="tw ${desk ? 'dk' : 'ph'}${call ? ' call' : ''}" viewBox="0 0 ${W} ${f1(H)}" aria-hidden="true">` + h + '</svg>';
 }

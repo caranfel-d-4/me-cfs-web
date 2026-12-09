@@ -83,3 +83,6 @@
 .tower+.total .sum{font-size:44px!important;line-height:1!important;letter-spacing:-.01em}
 .tower+.total .d{font-size:13px!important;line-height:1.3!important;color:var(--mute)}
 @media (min-width:900px){.tower+.total .d{font-size:15px!important}}
+
+/* 09.12.2026 (V4): am Computer steht die Summe groß im Turm, die Summe darunter nur am Handy */
+@media (min-width:900px){.tower+.total{display:none!important}}
