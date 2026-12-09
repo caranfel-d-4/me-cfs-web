@@ -87,8 +87,11 @@
     .intro{display:none}
     .js .intro{display:block;position:relative;height:100vh;height:100svh;background:#fff}
     .no-intro .intro{display:none!important}
-    .has-intro .wwtf-mark{top:calc(100vh + 12px);top:calc(100svh + 12px)}
-    @media (min-width:900px){.has-intro .wwtf-mark{top:calc(100vh + 12*var(--u) + 4px);top:calc(100svh + 12*var(--u) + 4px)}}
+    /* Kopfzeile friert (09.12., dritte Fassung): das WWTF-Zeichen steht von Anfang an oben rechts und bleibt beim Scrollen fest,
+       bis der Satz erreicht ist; dann sitzt es wieder wie gewohnt über dem Satz (.past, gleiche Stelle, daher kein Sprung) */
+    .has-intro .wwtf-mark{position:fixed}
+    .has-intro .wwtf-mark.past{position:absolute;top:calc(100vh + 12px);top:calc(100svh + 12px)}
+    @media (min-width:900px){.has-intro .wwtf-mark.past{top:calc(100vh + 12*var(--u) + 4px);top:calc(100svh + 12*var(--u) + 4px)}}
     .intro .hint{position:absolute;inset:0;margin:0;display:grid;place-items:center;padding:0 var(--pad);text-align:center;font-size:var(--fs,44px);line-height:1.02;letter-spacing:-.022em;text-transform:none}
     @media (max-width:899px){.intro .hint{font-size:44px;letter-spacing:-.02em}}
     .intro .hint>span{grid-area:1/1;max-width:12em;opacity:0}
@@ -96,20 +99,17 @@
     @media (hover:none){.intro .hint .tch{display:inline}.intro .hint .ptr{display:none}}
     .intro .l1.on,.intro .l2.on{opacity:1;transition:opacity 1.6s ease}
     .intro .l1.off{opacity:0;transition:opacity 1.3s ease}
-    .intro .scroll-cue,.intro .calm-sw{opacity:0}
-    .intro.cue .scroll-cue{opacity:1;transition:opacity 1.2s ease}
-    .intro.go .calm-sw{opacity:1;transition:opacity 1.2s ease .6s}
-    .intro .scroll-cue{position:absolute;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);padding:8px 16px;border:0;background:none;font:inherit;cursor:pointer}
-    .intro .scroll-cue svg{width:40px}
-    .intro .scroll-cue .d,.intro .scroll-cue .h{animation:none;stroke-dashoffset:0}
-    /* Schalter Calm mode: unten links; an = Dunkelblau */
-    .calm-sw{position:absolute;left:var(--pad);bottom:calc(20px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px;min-height:44px;padding:0;border:0;background:none;font:inherit;font-size:15px;line-height:1;letter-spacing:0;text-transform:none;color:var(--ink);cursor:pointer}
-    @media (max-width:899px){.calm-sw{font-size:14px}}
-    .calm-sw .tr{position:relative;flex:none;width:40px;height:22px;border-radius:99px;background:#cfcfce;transition:background-color .4s ease}
-    .calm-sw .kn{position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .4s cubic-bezier(.4,0,.2,1)}
-    .calm-sw[aria-checked="true"] .tr{background:#005b94}
-    .calm-sw[aria-checked="true"] .kn{transform:translateX(18px)}
-    .calm-sw:focus-visible{outline:2px solid #005b94;outline-offset:4px;border-radius:4px}
+    .intro .hint .me{color:var(--navy)}
+    .intro .calm-sw{opacity:0}
+    .intro.go .calm-sw{opacity:1;transition:opacity 1.2s ease .6s,background-color .45s ease,color .45s ease,box-shadow .45s ease}
+    /* Knopf Calm mode (dritte Fassung): unten rechts, Pille wie der Resources-Knopf, nur in WWTF-Dunkelblau mit weißer Schrift.
+       Eingeschaltet wechseln die Farben: weiß mit dunkelblauem Rand und dunkelblauer Schrift, Aufschrift „Calm mode on“. Schrift 22/24 px wie die Knöpfe */
+    .calm-sw{position:absolute;right:var(--pad);bottom:calc(22px + env(safe-area-inset-bottom));display:inline-block;margin:0;border:0;border-radius:99px;padding:.26em .55em .22em;background:var(--navy);color:#fff;box-shadow:inset 0 0 0 2px var(--navy);font:inherit;font-size:22px;line-height:1;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap;cursor:pointer}
+    @media (min-width:900px){.calm-sw{font-size:24px;bottom:calc(28*var(--u))}}
+    .calm-sw .st{display:none}
+    .calm-sw[aria-pressed="true"]{background:#fff;color:var(--navy)}
+    .calm-sw[aria-pressed="true"] .st{display:inline}
+    .calm-sw:focus-visible{outline:2px solid var(--navy);outline-offset:3px}
     /* WWTF-Schriftzug (wwtf-mark-black.svg aus dem Design System) klein rechts oben im Eck; im Dunkelmodus in Textfarbe, damit er sichtbar bleibt */
     .wwtf-mark{position:absolute;top:12px;right:var(--pad);z-index:5;display:block;height:28px;width:auto;aspect-ratio:112.3/31.9;fill:#181715}
     /* Zeichen 28 px hoch wie auf den Unterseiten (26.10.2026), Satz rückt um den Zuwachs nach unten */
@@ -131,9 +131,8 @@
 </head>
 <body>
   <div class="intro">
-    <button class="calm-sw" type="button" role="switch" aria-checked="false"><span class="tr" aria-hidden="true"><span class="kn"></span></span><span class="lb">Calm mode</span></button>
-    <p class="hint"><span class="l1">To find out more,</span> <span class="l2"><span class="ptr">click</span><span class="tch">tap</span> any part of the sentence.</span></p>
-    <button class="scroll-cue" type="button" aria-label="Continue to the sentence"></button>
+    <p class="hint"><span class="l1">What has WWTF done for <span class="me">ME/CFS</span> research?</span> <span class="l2"><span class="ptr">Click</span><span class="tch">Tap</span> any part of the sentence to find out.</span></p>
+    <button class="calm-sw" type="button" aria-pressed="false">Calm mode<span class="st"> on</span></button>
   </div>
   <svg class="wwtf-mark" viewBox="27.7 15.9 112.3 31.9" role="img" aria-label="WWTF"><polygon points="27.7,23 31,23 35.7,34.3 39.9,23.4 40.6,23.4 45,34.3 49.6,23 52.7,23 45.3,40.8 44.5,40.8 40.2,29.7 35.9,40.8 35.2,40.8"/><polygon points="62.8,23 66.1,23 70.7,34.3 75,23.4 75.7,23.4 80,34.3 84.7,23 87.8,23 80.4,40.8 79.6,40.8 75.3,29.7 71,40.8 70.2,40.8"/><polygon points="99.2,26 99.2,23.1 114.5,23.1 114.5,26 108.4,26 108.4,40.7 105.2,40.7 105.2,26"/><polygon points="128.2,23.1 140,23.1 140,26 131.3,26 131.3,31.1 138.6,31.1 138.6,33.8 131.3,33.8 131.3,40.7 128.2,40.7"/><rect x="57.3" y="15.9" width="1.1" height="31.9"/><rect x="92.3" y="15.9" width="1.1" height="31.9"/><rect x="120.3" y="15.9" width="1.1" height="31.9"/></svg>
   <!-- Satzglieder führen später auf ihre Kapitel; bis die gebaut sind, zeigen sie auf # -->
@@ -183,12 +182,15 @@
       try{sessionStorage.setItem('wm-intro','1');}catch(e){}
       if('scrollRestoration' in history)history.scrollRestoration='manual';
       scrollTo(0,0);
-      var l1=el.querySelector('.l1'),l2=el.querySelector('.l2'),sw=el.querySelector('.calm-sw'),cue=el.querySelector('.scroll-cue');
-      sw.setAttribute('aria-checked',String(!!(window.wmCalm&&wmCalm())));
-      sw.addEventListener('click',function(){var on=sw.getAttribute('aria-checked')!=='true';sw.setAttribute('aria-checked',String(on));if(window.wmSetCalm)wmSetCalm(on);});
+      var l1=el.querySelector('.l1'),l2=el.querySelector('.l2'),sw=el.querySelector('.calm-sw'),mk=document.querySelector('.wwtf-mark');
+      sw.setAttribute('aria-pressed',String(!!(window.wmCalm&&wmCalm())));
+      sw.addEventListener('click',function(){var on=sw.getAttribute('aria-pressed')!=='true';sw.setAttribute('aria-pressed',String(on));if(window.wmSetCalm)wmSetCalm(on);});
+      // Kopfzeile friert: Zeichen fest, bis der Satz erreicht ist
+      function pin(){if(mk)mk.classList.toggle('past',scrollY>=el.offsetHeight-1);}
+      pin();addEventListener('scroll',pin,{passive:true});addEventListener('resize',pin);
       // Zeitfolge wie der Hallo-Bildschirm, in Schleife: Zeile 1 steht 3,2 s, Pause 1,4 s, Zeile 2 steht 4,2 s, Pause 1,4 s, wieder Zeile 1 …
-      // Scrollpfeil ab 6,4 s; Schleife ruht, solange der Einstieg nicht zu sehen ist
-      var hint=el.querySelector('.hint');hint.setAttribute('aria-label',hint.textContent.replace(/\s+/g,' ').replace('clicktap',matchMedia('(hover:none)').matches?'tap':'click'));
+      // Schleife ruht, solange der Einstieg nicht zu sehen ist
+      var hint=el.querySelector('.hint');hint.setAttribute('aria-label',hint.textContent.replace(/\s+/g,' ').replace('ClickTap',matchMedia('(hover:none)').matches?'Tap':'Click'));
       l1.setAttribute('aria-hidden','true');l2.setAttribute('aria-hidden','true');
       function show(x){x.classList.remove('off');x.classList.add('on');}
       function hide(x){x.classList.remove('on');x.classList.add('off');}
@@ -197,8 +199,7 @@
         if(scrollY>=el.offsetHeight-1){setTimeout(step,600);return;}
         show(cur[0]);setTimeout(function(){hide(cur[0]);k++;setTimeout(step,1400);},cur[1]);}
       requestAnimationFrame(function(){requestAnimationFrame(function(){el.classList.add('go');
-        setTimeout(step,400);
-        setTimeout(function(){el.classList.add('cue');},6400);});});
+        setTimeout(step,400);});});
       // Ruhiges Gleiten zum Satz: sobald man aus dem Einstieg nach unten scrollt (und kurz innehält), führt die Seite sanft bis zum Satz
       // Schrift so groß wie der Satz darunter (das Fit-Skript setzt --fs auf .stage)
       var st=document.querySelector('.stage');
@@ -222,10 +223,8 @@
         var h=target();if(y<=0||y>=h-1){clearTimeout(t);return;}
         check();
       },{passive:true});
-      cue.addEventListener('click',function(){glide(target());});
     })();
   </script>
-  <script src="assets/scroll-cue.js"></script>
   <script src="assets/kw-snap.js"></script>
 </body>
 </html>
