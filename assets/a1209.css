@@ -127,3 +127,11 @@ html .pdots .g,html .rv .dots{grid-template-columns:repeat(10,minmax(0,1fr))!imp
 @media (min-width:900px){html .pdots .g,html .rv .dots{gap:9px!important;max-width:360px!important}}
 @media (max-width:899px){html .pv-dots{grid-template-columns:repeat(10,minmax(0,1fr))!important;max-width:280px!important;column-gap:7px!important;row-gap:7px!important;justify-items:stretch!important}
 html .pv-dots i{width:auto!important;height:auto!important;aspect-ratio:1}}
+
+/* 09.12. spät (ihr Wunsch): Resources-Abstände wie Unterseiten am Handy – Kopfzeile→Überschrift 74, Überschrift→erster Inhalt 18,
+   Tabelle→Zwischenüberschrift 32, Zwischenüberschrift→Tabelle 16 */
+@media (max-width:899px){
+html main>h1.big{padding-top:74px!important;padding-bottom:0!important}
+html main>.grp .gh{padding-top:32px!important;padding-bottom:16px!important}
+html main>.big+.grp .gh{padding-top:18px!important}
+}
