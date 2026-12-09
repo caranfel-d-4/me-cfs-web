@@ -47,3 +47,12 @@ html .map .bt,html .map .bs,html .map .nt{stroke-width:8px}
 /* 09.12. abends: Abstand Kopfzeile → Überschrift am Handy auf allen Unterseiten so groß wie auf den Unter-Unterseiten (Personen, Projekte, Fellows).
    Dort steht die unsichtbare Nachbarseiten-Leiste .sib mit 8 + 36 + 30 = 74 px davor, auf den Unterseiten waren es 8 + 36 + 24 = 68 px. */
 @media (max-width:899px){html .cols>.head{padding-top:calc(8px + 36px + 30px)}}
+
+/* 09.12. abends (ihr Wunsch): Links, die von der Website weg führen, nur noch unterstrichen, ohne schrägen Pfeil ↗.
+   Gilt am Handy und am Computer: Namen und Links im Text (a.pl, a.op), Tabelle auf resources/, News-Schlagzeilen. */
+a.pl::after,a.op::after{content:none!important;display:none!important}
+html a.pl,html a.op{text-decoration:underline!important;text-decoration-thickness:1px!important;text-underline-offset:.18em!important}
+html .ri .go,html .np span[aria-hidden],html .pv-ar.ur{display:none!important}
+html .ri .t .u{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
+html .pv-nb a.hl .t{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
+html .pv-nb a.hl .t .s{display:inline-block;width:100%}
