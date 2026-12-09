@@ -135,3 +135,7 @@ html main>h1.big{padding-top:74px!important;padding-bottom:0!important}
 html main>.grp .gh{padding-top:32px!important;padding-bottom:16px!important}
 html main>.big+.grp .gh{padding-top:18px!important}
 }
+
+/* 09.12. spät (ihr Wunsch): Punktegrafiken füllen die ganze Textbreite, Rand bündig mit der Schrift */
+html .pdots .g,html .rv .dots,html .pv-dots{max-width:none!important;width:100%!important}
+@media (max-width:899px){html .pdots .g,html .rv .dots,html .pv-dots{column-gap:8px!important;row-gap:8px!important}}
