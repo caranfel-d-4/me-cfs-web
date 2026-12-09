@@ -190,7 +190,8 @@ a.op::after{content:"";display:inline-block;width:.8em;height:.8em;margin-left:.
 /* Resources: News-Zeile genau so breit wie die anderen Zeilen (11.11.) */
 @media (max-width:899px){.ri.nws.pv-nw{margin-left:0!important;margin-right:0!important;padding-left:var(--pad,22px)!important;padding-right:var(--pad,22px)!important}}
 /* Vorspann: Hinweis und „Loading“ 22 px Versalien, „Loading“ in WWTF-Dunkelblau wie der Lesebalken (11.11.) */
-@media (max-width:899px){.intro .hint{font-size:22px!important;line-height:1.1!important;letter-spacing:-.008em!important}.intro .ld span{font-size:22px!important;line-height:1.1!important;letter-spacing:-.008em!important;color:#005b94!important}}
+/* 09.12.: Hinweis im neuen Einstieg in Satzgröße (44 px, Regel in index.html), daher hier nur noch der alte Ladehinweis */
+@media (max-width:899px){.intro .ld span{font-size:22px!important;line-height:1.1!important;letter-spacing:-.008em!important;color:#005b94!important}}
 /* patients/: What patients added wieder in den normalen Rändern (11.11.) */
 @media (max-width:899px){.pv-dots{margin-left:0!important;margin-right:0!important;grid-template-columns:repeat(14,minmax(0,1fr))!important;justify-items:start!important}}
 /* Fellow-Seiten verlinkt (11.11.) */
