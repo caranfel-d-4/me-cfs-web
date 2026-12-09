@@ -151,3 +151,6 @@ html .pstat .d{font-size:13px;line-height:1.3;color:#4c4c4b;display:flex;gap:6px
 html .pstat .d i{display:inline-block;width:9px;height:9px;border-radius:50%;background:#005b94;flex:none}
 html .rv .pstat .d i{background:#ec6a61}
 @media (min-width:900px){html .pstat .pn{font-size:72px}html .pstat .d{font-size:15px}html .rv .pstat .pn.n1{color:#181715}html .rv .pstat .d i{background:#181715;border-radius:0}}
+
+/* 09.12. spät (ihr Wunsch): Punkte in „One seat, from the start“ so groß wie in „What patients added“ (Textbreite − 9 Lücken à 8 px, durch 10) */
+@media (max-width:899px){html main figure i.dt{width:calc((100vw - 2*var(--pad) - 72px)/10)!important;height:calc((100vw - 2*var(--pad) - 72px)/10)!important}}
