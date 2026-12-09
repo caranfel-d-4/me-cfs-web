@@ -7,7 +7,7 @@
   <title>ME/CFS research in Vienna</title>
   <link rel="preload" href="assets/fonts/source-sans-3-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/p1.css?v=5">
-  <script src="assets/calm.js?v=1"></script>
+  <script src="assets/calm.js?v=2"></script>
   <script src="assets/vt.js?v=4"></script>
   <style>
     /* A2 neu (07.10.): P1 C ohne Kopfzeile, Satz oben statt ab halber Höhe; der ganze Satz samt Aufzählung passt auf den ersten Bildschirm */
@@ -79,32 +79,32 @@
     .wm-btn:hover,.wm-btn:focus-visible{background:#005b94;box-shadow:inset 0 0 0 1px #005b94}
     .wm-btn:hover .wm-k,.wm-btn:hover .wm-b,.wm-btn:focus-visible .wm-k,.wm-btn:focus-visible .wm-b{fill:#fff}
     @media (prefers-reduced-motion:reduce){.wm-btn,.wm-btn .wm-k,.wm-btn .wm-b{transition:none}}
-    /* Einstieg (09.12.2026, Moodboard-Wunsch nach olivierlarose „awwwards-landing-page“, Plan „Einstieg mit Calm Mode“):
-       weißer Bildschirm, zwei Zeilen erscheinen nacheinander langsam, links oben der Schalter „Calm mode“ (aus), unten das Scrollzeichen C.
-       Der Einstieg selbst ist immer ruhig: nur Überblenden, nichts bewegt sich. Scrollen, Wischen, Klick/Tippen oder Pfeil-/Leertaste
-       blendet zum Satz über; kein automatisches Weiter. Nur beim ersten Öffnen im Tab (sessionStorage wm-intro). */
+    /* Einstieg (09.12.2026, zweite Fassung nach ihrem Vorbild „iPhone beim ersten Einschalten“, Hallo-Bildschirm):
+       weißer Bildschirm über dem Satz, Schrift mittig. „To find out more,“ erscheint langsam, blendet aus, dann erscheint an derselben Stelle
+       „tap any part of the sentence.“ und bleibt. Unten links der Schalter „Calm mode“ (aus), unten mitte der Scrollpfeil C.
+       Man scrollt nach unten zum Satz: sobald man anfängt, gleitet die Seite ruhig bis zum Satz (Smooth Scroll, ihr Wunsch).
+       Nur beim ersten Öffnen im Tab (sessionStorage wm-intro); Schriften wie überall (Source Sans 3, Satzgröße). */
     .intro{display:none}
-    .js .intro{display:block;position:fixed;inset:0;z-index:10;background:var(--paper);touch-action:none;cursor:pointer;transition:opacity .9s ease}
-    .js .intro.out{opacity:0;pointer-events:none}
+    .js .intro{display:block;position:relative;height:100vh;height:100svh;background:#fff}
     .no-intro .intro{display:none!important}
-    html.intro-on,html.intro-lock{overflow:hidden}
-    .intro-on main,.intro-on .foot,.intro-on .wwtf-mark{opacity:0}
-    main,.foot,.wwtf-mark{transition:opacity .9s ease}
-    .intro .hint{position:absolute;left:var(--pad);right:var(--pad);top:50%;transform:translateY(-55%);margin:0;max-width:13em;font-size:clamp(34px,4.6vw,72px);line-height:1.06;text-transform:none;letter-spacing:-.012em}
-    .intro .hint>span{display:block}
+    .has-intro .wwtf-mark{top:calc(100vh + 12px);top:calc(100svh + 12px)}
+    @media (min-width:900px){.has-intro .wwtf-mark{top:calc(100vh + 12*var(--u) + 4px);top:calc(100svh + 12*var(--u) + 4px)}}
+    .intro .hint{position:absolute;inset:0;margin:0;display:grid;place-items:center;padding:0 var(--pad);text-align:center;font-size:var(--fs,44px);line-height:1.02;letter-spacing:-.022em;text-transform:none}
+    @media (max-width:899px){.intro .hint{font-size:44px;letter-spacing:-.02em}}
+    .intro .hint>span{grid-area:1/1;max-width:12em;opacity:0}
     .intro .hint .tch{display:none}
     @media (hover:none){.intro .hint .tch{display:inline}.intro .hint .ptr{display:none}}
-    .intro .l1,.intro .l2,.intro .scroll-cue,.intro .calm-sw{opacity:0}
-    .intro.go .l1{opacity:1;transition:opacity 1.4s ease .3s}
-    .intro.go .l2{opacity:1;transition:opacity 1.4s ease 2.1s}
-    .intro.go .scroll-cue{opacity:1;transition:opacity 1s ease 3.6s}
-    .intro.go .calm-sw{opacity:1;transition:opacity 1s ease .3s}
-    .intro .scroll-cue{position:absolute;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));transform:translateX(-50%);padding:8px 16px;border:0;background:none;font:inherit;cursor:pointer}
+    .intro .l1.on,.intro .l2.on{opacity:1;transition:opacity 1.6s ease}
+    .intro .l1.off{opacity:0;transition:opacity 1.3s ease}
+    .intro .scroll-cue,.intro .calm-sw{opacity:0}
+    .intro.cue .scroll-cue{opacity:1;transition:opacity 1.2s ease}
+    .intro.go .calm-sw{opacity:1;transition:opacity 1.2s ease .6s}
+    .intro .scroll-cue{position:absolute;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);padding:8px 16px;border:0;background:none;font:inherit;cursor:pointer}
     .intro .scroll-cue svg{width:40px}
     .intro .scroll-cue .d,.intro .scroll-cue .h{animation:none;stroke-dashoffset:0}
-    /* Schalter Calm mode: links oben, auf Höhe des WWTF-Zeichens; an = Dunkelblau */
-    .calm-sw{position:absolute;top:4px;left:var(--pad);display:flex;align-items:center;gap:10px;min-height:44px;padding:0;border:0;background:none;font:inherit;font-size:15px;line-height:1;letter-spacing:0;text-transform:none;color:var(--ink);cursor:pointer}
-    @media (min-width:900px){.calm-sw{top:calc(12*var(--u) - 4px)}}
+    /* Schalter Calm mode: unten links; an = Dunkelblau */
+    .calm-sw{position:absolute;left:var(--pad);bottom:calc(20px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px;min-height:44px;padding:0;border:0;background:none;font:inherit;font-size:15px;line-height:1;letter-spacing:0;text-transform:none;color:var(--ink);cursor:pointer}
+    @media (max-width:899px){.calm-sw{font-size:14px}}
     .calm-sw .tr{position:relative;flex:none;width:40px;height:22px;border-radius:99px;background:#cfcfce;transition:background-color .4s ease}
     .calm-sw .kn{position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .4s cubic-bezier(.4,0,.2,1)}
     .calm-sw[aria-checked="true"] .tr{background:#005b94}
@@ -123,7 +123,7 @@
       var seen=false, base=location.origin+location.pathname.replace(/index\.html$/,'');
       try{seen=sessionStorage.getItem('wm-intro')==='1';}catch(e){}
       if(seen||(document.referrer&&document.referrer.indexOf(base)===0&&document.referrer!==base))document.documentElement.classList.add('no-intro');
-      else document.documentElement.classList.add('intro-on','intro-lock');
+      else document.documentElement.classList.add('has-intro');
     })();
   </script>
   <link rel="stylesheet" href="assets/m1111.css?v=39">
@@ -176,28 +176,46 @@
     })();
   </script>
   <script>
-    // Einstieg (09.12.2026): zwei Zeilen erscheinen nacheinander; Calm-Schalter; Scrollen/Wischen/Klick/Taste blendet zum Satz über
+    // Einstieg (09.12.2026, zweite Fassung): Zeile 1 erscheint, geht, Zeile 2 erscheint und bleibt; Scrollen gleitet ruhig zum Satz
     (function(){
-      var el=document.querySelector('.intro'),d=document.documentElement,done=false,t0=Date.now();
-      if(d.classList.contains('no-intro')){el.remove();d.classList.remove('intro-on','intro-lock');return;}
+      var el=document.querySelector('.intro'),d=document.documentElement;
+      if(d.classList.contains('no-intro')){el.remove();return;}
       try{sessionStorage.setItem('wm-intro','1');}catch(e){}
-      var sw=el.querySelector('.calm-sw');
+      if('scrollRestoration' in history)history.scrollRestoration='manual';
+      scrollTo(0,0);
+      var l1=el.querySelector('.l1'),l2=el.querySelector('.l2'),sw=el.querySelector('.calm-sw'),cue=el.querySelector('.scroll-cue');
       sw.setAttribute('aria-checked',String(!!(window.wmCalm&&wmCalm())));
-      sw.addEventListener('click',function(e){e.stopPropagation();var on=sw.getAttribute('aria-checked')!=='true';sw.setAttribute('aria-checked',String(on));if(window.wmSetCalm)wmSetCalm(on);});
-      requestAnimationFrame(function(){requestAnimationFrame(function(){el.classList.add('go');});});
-      function next(){if(done||Date.now()-t0<500)return;done=true;
-        removeEventListener('wheel',onWheel);removeEventListener('keydown',onKey);
-        el.classList.add('out');d.classList.remove('intro-on');scrollTo(0,0);
-        // Schwung vom Mausrad/Wischen nicht in die Seite weitergeben: erst nach dem Überblenden wieder scrollbar
-        setTimeout(function(){el.remove();scrollTo(0,0);d.classList.remove('intro-lock');if(window.wmLenis){wmLenis.scrollTo(0,{immediate:true});wmLenis.start();}},1000);}
-      function onWheel(e){if(e.deltaY>4)next();}
-      function onKey(e){if(e.target.closest&&e.target.closest('.calm-sw'))return;if(['ArrowDown','PageDown',' ','Enter','Spacebar'].indexOf(e.key)>-1){e.preventDefault();next();}}
-      var y0=null;
-      el.addEventListener('touchstart',function(e){y0=e.touches[0].clientY;},{passive:true});
-      el.addEventListener('touchmove',function(e){e.preventDefault();if(y0!==null&&y0-e.touches[0].clientY>30){y0=null;next();}},{passive:false});
-      addEventListener('wheel',onWheel,{passive:true});
-      addEventListener('keydown',onKey);
-      el.addEventListener('click',next);
+      sw.addEventListener('click',function(){var on=sw.getAttribute('aria-checked')!=='true';sw.setAttribute('aria-checked',String(on));if(window.wmSetCalm)wmSetCalm(on);});
+      // Zeitfolge wie der Hallo-Bildschirm: 0,4 s Zeile 1 (1,6 s ein), steht, 3,6 s aus (1,3 s), 5,0 s Zeile 2 ein, 6,4 s Scrollpfeil
+      requestAnimationFrame(function(){requestAnimationFrame(function(){el.classList.add('go');
+        setTimeout(function(){l1.classList.add('on');},400);
+        setTimeout(function(){l1.classList.add('off');l1.classList.remove('on');},3600);
+        setTimeout(function(){l2.classList.add('on');l1.setAttribute('aria-hidden','true');},5000);
+        setTimeout(function(){el.classList.add('cue');},6400);});});
+      // Ruhiges Gleiten zum Satz: sobald man aus dem Einstieg nach unten scrollt (und kurz innehält), führt die Seite sanft bis zum Satz
+      // Schrift so groß wie der Satz darunter (das Fit-Skript setzt --fs auf .stage)
+      var st=document.querySelector('.stage');
+      function fs(){var v=st&&st.style.getPropertyValue('--fs');if(v)el.style.setProperty('--fs',v);}
+      fs();if(document.fonts)document.fonts.ready.then(function(){setTimeout(fs,50);});addEventListener('resize',function(){setTimeout(fs,120);});
+      var gliding=false,t=null,last=0,touching=false;
+      addEventListener('touchstart',function(){touching=true;},{passive:true});
+      addEventListener('touchend',function(){touching=false;check(true);},{passive:true});
+      function target(){return el.offsetHeight;}
+      function ease(x){return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;}
+      function glide(to){
+        gliding=true;var L=window.wmLenis;
+        if(L){L.scrollTo(to,{duration:1.6,easing:ease,lock:true,onComplete:function(){gliding=false;}});return;}
+        var from=scrollY,t0=performance.now(),D=1600;
+        (function step(now){var k=Math.min(1,(now-t0)/D);scrollTo(0,from+(to-from)*ease(k));if(k<1)requestAnimationFrame(step);else gliding=false;})(t0);
+      }
+      var down=true;
+      function check(){clearTimeout(t);t=setTimeout(function(){if(gliding||touching)return;var h=target(),y=scrollY;if(y>0&&y<h-1)glide(down?h:0);},140);}
+      addEventListener('scroll',function(){
+        if(gliding)return;var y=scrollY;down=y>=last;last=y;
+        var h=target();if(y<=0||y>=h-1){clearTimeout(t);return;}
+        check();
+      },{passive:true});
+      cue.addEventListener('click',function(){glide(target());});
     })();
   </script>
   <script src="assets/scroll-cue.js"></script>

@@ -16,7 +16,7 @@
   // Smooth Scroll: nur Computer mit Maus/Trackpad, nur ohne Calm. Handy scrollt nativ.
   var src=(document.currentScript&&document.currentScript.src)||'',base=src.replace(/[^\/]*$/,''),L=null,loading=false;
   var fine=matchMedia('(hover: hover) and (pointer: fine)');
-  function start(){if(L||!window.Lenis)return;L=new window.Lenis({lerp:0.08,smoothWheel:true,autoRaf:true,prevent:function(n){return !!(n.closest&&n.closest('.sb-win,.nk,.pv-sl,[data-lenis-prevent]'));}});window.wmLenis=L;if(d.classList.contains('intro-lock'))L.stop();}
+  function start(){if(L||!window.Lenis)return;L=new window.Lenis({lerp:0.08,smoothWheel:true,autoRaf:true,prevent:function(n){return !!(n.closest&&n.closest('.sb-win,.nk,.pv-sl,[data-lenis-prevent]'));}});window.wmLenis=L;}
   function lenis(on){
     if(!on||!fine.matches){if(L){L.destroy();L=null;window.wmLenis=null;}return;}
     if(window.Lenis){start();return;}
