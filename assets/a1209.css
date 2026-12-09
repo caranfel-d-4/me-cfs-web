@@ -56,3 +56,10 @@ html .ri .go,html .np span[aria-hidden],html .pv-ar.ur{display:none!important}
 html .ri .t .u{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
 html .pv-nb a.hl .t{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
 html .pv-nb a.hl .t .s{display:inline-block;width:100%}
+
+/* 09.12. abends (ihr Wunsch): Tabellenzeilen am Handy überall so hoch wie auf der Startseite (mind. 56 px, oben/unten 5 px).
+   Betrifft Zeilentabellen, Ausklappzeilen, Resources-Tabelle, News-Zeile und die Legende auf vienna/. */
+@media (max-width:899px){
+html .pv-row,html .acc summary,html .ri,html .ri.nws,html .ri.nws.pv-nw,html .pv-nhd,html .pv-nopen .nh,html .vleg li{min-height:56px!important}
+html .ri,html .vleg li{padding-top:5px!important;padding-bottom:5px!important;row-gap:3px!important}
+}
