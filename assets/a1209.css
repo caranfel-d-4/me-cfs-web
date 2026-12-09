@@ -1,0 +1,44 @@
+/* Design-Audit 09.12.2026 (Artifact „Design-Audit me-cfs-web“), ihre Auswahl vom 09.12. abends.
+   Eigene Datei, lädt nach m1111.css auf allen Seiten; „html“ vorn erhöht die Gewichtung gegenüber den !important-Regeln dort. */
+
+/* S4: Tabellenkopf am Handy 22 px wie die Tabellenzeilen (Startseite „reviewed together with patients:“, mecfs/ „Find out more …“) */
+@media (max-width:899px){html .stage .lh,html h2.cap{font-size:22px!important;line-height:1.1!important}}
+
+/* S6: Quellen unter Zitaten so klein wie die graue Zeile in Tabellen: Handy 13 px, Computer 15 px, Grau #4c4c4b */
+html .zq>cite,html .quote .src,html .body>.src{font-size:13px!important;line-height:1.3!important;letter-spacing:0!important;color:#4c4c4b}
+@media (min-width:900px){html .zq>cite,html .quote .src,html .body>.src{font-size:15px!important}}
+
+/* S7: News-Knopf am Computer 22 px wie Satzleiste und Handy */
+@media (min-width:900px){html .pv-nw .pv-nhd{font-size:22px!important}}
+
+/* S8: Hellgrau #9d9d9c nur noch als Schmuck; alles, was man lesen soll, in #4c4c4b (8.6 : 1) */
+.stage .it .n,.pv-num,.ri .n,.pv-n,.vleg .vn,.sites .n,.sib a,.sib a.sib-up::after{color:#4c4c4b}
+
+/* D1: Abstand vor jedem Abschnittstitel: Handy 48 px, Computer 64 px, auch vor dem ersten (resources/) */
+html .body>.sh{margin-top:48px!important}
+html main>.grp .gh,html main>.big+.grp .gh{padding-top:48px!important}
+@media (min-width:900px){html .body>.sh{margin-top:64px!important}html main>.grp .gh,html main>.big+.grp .gh{padding-top:64px!important}}
+
+/* D2: kein großer Weißraum am Seitenende: nach dem Inhalt immer 64 px, dann die Satzleiste.
+   Kurze Seiten füllen das Fenster weiter nach unten, jetzt aber mit der dunkelblauen Fußzeile statt mit Weiß. */
+html body:has(>.sub-hd)>main{flex:0 0 auto}
+html body:has(>.sub-hd)>.fwrap{flex:1 0 auto;background:#005b94}
+html .sbar{margin-top:64px}
+html main+.fwrap{margin-top:64px}
+
+/* D3: Beschriftungen auf vienna/ mit breiterem weißem Rand, damit keine Linie durch die Schrift läuft */
+html .map .bt,html .map .bs,html .map .nt{stroke-width:8px}
+
+/* D5: patients/ – keine Linie mehr durch die Zeile von Keith Geraghty, das schwarze Quadrat reicht */
+.seats .col:first-child li.ex::after{display:none}
+
+/* F7 / F2 „Schwelle Wien“ auf fellowships/: Grafik statt Netz und Liste */
+.fsw{margin:0}
+.fsw svg{display:block;width:100%;height:auto;overflow:visible}
+.fsw .dk{display:none}
+@media (min-width:900px){.fsw .ph{display:none}.fsw .dk{display:block}}
+.fsw text{font-family:var(--grot);text-transform:none}
+.fsw a text.nm{transition:fill 160ms cubic-bezier(.4,0,.2,1)}
+.fsw a:hover text.nm,.fsw a:focus-visible text.nm{fill:#005b94}
+.fsw a:focus-visible{outline:none}
+.fsw+.total{margin-top:48px}
