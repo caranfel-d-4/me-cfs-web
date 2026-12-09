@@ -92,3 +92,18 @@ html .map .nt{fill:#4c4c4b}
 .pdots figcaption span{display:flex;align-items:center;gap:8px}
 .pdots figcaption i{width:10px;flex:none}
 @media (min-width:900px){.pdots .g{gap:8px;max-width:640px}.pdots figcaption{font-size:15px}}
+
+/* 09.12. spät (ihr Wunsch): Schrift in Grafiken am Handy so groß wie der Fließtext, 18 px (vorher Kleintext 13 px) */
+@media (max-width:899px){html svg[data-fit]{--ts:18px!important;--tl:18px!important}}
+
+/* 09.12. spät: unnötige hellgraue Striche nach Grafiken weg (Wien-Karte unten, Biobank : DISCOVER-ME unter „37.5“) */
+html .map{border-bottom:0}
+
+/* 09.12. spät: Beschriftungen und Legenden von Grafiken am Handy ebenfalls Fließtextgröße 18 px (Quellenangaben bleiben klein) */
+@media (max-width:899px){
+html .vmap figcaption,html .vmap figcaption span,html .seat-cap,html .pdots figcaption,html figure .tl,html figure figcaption.tl{font-size:18px!important;letter-spacing:0!important;line-height:1.35!important}
+html .vleg .vs{font-size:18px;letter-spacing:0}
+.pdots figcaption i{width:12px}
+}
+/* iPhone: von Safari erkannte Daten (z. B. Jahreszahlen) nicht unterstreichen */
+a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important;font:inherit!important}
