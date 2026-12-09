@@ -91,9 +91,11 @@
     .no-intro .intro{display:none!important}
     /* Vierte Fassung (09.12., nach „background-image-parallax“): der Satz liegt auf einer weißen Slide (.stage), die beim Scrollen
        von unten über den Einstieg gezogen wird; der Einstieg darunter wandert halb so schnell nach oben weg (Parallax; im Calm Mode scrollt er normal mit).
-       Ein feiner Schatten zeigt die Kante der Slide. Lässt man auf halbem Weg los, rastet der Browser sanft ein (scroll-snap). */
+       Fünfte Fassung (09.12. abends, ihr Vorbild: das erste Bild im Tutorial-Video): kein Schatten, keine Karte; der Einstieg wird
+       wie das Bild weggewischt (sein unterer Rand schneidet ihn ab, der Inhalt wandert halb so schnell nach oben), der Satz folgt im normalen Fluss
+       wie die erste Schrift im Tutorial. Lässt man auf halbem Weg los, rastet der Browser sanft ein (scroll-snap). */
     .intro-in{position:absolute;inset:0;will-change:transform}
-    .has-intro .stage{position:relative;z-index:1;background:#fff;box-shadow:0 -14px 34px rgba(24,23,21,.08)}
+    .has-intro .stage{position:relative;z-index:1;background:#fff}
     /* Einrasten nur zwischen Einstieg und Satz (.snap setzt das Skript, solange man nicht weiter unten ist), sonst springt die Seite
        am Ende von der Fußzeile zurück zum Satz */
     .has-intro.snap{scroll-snap-type:y proximity}
