@@ -172,7 +172,7 @@ a.op::after{content:"";display:inline-block;width:.8em;height:.8em;margin-left:.
 }
 /* Tabellenüberschriften 22 px halbfett wie die Zeilen; Startseite enger, damit sie auf einen Bildschirm passt (11.11.) */
 @media (max-width:899px){
-.stage .lh,.gh,h2.cap,.pv-th,.pv-dir .hdr .lb,.lens h3{font-size:22px!important}
+.gh,h2.cap,.pv-th,.pv-dir .hdr .lb,.lens h3{font-size:22px!important}
 .stage{padding-bottom:16px!important}
 .stage .sent.b1{padding-bottom:26px!important}
 .stage .b3{padding-top:26px!important;gap:12px!important}
@@ -290,6 +290,8 @@ html,body{overflow-x:clip}
 b,strong{font-weight:inherit}
 @media (max-width:899px){
 .sh,h2.sh,h2.cap,.gh,.lens h3,.pv-th,main>.grp .gh{font-size:28px!important;line-height:1.1!important;font-weight:400!important}
+/* 09.12.: Startseite „reviewed together with patients:“ wie die Tabellenüberschriften der Unterseiten (Handy 28 px) */
+.stage .lh{font-size:28px!important;line-height:1.1!important;letter-spacing:-.01em!important}
 }
 @media (min-width:900px){
 .sh,h2.sh,main>.grp .gh{font-size:36px!important;line-height:1.1!important;font-weight:400!important}
