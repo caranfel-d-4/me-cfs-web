@@ -1,4 +1,5 @@
 /* Handy-Feinschliff 11.11.2026 (Moodboard 11.11, feinschliff.docx; Vergleich jetzt/neu im Artifact „WMEW Handy-Vergleich“). Nur bis 899 px, der Computer bleibt unverändert und bekommt später einen eigenen Durchgang. */
+/* Aufgeräumt 09.12.2026 (Audit F6): Angaben entfernt, die weiter unten in dieser Datei für denselben Selektor überschrieben werden, und Regeln für Klassen, die es nicht mehr gibt (.pv-nopen, .intro .ld, .fl-a, a.il). Aussehen unverändert, geprüft per Messung aller Seiten in 390/899/900/1440 px. Alte Fassung: git-Tag vor-f6. */
 
 @font-face{font-family:"Source Sans 3";src:url(fonts/source-sans-3-600.woff2) format("woff2");font-weight:600;font-display:swap}
 @media (max-width:899px){
@@ -9,14 +10,14 @@ h1.big,.head .big,main>.big,body>.sub-hd~main>.big:first-child{font-weight:400!i
 .stage .sent.b1,.stage .b3 .sent{font-size:44px!important}
 .stage .list{padding-left:0;padding-right:0}
 .stage .it{padding-left:var(--pad);padding-right:var(--pad)}
-.stage .it .n{color:#9d9d9c;grid-row:1/span 2;align-self:center}
+.stage .it .n{grid-row:1/span 2;align-self:center}
 /* Kopfzeile: Punkte + Koralle-Knopf K-2 statt Geschwisterleiste */
 .pv-nav{position:absolute;left:50%;top:26px;transform:translate(-50%,-50%);display:flex;align-items:center;gap:6px}
 .pv-nav a{display:block;width:8px;height:8px;border-radius:99px;background:#cfcfce}
 .pv-nav a[aria-current]{width:26px;height:12px;background:#ec6a61}
 .sib{visibility:hidden!important}
 /* Ausklapptabellen: gleich hohe Zeilen */
-.acc summary{min-height:72px;box-sizing:border-box;align-items:center!important;padding-top:0!important;padding-bottom:0!important}
+.acc summary{box-sizing:border-box;align-items:center!important;padding-top:0!important;padding-bottom:0!important}
 /* Projektseite PQ-A: Nummer hellgrau auf eigener Zeile */
 .pv-num{color:#9d9d9c}
 /* Personen PE-A */
@@ -33,51 +34,51 @@ h1.big,.head .big,main>.big,body>.sub-hd~main>.big:first-child{font-weight:400!i
 .pv-ct span{color:#181715}
 /* Resources: Nummern hell, News als grüner Knopf in der S4ME-Tabelle */
 .ri .n{color:#9d9d9c}
-.ri{min-height:72px;box-sizing:border-box;align-content:center}
-.ri.nws{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:center!important;text-align:left!important}
+.ri{align-content:center}
+.ri.nws{grid-template-columns:minmax(0,1fr) auto!important}
 .ri.nws .nk,.ri.nws .np{display:none!important}
 .pv-news{display:flex;align-items:center;gap:10px}
-.pv-btn{display:inline-flex;align-items:center;background:#bad150;color:#181715;border-radius:99px;padding:.26em .55em .22em;font-size:24px;line-height:1;text-transform:uppercase;letter-spacing:.03em}
-.pv-date{font-size:15px;text-transform:none;letter-spacing:0}
-.pv-plus{font-size:24px;line-height:1}
+.pv-btn{display:inline-flex;align-items:center;background:#bad150;color:#181715;border-radius:99px;padding:.26em .55em .22em;line-height:1;text-transform:uppercase}
+.pv-date{text-transform:none;letter-spacing:0}
+.pv-plus{line-height:1}
 }
 
 @media (max-width:899px){
 /* Zwischenüberschriften und Tabellenüberschriften: 24 px halbfett Versalien */
-.sh,h2.cap,.gh,.lens h3,.pv-th{font-size:24px!important;font-weight:400!important;text-transform:none!important;letter-spacing:-.01em!important;line-height:1.1!important;color:#181715!important}
+.sh,h2.cap,.gh,.lens h3,.pv-th{text-transform:none!important;letter-spacing:-.01em!important;color:#181715!important}
 .gh{padding-top:40px!important;padding-bottom:10px!important}
 /* keine Untertitel unter Titeln */
 .head .hsub{display:none!important}
 /* Grafiktexte: Etikett 15 px, Text 18 px */
-svg[data-fit]{--ts:15px!important;--tl:18px!important}
+svg[data-fit]{--tl:18px!important}
 /* Links im Fließtext: keine Umrandung, kleiner Pfeil */
-a.op{border:0!important;box-shadow:none!important;padding:0!important;background:none!important;border-radius:0!important;text-decoration:underline!important;text-decoration-thickness:1px!important;text-underline-offset:.18em!important;color:inherit!important}
+a.op{border:0!important;box-shadow:none!important;padding:0!important;background:none!important;border-radius:0!important;text-underline-offset:.18em!important;color:inherit!important}
 a.op::after{content:"";display:inline-block;width:.8em;height:.8em;margin-left:.15em;vertical-align:-.05em;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h16M14 6l6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h16M14 6l6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat;transform:rotate(-45deg)}
 /* eine Tabellenzeile überall: Nummer 24 hell mittig, Titel 24 Versalien, Unterzeile 14 Versalien grau */
-.pv-row{display:grid;grid-template-columns:40px minmax(0,1fr) 24px;column-gap:8px;align-items:center;min-height:72px;box-sizing:border-box;border-bottom:1px solid #181715;text-decoration:none;color:#181715}
+.pv-row{display:grid;grid-template-columns:40px minmax(0,1fr) 24px;column-gap:8px;align-items:center;box-sizing:border-box;border-bottom:1px solid #181715;text-decoration:none;color:#181715}
 .pv-row.nn{grid-template-columns:minmax(0,1fr) 24px}
-.pv-n{font-size:24px;line-height:1;color:#9d9d9c}
-.pv-t{font-size:24px;line-height:1.05;text-transform:none;letter-spacing:-.008em}
-.pv-s{display:block;margin-top:4px;font-size:14px;line-height:1.2;text-transform:none;letter-spacing:0;color:#4c4c4b}
-.pv-i{font-size:24px;line-height:1;text-align:right}
+.pv-n{line-height:1;color:#9d9d9c}
+.pv-t{line-height:1.05;text-transform:none;letter-spacing:-.008em}
+.pv-s{display:block;line-height:1.2;text-transform:none;letter-spacing:0;color:#4c4c4b}
+.pv-i{line-height:1;text-align:right}
 .pv-tab{border-top:1px solid #181715;margin-top:12px}
 .pv-tab details>summary{list-style:none;cursor:pointer}
 .pv-tab details>summary::-webkit-details-marker{display:none}
 .pv-tab .pv-d{padding:0 0 16px 48px;font-size:18px;line-height:1.45}
 /* Resources-Zeilen wie die Startseite */
 .ri{grid-template-columns:40px minmax(0,1fr)!important;column-gap:8px!important;align-items:center!important}
-.ri .n{font-size:24px!important;line-height:1!important;grid-row:1/span 3;align-self:center}
-.ri .t{font-size:24px!important;line-height:1.05!important;text-transform:none!important}
-.ri .m{font-size:14px!important;letter-spacing:0!important;text-transform:none!important;color:#4c4c4b!important}
-.ri .d{font-size:14px!important}
+.ri .n{grid-row:1/span 3;align-self:center}
+.ri .t{text-transform:none!important}
+.ri .m{letter-spacing:0!important;text-transform:none!important;color:#4c4c4b!important}
+
 /* biobank-Tabelle */
-.how .n{font-size:24px!important;text-transform:none}
+.how .n{text-transform:none}
 /* Jury-Punktmatrix */
-.pv-mx{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,48px);align-items:center;border-top:1px solid #181715;margin-top:12px}
-.pv-mx>*{border-bottom:1px solid #181715;min-height:56px;display:flex;align-items:center}
+.pv-mx{display:grid;align-items:center;border-top:1px solid #181715;margin-top:12px}
+.pv-mx>*{border-bottom:1px solid #181715;display:flex;align-items:center}
 .pv-mx .c{justify-content:center}
-.pv-mx .h{min-height:52px;font-size:14px;line-height:1.15;text-transform:none;letter-spacing:0;color:#4c4c4b;flex-direction:column;justify-content:center;text-align:center}
-.pv-mx .nm{font-size:24px;line-height:1.05;text-transform:none}
+.pv-mx .h{min-height:52px;line-height:1.15;text-transform:none;color:#4c4c4b;flex-direction:column;justify-content:center;text-align:center}
+.pv-mx .nm{line-height:1.05;text-transform:none}
 .pv-mx .nm a.pl{white-space:normal}
 .pv-mx .dt{width:16px;height:16px;border-radius:99px;background:#005b94}
 .pv-mx .ex .dt{background:#ec6a61}
@@ -86,19 +87,18 @@ a.op::after{content:"";display:inline-block;width:.8em;height:.8em;margin-left:.
 .pv-mo{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #181715;border-left:1px solid #181715;margin-top:12px}
 .pv-mo>div{border-right:1px solid #181715;border-bottom:1px solid #181715;padding:12px;min-height:120px;display:flex;flex-direction:column;justify-content:space-between}
 .pv-mo .w{grid-column:1/-1;min-height:150px}
-.pv-mo b{font-weight:400;font-size:24px;line-height:1.05;text-transform:none}
+.pv-mo b{font-weight:400;line-height:1.05;text-transform:none}
 .pv-mo span{font-size:14px;text-transform:none;letter-spacing:0;color:#4c4c4b}
 }
 @media (max-width:899px){
 .pv-dir{border-top:1px solid #181715;margin-top:18px}
 .pv-dir+.pv-dir{margin-top:0}
 .pv-dir .hdr{display:flex;align-items:center;justify-content:space-between;min-height:80px;box-sizing:border-box}
-.pv-dir .hdr .lb{font-size:24px;font-weight:400;text-transform:none;letter-spacing:-.01em}
+.pv-dir .hdr .lb{font-weight:400;text-transform:none;letter-spacing:-.01em}
 .pv-dir .hdr .num{font-size:44px;font-weight:400;line-height:1;letter-spacing:-.02em}
 .pv-dir.green .hdr .num{background:#bad150;border-radius:99px;padding:2px 16px 4px}
-.pv-mx{grid-template-columns:minmax(0,1fr) repeat(3,58px)!important}
 .pv-mx .h{font-size:13px!important;letter-spacing:0!important}
-.pv-dots{display:grid;grid-template-columns:repeat(9,16px);gap:10px;margin:14px 0 10px}
+.pv-dots{display:grid;gap:10px;margin:14px 0 10px}
 .pv-dots i{width:16px;height:16px;border-radius:99px;background:#005b94;display:block}
 .pv-dots i.ex{background:#ec6a61}
 }
@@ -107,13 +107,6 @@ a.op::after{content:"";display:inline-block;width:.8em;height:.8em;margin-left:.
 .ri.nws::before,.ri.nws::after{display:none!important}
 .ri.nws{border-bottom:1px solid #181715!important}
 .ri.nws .pv-news{gap:12px}
-.pv-nopen{background:#bad150;border-bottom:1px solid #181715}
-.pv-nopen .nh{display:flex;justify-content:space-between;align-items:center;min-height:72px}
-.pv-nopen a.hl{display:grid;grid-template-columns:minmax(0,1fr) 24px;column-gap:8px;align-items:start;padding:8px 0;color:#181715;text-decoration:none}
-.pv-nopen a.hl .t{font-size:24px;line-height:1.05;text-transform:none;letter-spacing:-.008em}
-.pv-nopen a.hl .s{display:block;margin-top:4px;font-size:14px;line-height:1.2;text-transform:none;letter-spacing:0;opacity:.65}
-.pv-nopen a.hl .i{font-size:22px;text-align:right}
-.pv-nopen a.all{display:flex;align-items:center;gap:10px;padding:10px 0 20px;font-size:24px;text-transform:none;color:#181715;text-decoration:none}
 }
 @media (max-width:899px){.ri.nws[hidden]{display:none!important}}
 
@@ -125,37 +118,35 @@ a.op::after{content:"";display:inline-block;width:.8em;height:.8em;margin-left:.
 @media (max-width:899px){.sub-hd .sb-res{background:#ec6a61;border-color:#ec6a61;color:#181715}.sub-hd .sb-res:hover,.sub-hd .sb-res:focus-visible{background:#005b94;border-color:#005b94;color:#fff}}
 /* Startseite und Resources: eine Tabellenzeile (11.11.): Titel 24 px Versalien, Unterzeile 14 px, Nummer 24 px hell in 40-px-Spalte, mind. 72 px hoch, 8 px oben und unten */
 @media (max-width:899px){
-.stage .it{grid-template-columns:40px minmax(0,1fr)!important;column-gap:8px!important;row-gap:4px;min-height:72px;box-sizing:border-box;padding-top:8px!important;padding-bottom:8px!important;align-content:center}
-.stage .it .n,.stage .it .t{font-size:24px!important;line-height:1.05!important;letter-spacing:-.008em!important}
-.stage .it .a{padding-top:0!important;font-size:14px!important;line-height:1.2!important;letter-spacing:.03em!important}
-.ri{padding-top:8px!important;padding-bottom:8px!important;row-gap:4px!important;min-height:72px;box-sizing:border-box}
+.stage .it{grid-template-columns:40px minmax(0,1fr)!important;column-gap:8px!important;box-sizing:border-box;align-content:center}
+.stage .it .n,.stage .it .t{line-height:1.05!important;letter-spacing:-.008em!important}
+.stage .it .a{padding-top:0!important;line-height:1.2!important;letter-spacing:.03em!important}
+.ri{box-sizing:border-box}
 .ri .t,.ri .n{line-height:1.05!important;letter-spacing:-.008em!important}
 .ri .m{line-height:1.2!important}
 }
-@media (max-width:899px){.stage .lh{font-size:24px!important;line-height:1.1!important;letter-spacing:-.01em!important;padding-bottom:10px!important}}
-@media (max-width:899px){.stage .sent.b1{padding-bottom:34px!important}.stage .b3{padding-top:34px!important}}
-@media (max-width:899px){.stage .b3{gap:18px!important}}
+@media (max-width:899px){.stage .lh{padding-bottom:10px!important}}
 /* Handy: Startseite darf scrollen, statt oben und unten abgeschnitten zu werden (feste Größen seit 11.11.) */
-@media (max-width:899px){.stage{height:auto!important;min-height:100vh;min-height:100svh;overflow:visible!important;padding-bottom:40px!important}}
+@media (max-width:899px){.stage{height:auto!important;min-height:100vh;min-height:100svh;overflow:visible!important}}
 /* Abstand Kopfzeile → Überschrift: Unterseiten wie Unter-Unterseiten (dort steht die unsichtbare Geschwisterleiste), +21 px (11.11.) */
-@media (max-width:899px){body:has(.sub-hd) main:not(:has(>.sib))::before{content:"";display:block;height:21px}}
+@media (max-width:899px){body:has(.sub-hd) main:not(:has(>.sib))::before{content:"";display:block}}
 /* patients/: What patients added über die ganze Breite (11.11.) */
-@media (max-width:899px){.pv-dots{grid-template-columns:repeat(14,minmax(0,1fr))!important;justify-items:center;row-gap:12px!important;column-gap:0!important;margin-left:calc(-1*var(--pad))!important;margin-right:calc(-1*var(--pad))!important}}
+@media (max-width:899px){.pv-dots{row-gap:12px!important;column-gap:0!important}}
 /* News: Kreis wächst aus dem Knopf (11.11.) */
 @media (max-width:899px){
-.ri.nws.pv-nw{display:block!important;position:relative;padding-top:0!important;padding-bottom:0!important;min-height:0!important;overflow:hidden}
+.ri.nws.pv-nw{display:block!important;position:relative;padding-top:0!important;padding-bottom:0!important;overflow:hidden}
 .pv-bg{position:absolute;inset:0;background:#bad150;clip-path:inset(50% 50% 50% 50%);pointer-events:none}
 .pv-nhd,.pv-nb{position:relative}
-.pv-nhd{display:flex;justify-content:space-between;align-items:center;min-height:72px;cursor:pointer}
+.pv-nhd{display:flex;justify-content:space-between;align-items:center;cursor:pointer}
 .pv-nhd:focus-visible{outline:2px solid #005b94;outline-offset:2px}
 .pv-nb a.hl{display:grid;grid-template-columns:minmax(0,1fr) 24px;column-gap:8px;align-items:start;padding:8px 0;color:#181715;text-decoration:none}
-.pv-nb a.hl .t{font-size:24px;line-height:1.05;text-transform:none;letter-spacing:-.008em}
-.pv-nb a.hl .s{display:block;margin-top:4px;font-size:14px;line-height:1.2;text-transform:none;letter-spacing:0;opacity:.65}
-.pv-nb a.all{display:flex;align-items:center;gap:10px;padding:10px 0 20px;font-size:24px;text-transform:none;color:#181715;text-decoration:none}
+.pv-nb a.hl .t{line-height:1.05;text-transform:none;letter-spacing:-.008em}
+.pv-nb a.hl .s{display:block;margin-top:4px;line-height:1.2;text-transform:none;letter-spacing:0;opacity:.65}
+.pv-nb a.all{display:flex;align-items:center;gap:10px;padding:10px 0 20px;text-transform:none;color:#181715;text-decoration:none}
 }
 /* Tabellen eine Spur kleiner (11.11. abends): Titel 22 px, Unterzeile 13 px, Nummer 22 px, Zeile mind. 64 px */
 @media (max-width:899px){
-.stage .it{min-height:64px!important;padding-top:7px!important;padding-bottom:7px!important;row-gap:3px!important}
+.stage .it{row-gap:3px!important}
 .stage .it .n,.stage .it .t{font-size:22px!important}
 .stage .it .a{font-size:13px!important}
 .ri{min-height:64px!important;padding-top:7px!important;padding-bottom:7px!important;row-gap:3px!important}
@@ -173,9 +164,6 @@ a.op::after{content:"";display:inline-block;width:.8em;height:.8em;margin-left:.
 /* Tabellenüberschriften 22 px halbfett wie die Zeilen; Startseite enger, damit sie auf einen Bildschirm passt (11.11.) */
 @media (max-width:899px){
 .gh,h2.cap,.pv-th,.pv-dir .hdr .lb,.lens h3{font-size:22px!important}
-.stage{padding-bottom:16px!important}
-.stage .sent.b1{padding-bottom:26px!important}
-.stage .b3{padding-top:26px!important;gap:12px!important}
 }
 /* Startseite: Hover-Striche fein und näher an der Schrift, unabhängig von der eingepassten Schriftgröße (11.11.) */
 @media (max-width:899px){
@@ -189,23 +177,19 @@ a.op::after{content:"";display:inline-block;width:.8em;height:.8em;margin-left:.
 @media (max-width:899px){.stage .sent.b1{padding-bottom:0!important}.stage .b3{padding-top:0!important;gap:0!important}.stage .lh{padding-top:0!important}}
 /* Resources: News-Zeile genau so breit wie die anderen Zeilen (11.11.) */
 @media (max-width:899px){.ri.nws.pv-nw{margin-left:0!important;margin-right:0!important;padding-left:var(--pad,22px)!important;padding-right:var(--pad,22px)!important}}
-/* Vorspann: Hinweis und „Loading“ 22 px Versalien, „Loading“ in WWTF-Dunkelblau wie der Lesebalken (11.11.) */
-/* 09.12.: Hinweis im neuen Einstieg in Satzgröße (44 px, Regel in index.html), daher hier nur noch der alte Ladehinweis */
-@media (max-width:899px){.intro .ld span{font-size:22px!important;line-height:1.1!important;letter-spacing:-.008em!important;color:#005b94!important}}
 /* patients/: What patients added wieder in den normalen Rändern (11.11.) */
 @media (max-width:899px){.pv-dots{margin-left:0!important;margin-right:0!important;grid-template-columns:repeat(14,minmax(0,1fr))!important;justify-items:start!important}}
-/* Fellow-Seiten verlinkt (11.11.) */
-.fls .fl-a,.fnet .fa{color:inherit;text-decoration:none;cursor:pointer}.fls .fl-a:hover b,.fls .fl-a:focus-visible b{color:#005b94}.fnet .fa:hover .fm,.fnet .fa:focus-visible .fm{fill:#005b94}.fnet .fa:hover .ff{fill:#005b94}
-/* Fellow-Seiten: Absätze mit Abstand, Textlink schlicht unterstrichen (11.11.) */
+/* Fellow-Netz verlinkt (11.11.) */
+.fnet .fa{color:inherit;text-decoration:none;cursor:pointer}.fnet .fa:hover .fm,.fnet .fa:focus-visible .fm{fill:#005b94}.fnet .fa:hover .ff{fill:#005b94}
+/* Fellow-Seiten: Absätze mit Abstand (11.11.) */
 .cols.proj .body .lead+.lead{margin-top:14px}
-.lead a.il{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}.lead a.il:hover,.lead a.il:focus-visible{color:#005b94}
+
 /* Kopfzeile: Resources-Knopf 24 px wie Resources/News-Knopf, Buchstaben so hoch wie im WWTF-Zeichen (11.11.) */
-@media (max-width:899px){.sub-hd .sb-res{font-size:24px!important;height:36px!important;padding:0 .55em!important;letter-spacing:.03em!important}}
+@media (max-width:899px){.sub-hd .sb-res{padding:0 .55em!important}}
 /* Pfeil im Text (Fellow-Seiten „From – to“), Form wie Kopfzeile (11.11.) */
 .ar-t{display:inline-block;width:.9em;height:.9em;vertical-align:-.1em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 /* Zwischenüberschriften und Knöpfe: 22 px halbfett, wie die Tabellenüberschriften (11.11.) */
 @media (max-width:899px){
-.sh,h2.sh,.pv-th{font-size:22px!important;font-weight:400!important}
 .stage .rb,.pv-btn,.sub-hd .sb-res{font-size:22px!important;font-weight:400!important;letter-spacing:.02em!important}
 .sub-hd .sb-res{height:34px!important}
 }
@@ -243,7 +227,6 @@ html,body{overflow-x:clip}
 .pv-i,.pv-tab summary .pv-i{font-size:22px!important}
 }
 
-
 /* Startseite Handy (25.11.2026, Audit-Notiz): Zahl gehört zum Text – gleiche Größe und Farbe, normal linksbündig, keine eigene Spalte */
 @media (max-width:899px){
 .stage .it{display:block!important;font-size:22px!important;line-height:1.05!important}
@@ -279,7 +262,7 @@ html,body{overflow-x:clip}
 @media (max-width:899px){
   a{-webkit-tap-highlight-color:transparent}
   .kw,.kw .u,.kw:hover,.kw:focus-visible,.kw:active,.kw:hover .u,.kw:focus-visible .u,.kw:active .u,.ri .t .u{background-image:none!important;background-size:0 0!important}
-  a.pl,a.op,.lead a.il,.sib a[aria-current],.nws .nk .u,.duo .x a,.foot a,.hd .r a{text-decoration:none!important}
+  a.pl,a.op,.sib a[aria-current],.nws .nk .u,.duo .x a,.foot a,.hd .r a{text-decoration:none!important}
   .sb-trk a,.sb-trk a.cur,.sb-trk a:hover{text-decoration:none!important}
   main a:active,main a:focus-visible,.kw:active,.kw:focus-visible,.foot a:active{color:#005b94!important}
   main a:active .pl,main a:active .t{color:#005b94!important}
