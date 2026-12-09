@@ -128,3 +128,27 @@ html.calm .rb::before,html.calm .sub-hd .sb-res::before{display:none}
 html.calm .kw,html.calm .kw .u{transition:none}
 html.calm .scroll-cue .d,html.calm .scroll-cue .h{animation:none;stroke-dashoffset:0}
 html.calm .rb,html.calm .sub-hd .sb-res,html.calm .logo-btn .lg-bg,html.calm .wm-btn{transition-duration:.45s!important}
+
+/* Sticky Footer auf allen Seiten (09.12.2026, nach „sticky-footer“ von Olivier Larose): die Fußzeile liegt unter der Seite und wird
+   ans Ende aufgedeckt. Aufbau wie im Tutorial: Hülle .fwrap in Fußzeilenhöhe mit clip-path, darin .fin2 (100vh + Höhe), Fußzeile sticky unten.
+   WWTF-Dunkelblau mit weißer Schrift (WWTF-Grau #9d9d9c hätte mit weißer Schrift zu wenig Kontrast). Auf den Unterseiten schließt sie
+   direkt an die dunkelblaue Satzleiste an; eine feine helle Linie trennt beide. Oben groß der Titel der Website, unten Funded by. */
+.fwrap{--fh:300px;position:relative;height:var(--fh);margin-top:80px;clip-path:polygon(0% 0,100% 0%,100% 100%,0 100%)}
+@media (min-width:900px){.fwrap{--fh:max(340px,46vh);margin-top:calc(120*var(--u))}}
+.sbar+.fwrap{margin-top:0}
+.fwrap .fin2{position:relative;height:calc(100vh + var(--fh));top:-100vh}
+.fwrap .foot{position:sticky;top:calc(100vh - var(--fh));height:var(--fh);box-sizing:border-box;margin:0;border:0;display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding:28px var(--pad) calc(28px + env(safe-area-inset-bottom));background:#005b94;color:#fff;font-size:max(11.5px,calc(11.5*var(--u)))}
+@media (min-width:900px){.fwrap .foot{flex-direction:column;justify-content:space-between;padding:calc(28*var(--u)) var(--pad);font-size:max(13px,calc(13.5*var(--u)))}}
+.sbar+.fwrap .foot{border-top:1px solid rgba(255,255,255,.28)}
+.fwrap .ft{margin:0;font-size:44px;line-height:1.02;letter-spacing:-.02em;text-transform:none;color:#fff}
+@media (min-width:900px){.fwrap .ft{font-size:clamp(44px,4.6vw,80px);letter-spacing:-.012em}}
+.fwrap .foot .fb{line-height:1.9;color:#fff}
+.fwrap .fin2 .logo-btn .lg-fg{transition:fill 160ms cubic-bezier(.4,0,.2,1)}
+.fwrap .fin2 .logo-btn:hover .lg-bg,.fwrap .fin2 .logo-btn:focus-visible .lg-bg{fill:#fff}
+.fwrap .fin2 .logo-btn:hover .lg-fg,.fwrap .fin2 .logo-btn:focus-visible .lg-fg{fill:#005b94}
+.fwrap .fin2 .wm-btn:hover,.fwrap .fin2 .wm-btn:focus-visible{background:#fff;box-shadow:inset 0 0 0 1px #fff}
+.fwrap .fin2 .wm-btn:hover .wm-k,.fwrap .fin2 .wm-btn:focus-visible .wm-k{fill:#000}
+.fwrap .fin2 .wm-btn:hover .wm-b,.fwrap .fin2 .wm-btn:focus-visible .wm-b{fill:#2F74DC}
+.fwrap .fin2 .logo-btn:focus-visible{outline-color:#fff}
+/* Nach-oben-Knopf (dunkelblau) bleibt über der dunkelblauen Fußzeile sichtbar: feiner weißer Ring, auf Weiß unsichtbar */
+html .btt{box-shadow:0 0 0 1.5px #fff,0 2px 12px rgba(0,0,0,.14)}
