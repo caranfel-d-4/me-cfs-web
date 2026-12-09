@@ -29,9 +29,21 @@ function run(){
   row(his?'His story':'Her story',story.map(function(p){return '<p>'+p.innerHTML+'</p>';}).join(''));
   if(quote)row(fam?'In her family’s words':(his?'In his words':'In her words'),'<p>'+quote.querySelector('p').innerHTML+'</p><p>'+((quote.querySelector('cite')||{}).textContent||'')+'</p>');
   var pic=per.querySelector('.pic');
-  // PC: Foto quadratisch und randlos, Ausschnitt je Person
-  var ph=pic&&pic.querySelector('.photo');
-  if(ph){ph.sizes='100vw';ph.style.objectPosition=(/Carmen/.test(name)?'75%':'40%')+' 50%';}
+  // PC + Moodboard 12.04 S. 3 (09.12.2026): zwei Fotos quadratisch und randlos, wischen oder antippen zum Weiterblättern; Ausschnitt je Foto
+  var SL={Carmen:[['carmen-mirror','80%'],['carmen-bath','85%']],Mila:[['mila','40%'],['mila-lift','75%']],Martin:[['martin','40%'],['martin-basketball','15%']]};
+  var key=/Carmen/.test(name)?'Carmen':/Martin/.test(name)?'Martin':'Mila',set=SL[key];
+  if(pic&&set){
+   var alts={};[].forEach.call(per.querySelectorAll('img'),function(im){var m=(im.getAttribute('src')||'').match(/photos\/([a-z-]+)-\d+\.webp/);if(m)alts[m[1]]=im.alt;});
+   var base=(pic.querySelector('img').getAttribute('src')||'').replace(/[^\/]+$/,'');
+   var tr=document.createElement('div');tr.className='pv-sl';tr.tabIndex=0;tr.setAttribute('role','region');tr.setAttribute('aria-label','Photos of '+key);
+   set.forEach(function(f,i){var im=document.createElement('img');im.src=base+f[0]+'-1600.webp';im.srcset=base+f[0]+'-800.webp 800w, '+base+f[0]+'-1600.webp 1600w';im.sizes='100vw';im.alt=alts[f[0]]||'';im.style.objectPosition=f[1]+' 50%';if(i)im.loading='lazy';tr.appendChild(im);});
+   var ct=document.createElement('button');ct.type='button';ct.className='pv-ct';ct.setAttribute('aria-label','Next photo');
+   function cur(){return Math.round(tr.scrollLeft/(tr.clientWidth||1));}
+   function upd(){ct.innerHTML='<span>'+(cur()+1)+'</span>/'+set.length;}
+   function nxt(){var i=(cur()+1)%set.length;tr.scrollTo({left:i*tr.clientWidth,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
+   tr.addEventListener('scroll',upd,{passive:true});tr.addEventListener('click',nxt);ct.addEventListener('click',nxt);upd();
+   pic.innerHTML='';pic.appendChild(tr);pic.appendChild(ct);
+  }
   [].slice.call(per.children).forEach(function(c){if(c!==pic&&!c.classList.contains('head'))c.remove();});
   per.appendChild(acc);
  }
