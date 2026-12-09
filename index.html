@@ -6,8 +6,9 @@
   <meta name="robots" content="noindex, nofollow">
   <title>ME/CFS research in Vienna</title>
   <link rel="preload" href="assets/fonts/source-sans-3-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/p1.css?v=4">
-  <script src="assets/vt.js?v=3"></script>
+  <link rel="stylesheet" href="assets/p1.css?v=5">
+  <script src="assets/calm.js?v=1"></script>
+  <script src="assets/vt.js?v=4"></script>
   <style>
     /* A2 neu (07.10.): P1 C ohne Kopfzeile, Satz oben statt ab halber Höhe; der ganze Satz samt Aufzählung passt auf den ersten Bildschirm */
     /* Rand am Computer 52u statt 80u, gleich wie die Unterseiten nach Entwurf B2 (26.10.2026): Text 52u, Home/Next 41u/43u; Handy bleibt 22 px */
@@ -78,23 +79,37 @@
     .wm-btn:hover,.wm-btn:focus-visible{background:#005b94;box-shadow:inset 0 0 0 1px #005b94}
     .wm-btn:hover .wm-k,.wm-btn:hover .wm-b,.wm-btn:focus-visible .wm-k,.wm-btn:focus-visible .wm-b{fill:#fff}
     @media (prefers-reduced-motion:reduce){.wm-btn,.wm-btn .wm-k,.wm-btn .wm-b{transition:none}}
-    /* Vorspann beim Laden: Ladezeichen C (feine Linie) und ein Hinweis, danach erscheint der Satz */
+    /* Einstieg (09.12.2026, Moodboard-Wunsch nach olivierlarose „awwwards-landing-page“, Plan „Einstieg mit Calm Mode“):
+       weißer Bildschirm, zwei Zeilen erscheinen nacheinander langsam, links oben der Schalter „Calm mode“ (aus), unten das Scrollzeichen C.
+       Der Einstieg selbst ist immer ruhig: nur Überblenden, nichts bewegt sich. Scrollen, Wischen, Klick/Tippen oder Pfeil-/Leertaste
+       blendet zum Satz über; kein automatisches Weiter. Nur beim ersten Öffnen im Tab (sessionStorage wm-intro). */
     .intro{display:none}
-    .js .intro{display:flex;position:fixed;inset:0;z-index:10;background:var(--paper);flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:var(--pad);text-align:center;transition:opacity .45s ease}
+    .js .intro{display:block;position:fixed;inset:0;z-index:10;background:var(--paper);touch-action:none;cursor:pointer;transition:opacity .9s ease}
     .js .intro.out{opacity:0;pointer-events:none}
     .no-intro .intro{display:none!important}
-    /* Hinweis in Fließtextgröße 24 px in Versalien (02.11.2026, Moodboard 11.2), „Loading“ klein wie der Kleintext der Tabelle (14/15 px) */
-    .intro .hint{margin:0;width:100%;max-width:22em;font-size:24px;line-height:1.25;text-transform:none;letter-spacing:-.008em}
+    html.intro-on,html.intro-lock{overflow:hidden}
+    .intro-on main,.intro-on .foot,.intro-on .wwtf-mark{opacity:0}
+    main,.foot,.wwtf-mark{transition:opacity .9s ease}
+    .intro .hint{position:absolute;left:var(--pad);right:var(--pad);top:50%;transform:translateY(-55%);margin:0;max-width:13em;font-size:clamp(34px,4.6vw,72px);line-height:1.06;text-transform:none;letter-spacing:-.012em}
+    .intro .hint>span{display:block}
     .intro .hint .tch{display:none}
     @media (hover:none){.intro .hint .tch{display:inline}.intro .hint .ptr{display:none}}
-    .intro .ld{display:flex;flex-direction:column;align-items:center;gap:20px}
-    .intro .ld span{font-size:14px;line-height:1.2;letter-spacing:0;text-transform:none;color:var(--mute)}
-    @media (min-width:900px){.intro .ld span{font-size:15px}}
-    .intro svg{--track:#e7e7e6;--lead:#005b94}
-    /* Ladezeichen C füllt sich einmal von links nach rechts und bleibt voll stehen */
-    @keyframes wm-fill{from{stroke-dashoffset:160}to{stroke-dashoffset:0}}
-    .intro .seg{animation:wm-fill 2s cubic-bezier(.4,0,.2,1) 1 forwards}
-    @media (prefers-reduced-motion:reduce){.intro .seg{animation:none;stroke-dashoffset:0}.js .intro{transition:none}}
+    .intro .l1,.intro .l2,.intro .scroll-cue,.intro .calm-sw{opacity:0}
+    .intro.go .l1{opacity:1;transition:opacity 1.4s ease .3s}
+    .intro.go .l2{opacity:1;transition:opacity 1.4s ease 2.1s}
+    .intro.go .scroll-cue{opacity:1;transition:opacity 1s ease 3.6s}
+    .intro.go .calm-sw{opacity:1;transition:opacity 1s ease .3s}
+    .intro .scroll-cue{position:absolute;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));transform:translateX(-50%);padding:8px 16px;border:0;background:none;font:inherit;cursor:pointer}
+    .intro .scroll-cue svg{width:40px}
+    .intro .scroll-cue .d,.intro .scroll-cue .h{animation:none;stroke-dashoffset:0}
+    /* Schalter Calm mode: links oben, auf Höhe des WWTF-Zeichens; an = Dunkelblau */
+    .calm-sw{position:absolute;top:4px;left:var(--pad);display:flex;align-items:center;gap:10px;min-height:44px;padding:0;border:0;background:none;font:inherit;font-size:15px;line-height:1;letter-spacing:0;text-transform:none;color:var(--ink);cursor:pointer}
+    @media (min-width:900px){.calm-sw{top:calc(12*var(--u) - 4px)}}
+    .calm-sw .tr{position:relative;flex:none;width:40px;height:22px;border-radius:99px;background:#cfcfce;transition:background-color .4s ease}
+    .calm-sw .kn{position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .4s cubic-bezier(.4,0,.2,1)}
+    .calm-sw[aria-checked="true"] .tr{background:#005b94}
+    .calm-sw[aria-checked="true"] .kn{transform:translateX(18px)}
+    .calm-sw:focus-visible{outline:2px solid #005b94;outline-offset:4px;border-radius:4px}
     /* WWTF-Schriftzug (wwtf-mark-black.svg aus dem Design System) klein rechts oben im Eck; im Dunkelmodus in Textfarbe, damit er sichtbar bleibt */
     .wwtf-mark{position:absolute;top:12px;right:var(--pad);z-index:5;display:block;height:28px;width:auto;aspect-ratio:112.3/31.9;fill:#181715}
     /* Zeichen 28 px hoch wie auf den Unterseiten (26.10.2026), Satz rückt um den Zuwachs nach unten */
@@ -108,21 +123,17 @@
       var seen=false, base=location.origin+location.pathname.replace(/index\.html$/,'');
       try{seen=sessionStorage.getItem('wm-intro')==='1';}catch(e){}
       if(seen||(document.referrer&&document.referrer.indexOf(base)===0&&document.referrer!==base))document.documentElement.classList.add('no-intro');
+      else document.documentElement.classList.add('intro-on','intro-lock');
     })();
   </script>
-  <link rel="stylesheet" href="assets/m1111.css?v=38">
-  <script defer src="assets/m1111.js?v=32"></script>
+  <link rel="stylesheet" href="assets/m1111.css?v=39">
+  <script defer src="assets/m1111.js?v=33"></script>
 </head>
 <body>
-  <div class="intro" role="status">
-    <p class="hint"><span class="ptr">Click</span><span class="tch">Tap</span> any part of the sentence for more details.</p>
-    <div class="ld">
-      <svg width="164" height="8" viewBox="0 0 164 8" fill="none" stroke-linecap="round" aria-hidden="true">
-        <path d="M2 4h160" stroke="var(--track)" stroke-width="1.35"/>
-        <path class="seg" d="M2 4h160" stroke="var(--lead)" stroke-width="1.35" stroke-dasharray="160 160" stroke-dashoffset="160"/>
-      </svg>
-      <span>Loading</span>
-    </div>
+  <div class="intro">
+    <button class="calm-sw" type="button" role="switch" aria-checked="false"><span class="tr" aria-hidden="true"><span class="kn"></span></span><span class="lb">Calm mode</span></button>
+    <p class="hint"><span class="l1">To find out more,</span> <span class="l2"><span class="ptr">click</span><span class="tch">tap</span> any part of the sentence.</span></p>
+    <button class="scroll-cue" type="button" aria-label="Continue to the sentence"></button>
   </div>
   <svg class="wwtf-mark" viewBox="27.7 15.9 112.3 31.9" role="img" aria-label="WWTF"><polygon points="27.7,23 31,23 35.7,34.3 39.9,23.4 40.6,23.4 45,34.3 49.6,23 52.7,23 45.3,40.8 44.5,40.8 40.2,29.7 35.9,40.8 35.2,40.8"/><polygon points="62.8,23 66.1,23 70.7,34.3 75,23.4 75.7,23.4 80,34.3 84.7,23 87.8,23 80.4,40.8 79.6,40.8 75.3,29.7 71,40.8 70.2,40.8"/><polygon points="99.2,26 99.2,23.1 114.5,23.1 114.5,26 108.4,26 108.4,40.7 105.2,40.7 105.2,26"/><polygon points="128.2,23.1 140,23.1 140,26 131.3,26 131.3,31.1 138.6,31.1 138.6,33.8 131.3,33.8 131.3,40.7 128.2,40.7"/><rect x="57.3" y="15.9" width="1.1" height="31.9"/><rect x="92.3" y="15.9" width="1.1" height="31.9"/><rect x="120.3" y="15.9" width="1.1" height="31.9"/></svg>
   <!-- Satzglieder führen später auf ihre Kapitel; bis die gebaut sind, zeigen sie auf # -->
@@ -165,20 +176,31 @@
     })();
   </script>
   <script>
-    // Vorspann (nur beim ersten Öffnen, siehe oben): bis die Linie voll ist (2 s) und noch kurz Zeit zum Lesen, dann ausblenden; Klick oder Taste überspringt
+    // Einstieg (09.12.2026): zwei Zeilen erscheinen nacheinander; Calm-Schalter; Scrollen/Wischen/Klick/Taste blendet zum Satz über
     (function(){
-      var el=document.querySelector('.intro'), done=false;
-      if(document.documentElement.classList.contains('no-intro')){el.remove();return;}
+      var el=document.querySelector('.intro'),d=document.documentElement,done=false,t0=Date.now();
+      if(d.classList.contains('no-intro')){el.remove();d.classList.remove('intro-on','intro-lock');return;}
       try{sessionStorage.setItem('wm-intro','1');}catch(e){}
-      function hide(){if(done)return;done=true;el.classList.add('out');setTimeout(function(){el.remove();},500);}
-      var minWait=new Promise(function(r){setTimeout(r,2600);});
-      var fonts=document.fonts?document.fonts.ready:Promise.resolve();
-      Promise.all([minWait,fonts]).then(hide);
-      setTimeout(hide,6000);
-      el.addEventListener('click',hide);
-      addEventListener('keydown',hide,{once:true});
+      var sw=el.querySelector('.calm-sw');
+      sw.setAttribute('aria-checked',String(!!(window.wmCalm&&wmCalm())));
+      sw.addEventListener('click',function(e){e.stopPropagation();var on=sw.getAttribute('aria-checked')!=='true';sw.setAttribute('aria-checked',String(on));if(window.wmSetCalm)wmSetCalm(on);});
+      requestAnimationFrame(function(){requestAnimationFrame(function(){el.classList.add('go');});});
+      function next(){if(done||Date.now()-t0<500)return;done=true;
+        removeEventListener('wheel',onWheel);removeEventListener('keydown',onKey);
+        el.classList.add('out');d.classList.remove('intro-on');scrollTo(0,0);
+        // Schwung vom Mausrad/Wischen nicht in die Seite weitergeben: erst nach dem Überblenden wieder scrollbar
+        setTimeout(function(){el.remove();scrollTo(0,0);d.classList.remove('intro-lock');if(window.wmLenis){wmLenis.scrollTo(0,{immediate:true});wmLenis.start();}},1000);}
+      function onWheel(e){if(e.deltaY>4)next();}
+      function onKey(e){if(e.target.closest&&e.target.closest('.calm-sw'))return;if(['ArrowDown','PageDown',' ','Enter','Spacebar'].indexOf(e.key)>-1){e.preventDefault();next();}}
+      var y0=null;
+      el.addEventListener('touchstart',function(e){y0=e.touches[0].clientY;},{passive:true});
+      el.addEventListener('touchmove',function(e){e.preventDefault();if(y0!==null&&y0-e.touches[0].clientY>30){y0=null;next();}},{passive:false});
+      addEventListener('wheel',onWheel,{passive:true});
+      addEventListener('keydown',onKey);
+      el.addEventListener('click',next);
     })();
   </script>
+  <script src="assets/scroll-cue.js"></script>
   <script src="assets/kw-snap.js"></script>
 </body>
 </html>

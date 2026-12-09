@@ -35,23 +35,31 @@ function run(){
   if(pic&&set){
    var alts={};[].forEach.call(per.querySelectorAll('img'),function(im){var m=(im.getAttribute('src')||'').match(/photos\/([a-z-]+)-\d+\.webp/);if(m)alts[m[1]]=im.alt;});
    var base=(pic.querySelector('img').getAttribute('src')||'').replace(/[^\/]+$/,'');
-   var tr=document.createElement('div');tr.className='pv-sl';tr.tabIndex=0;tr.setAttribute('role','region');tr.setAttribute('aria-label','Photos of '+key);
-   set.forEach(function(f,i){var im=document.createElement('img');im.src=base+f[0]+'-1600.webp';im.srcset=base+f[0]+'-800.webp 800w, '+base+f[0]+'-1600.webp 1600w';im.sizes='100vw';im.alt=alts[f[0]]||'';im.style.objectPosition=f[1]+' 50%';if(i)im.loading='lazy';tr.appendChild(im);});
+   // 09.12.2026: Wechsel wie eine Diashow – Foto blendet auf Schwarz ab, neues blendet aus Schwarz auf. Antippen = nächstes, Wischen links/rechts = vor/zurück
+   var tr=document.createElement('div');tr.className='pv-sl';tr.tabIndex=0;tr.setAttribute('role','region');tr.setAttribute('aria-label','Photos of '+key);tr.setAttribute('aria-roledescription','slideshow');
+   var ims=set.map(function(f,i){var im=document.createElement('img');im.src=base+f[0]+'-1600.webp';im.srcset=base+f[0]+'-800.webp 800w, '+base+f[0]+'-1600.webp 1600w';im.sizes='100vw';im.alt=alts[f[0]]||'';im.style.objectPosition=f[1]+' 50%';if(i){im.loading='lazy';im.setAttribute('aria-hidden','true');}else im.className='on';tr.appendChild(im);return im;});
    var ct=document.createElement('button');ct.type='button';ct.className='pv-ct';ct.setAttribute('aria-label','Next photo');
-   function cur(){return Math.round(tr.scrollLeft/(tr.clientWidth||1));}
-   function upd(){ct.innerHTML='<span>'+(cur()+1)+'</span>/'+set.length;}
-   function nxt(){var i=(cur()+1)%set.length;tr.scrollTo({left:i*tr.clientWidth,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
-   tr.addEventListener('scroll',upd,{passive:true});tr.addEventListener('click',nxt);ct.addEventListener('click',nxt);upd();
+   var at=0,busy=false;
+   function upd(){ct.innerHTML='<span>'+(at+1)+'</span>/'+set.length;}
+   function go(d){if(busy)return;var nx=(at+d+set.length)%set.length,a=ims[at],b=ims[nx];
+    var calm=window.wmCalm&&wmCalm(),T1=calm?650:500,T2=calm?800:600;
+    function swap(){a.classList.remove('on');a.getAnimations&&a.getAnimations().forEach(function(x){x.cancel();});a.setAttribute('aria-hidden','true');b.classList.add('on');b.removeAttribute('aria-hidden');at=nx;upd();}
+    if(!a.animate||matchMedia('(prefers-reduced-motion: reduce)').matches){swap();return;}
+    busy=true;
+    a.animate([{opacity:1},{opacity:0}],{duration:T1,easing:'ease-in',fill:'forwards'}).finished.then(function(){swap();return b.animate([{opacity:0},{opacity:1}],{duration:T2,easing:'ease-out'}).finished;}).then(function(){busy=false;},function(){busy=false;});}
+   var x0=null,y0=0,sw=false;
+   tr.addEventListener('pointerdown',function(e){x0=e.clientX;y0=e.clientY;sw=false;});
+   tr.addEventListener('pointerup',function(e){if(x0===null)return;var dx=e.clientX-x0,dy=e.clientY-y0;x0=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){sw=true;go(dx<0?1:-1);}});
+   tr.addEventListener('pointercancel',function(){x0=null;});
+   tr.addEventListener('click',function(){if(sw){sw=false;return;}go(1);});
+   tr.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();go(1);}else if(e.key==='ArrowLeft'){e.preventDefault();go(-1);}});
+   ct.addEventListener('click',function(){go(1);});upd();
    pic.innerHTML='';pic.appendChild(tr);pic.appendChild(ct);
   }
   [].slice.call(per.children).forEach(function(c){if(c!==pic&&!c.classList.contains('head'))c.remove();});
   per.appendChild(acc);
  }
- // Resources: News-Zeile
- var nws=document.querySelector('.ri.nws');
- if(nws){var t=(nws.querySelector('.np')||{}).textContent||'';var m=t.match(/·\s*([^↗︎]+)/);
-  var s=document.createElement('span');s.className='pv-news';s.innerHTML='<span class="pv-btn">News</span><span class="pv-date">'+(m?m[1].trim():'')+'</span>';
-  var pl=document.createElement('span');pl.className='pv-plus';pl.textContent='+';nws.appendChild(s);nws.appendChild(pl);}
+ // Resources: News-Knopf seit 09.12.2026 in assets/news.js (Handy und Computer)
  // Striche von Rand zu Rand
  document.querySelectorAll('.acc,.rl,.ins,.lv-t,.steps,.how,.cont,.sites,.wish,.sel,.tl,.gh,.list').forEach(function(el){
   if(el.closest('.stage'))return;
@@ -88,7 +96,7 @@ function run(){
  var ppl=document.querySelector('ol.ins.ppl');
  if(ppl){var info={'Mila Hermisson':'Age 23 · ME/CFS since 2018','Carmen Rinnhofer':'Age 31 · ME/CFS since 2022','Martin Privec':'Age 32 · ME/CFS since 2017'};
   var tab=document.createElement('div');tab.className='pv-tab';var i=0;
-  ppl.querySelectorAll('a').forEach(function(a){i++;tab.appendChild(row('0'+i,a.textContent,info[a.textContent]||'',ARR,a.getAttribute('href')));});
+  ppl.querySelectorAll('a').forEach(function(a){i++;tab.appendChild(row(null,a.textContent,info[a.textContent]||'',ARR,a.getAttribute('href')));});
   ppl.replaceWith(tab);}
  // vienna/: Legende als Tabelle mit +
  var sites=document.querySelector('ul.sites');
@@ -153,32 +161,6 @@ function run(){
    var g1=grp('green','Come to Vienna','3 in',ins,'<svg class="pv-ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>'),g2=grp('','Go from Vienna','3 out',outs,'<svg class="pv-ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>');g2.style.borderBottom='1px solid #181715';
    nb.appendChild(g1);nb.appendChild(g2);box.replaceWith(nb);
    [g1,g2].forEach(function(g){bleed(g,[].slice.call(g.children));});}
- }
- // Resources: News wie RS-3 (zu) und RS-4 (offen)
- var nws=document.querySelector('.ri.nws');
- if(nws){var n=nws.querySelector('.n');if(n)n.remove();
-  var links=[].map.call(nws.querySelectorAll('.nk a'),function(a){return {h:a.getAttribute('href'),t:a.textContent.trim()};});var npl=nws.querySelector('.np');var all=npl?npl.getAttribute('href'):'';
-  // News öffnet sich als Knopf: die Pillenform des NEWS-Knopfs wächst, erst am Ende werden die Ecken eckig und nur die News-Fläche füllt (11.11.)
-  var news=nws.querySelector('.pv-news'),plus=nws.querySelector('.pv-plus');nws.classList.add('pv-nw');
-  var bg=document.createElement('div');bg.className='pv-bg';bg.setAttribute('aria-hidden','true');
-  var hd=document.createElement('div');hd.className='pv-nhd';hd.setAttribute('role','button');hd.tabIndex=0;hd.setAttribute('aria-expanded','false');hd.appendChild(news);hd.appendChild(plus);
-  var body=document.createElement('div');body.className='pv-nb';body.hidden=true;
-  body.innerHTML=links.map(function(k){return '<a class="hl" href="'+k.h+'" target="_blank" rel="noopener"><span class="t">'+k.t+'<span class="s">Science for ME · News in Brief</span></span><span class="i"><svg class="pv-ar ur" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span></a>';}).join('')+'<a class="all" href="'+all+'" target="_blank" rel="noopener">All news <svg class="pv-ar ur" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>';
-  nws.insertBefore(bg,nws.firstChild);nws.appendChild(hd);nws.appendChild(body);
-  var busy=false,rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function geo(){var b=nws.getBoundingClientRect(),k=news.querySelector('.pv-btn').getBoundingClientRect();return {t:k.top-b.top,l:k.left-b.left,r:b.right-k.right,bo:b.bottom-k.bottom,rad:k.height/2};}
-  function tog(){if(busy)return;var open=body.hidden;busy=true;hd.setAttribute('aria-expanded',String(open));plus.textContent=open?'–':'+';
-   if(open)body.hidden=false;
-   var g=geo(),from='inset('+g.t+'px '+g.r+'px '+g.bo+'px '+g.l+'px round '+g.rad+'px)',mid='inset(0px 0px 0px 0px round '+g.rad+'px)',to='inset(0px 0px 0px 0px round 0px)';
-   function done(){bg.style.clipPath=open?to:from;if(!open)body.hidden=true;busy=false;}
-   if(rm||!bg.animate){done();return;}
-   var kf=open?[{clipPath:from,easing:'cubic-bezier(.45,0,.2,1)'},{clipPath:mid,offset:.78,easing:'ease-out'},{clipPath:to}]:[{clipPath:to,easing:'ease-in'},{clipPath:mid,offset:.22,easing:'cubic-bezier(.4,0,.2,1)'},{clipPath:from}];
-   var an=bg.animate(kf,{duration:open?750:450});
-   if(open)body.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:320,delay:330,easing:'ease-out',fill:'backwards'});
-   else body.animate([{opacity:1},{opacity:0}],{duration:180,fill:'forwards'});
-   bg.style.clipPath=open?to:from;
-   an.finished.then(function(){body.getAnimations().forEach(function(x){x.cancel();});done();},done);}
-  hd.addEventListener('click',tog);hd.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();}});
  }
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(run,60);});else setTimeout(run,60);

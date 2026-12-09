@@ -4,7 +4,7 @@
 (function(){
   var b=document.querySelector('.sbar'); if(!b) return;
   var w=b.querySelector('.sb-win'), t=b.querySelector('.sb-trk'), links=[].slice.call(t.querySelectorAll('a'));
-  var cur=t.querySelector('.cur'), at=cur||links[0], rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cur=t.querySelector('.cur'), at=cur||links[0], rm=matchMedia('(prefers-reduced-motion: reduce)').matches||!!(window.wmCalm&&wmCalm());
   function go(el,anim){ w.scrollTo({left:Math.max(0,el.offsetLeft),behavior:anim&&!rm?'smooth':'auto'}); }
   var prev=cur&&links[links.indexOf(cur)-1], ref=document.referrer.split(/[?#]/)[0];
   var fromPrev=prev&&ref&&ref.replace(/index\.html$/,'')===prev.href.replace(/index\.html$/,'');

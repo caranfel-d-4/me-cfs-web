@@ -109,3 +109,22 @@ a{color:inherit}
 @keyframes vt-in-r{from{opacity:0;transform:translateX(16px)}}
 @keyframes vt-out-r{to{opacity:0;transform:translateX(16px)}}
 @keyframes vt-in-l{from{opacity:0;transform:translateX(-16px)}}
+
+/* Resources-Knopf (09.12.2026, nach dem mittleren „creative button“ / „Rounded“-Knopf von olivierlarose): ein dunkelblauer Kreis wächst von unten
+   in den Knopf und füllt ihn (0,4 s), Schrift wird weiß; beim Verlassen läuft er oben hinaus (0,25 s). Klassen .fin/.fout setzt assets/calm.js.
+   Im Calm Mode kein Kreis, nur die bisherige ruhige Farbüberblendung. */
+.rb,.sub-hd .sb-res{position:relative;overflow:hidden;isolation:isolate}
+.rb::before,.sub-hd .sb-res::before{content:"";position:absolute;z-index:-1;left:50%;top:100%;width:150%;aspect-ratio:1;border-radius:50%;background:#005b94;transform:translateX(-50%);pointer-events:none}
+.rb.fin::before,.sub-hd .sb-res.fin::before{top:-60%;transition:top .4s cubic-bezier(.76,0,.24,1)}
+.rb.fout::before,.sub-hd .sb-res.fout::before{top:-60%;transform:translate(-50%,-100%);transition:transform .25s cubic-bezier(.76,0,.24,1)}
+html:not(.calm) .rb:hover,html:not(.calm) .rb:focus-visible{background:var(--coral,#ec6a61);color:#181715}
+html:not(.calm) .sub-hd .sb-res:hover,html:not(.calm) .sub-hd .sb-res:focus-visible{background:transparent;border-color:#181715;color:#181715}
+@media (max-width:899px){html:not(.calm) .sub-hd .sb-res:hover,html:not(.calm) .sub-hd .sb-res:focus-visible{background:#ec6a61;border-color:#ec6a61}}
+html:not(.calm) .rb.fin,html:not(.calm) .sub-hd .sb-res.fin{color:#fff;transition:color .3s ease .1s,border-color .3s ease .1s}
+html:not(.calm) .sub-hd .sb-res.fin{border-color:#005b94}
+html.calm .rb::before,html.calm .sub-hd .sb-res::before{display:none}
+
+/* Calm Mode (09.12.2026, html.calm, gesetzt von assets/calm.js): keine Bewegung, nur Überblendungen */
+html.calm .kw,html.calm .kw .u{transition:none}
+html.calm .scroll-cue .d,html.calm .scroll-cue .h{animation:none;stroke-dashoffset:0}
+html.calm .rb,html.calm .sub-hd .sb-res,html.calm .logo-btn .lg-bg,html.calm .wm-btn{transition-duration:.45s!important}

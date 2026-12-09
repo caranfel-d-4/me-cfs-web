@@ -121,3 +121,28 @@ main>.grp .gh{color:var(--ink)}
 
 /* Fußzeile wie auf der Startseite: feiner Strich über die ganze Breite (11.11.2026) */
 main+.ff{border-top:1px solid var(--wire-soft,#e4e4e3)}
+
+/* News als Knopf auch am Computer (09.12.2026, assets/news.js, nach olivierlarose „awwwards-side-menu“):
+   Zeile weiß mit grüner NEWS-Pille, Datum und +; beim Öffnen wächst das Gelbgrün aus der Pille über die ganze Zeile,
+   darunter die Schlagzeilen untereinander (24 px), „All news“ am Ende. Handy-Werte stehen in assets/m1111.css. */
+@media (min-width:900px){
+  .ri.nws.pv-nw{display:block;position:relative;overflow:hidden;margin:0 calc(-1*var(--pad));padding:0 var(--pad);background:none}
+  .ri.nws.pv-nw::after{z-index:1}
+  .pv-nw .pv-bg{position:absolute;inset:0;background:#bad150;clip-path:inset(50% 50% 50% 50%);pointer-events:none}
+  .pv-nw .pv-nhd,.pv-nw .pv-nb{position:relative}
+  .pv-nw .pv-nhd{display:flex;justify-content:space-between;align-items:center;min-height:64px;cursor:pointer}
+  .pv-nw .pv-nhd:focus-visible{outline:2px solid #005b94;outline-offset:2px}
+  .pv-nw .pv-news{display:flex;align-items:center;gap:14px}
+  .pv-nw .pv-btn{display:inline-flex;align-items:center;background:#bad150;color:#181715;border-radius:99px;padding:.3em .7em .25em;font-size:18px;line-height:1;text-transform:uppercase;letter-spacing:.03em}
+  .pv-nw .pv-date{font-size:15px;line-height:1.2;text-transform:none;letter-spacing:0;color:var(--mute)}
+  .pv-nw .pv-plus{font-size:24px;line-height:1}
+  .pv-nw .pv-nb{padding:0 0 22px}
+  .pv-nw .pv-nb a.hl{display:grid;grid-template-columns:minmax(0,1fr) 24px;column-gap:12px;align-items:start;padding:10px 0;color:#181715;text-decoration:none}
+  .pv-nw .pv-nb a.hl .t{font-size:24px;line-height:1.1;text-transform:none;letter-spacing:-.008em}
+  .pv-nw .pv-nb a.hl .s{display:block;margin-top:4px;font-size:15px;line-height:1.2;text-transform:none;letter-spacing:0;opacity:.7}
+  .pv-nw .pv-nb a.hl:hover .t,.pv-nw .pv-nb a.hl:focus-visible .t{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+  .pv-nw .pv-nb a.all{display:inline-flex;align-items:center;gap:10px;padding:12px 0 0;font-size:18px;text-transform:none;color:#181715;text-decoration:none}
+  .pv-nw .pv-nb a.all:hover,.pv-nw .pv-nb a.all:focus-visible{text-decoration:underline;text-underline-offset:.2em}
+  .pv-nw .pv-ar{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;display:inline-block;vertical-align:middle;flex:none}
+  .pv-nw .pv-ar.ur{transform:rotate(-45deg)}
+}

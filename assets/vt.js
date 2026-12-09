@@ -11,7 +11,7 @@
   function set(v){try{v?sessionStorage.setItem(DIR,v):sessionStorage.removeItem(DIR);}catch(_){}}
   // alte Namen aus früheren Fassungen (z. B. Seite aus dem Cache) entfernen
   function clear(){[].forEach.call(document.querySelectorAll('a.kw,h1.big'),function(el){el.style.viewTransitionName='';});}
-  function addType(vt,t){try{if(t&&vt.types)vt.types.add(t);}catch(_){}}
+  function addType(vt,t){if(window.wmCalm&&wmCalm())return;try{if(t&&vt.types)vt.types.add(t);}catch(_){}}
 
   document.addEventListener('click',function(e){
     var a=e.target.closest&&e.target.closest('a');if(!a)return;

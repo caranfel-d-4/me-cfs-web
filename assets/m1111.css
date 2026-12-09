@@ -26,9 +26,9 @@ h1.big,.head .big,main>.big,body>.sub-hd~main>.big:first-child{font-weight:400!i
 .cols.person .head .pv-sub{margin:10px 0 0;font-size:18px;line-height:1.35;letter-spacing:0;text-transform:none;color:var(--mute)}
 .cols.person>.pic{margin:-6px calc(-1*var(--pad)) 0!important}
 .cols.person>.pic .photo{aspect-ratio:1/1;width:100%;height:auto}
-.pv-sl{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;cursor:pointer;outline-offset:-3px}
-.pv-sl::-webkit-scrollbar{display:none}
-.pv-sl img{flex:0 0 100%;width:100%;aspect-ratio:1/1;height:auto;object-fit:cover;scroll-snap-align:start;scroll-snap-stop:always;background:var(--wire-soft);display:block}
+.pv-sl{position:relative;display:grid;aspect-ratio:1/1;background:#181715;cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none;outline-offset:-3px}
+.pv-sl img{grid-area:1/1;width:100%;height:100%;object-fit:cover;display:block;visibility:hidden;-webkit-user-drag:none}
+.pv-sl img.on{visibility:visible}
 .pv-ct{align-self:flex-end;margin:8px var(--pad) 0 0;padding:6px 0 6px 12px;min-height:32px;border:0;background:none;font:inherit;font-size:14px;line-height:1.2;color:#9d9d9c;cursor:pointer}
 .pv-ct span{color:#181715}
 /* Resources: Nummern hell, News als grüner Knopf in der S4ME-Tabelle */

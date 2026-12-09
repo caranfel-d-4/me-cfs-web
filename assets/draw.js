@@ -14,7 +14,7 @@
   // Seit 04.12.2026 (ihr Feedback „zu wild“): Wien-Karte (.vmap) ruhig. Straßen und Donau ziehen sich nicht, sondern blenden gemeinsam ein,
   // Orte blenden ohne Wachsen ein, kaum gestaffelt.
   function prep(svg){
-    var items=[],calm=!!svg.closest('.vmap');svg.__calm=calm;
+    var items=[],calm=!!svg.closest('.vmap')||!!(window.wmCalm&&wmCalm());svg.__calm=calm;
     [].forEach.call(svg.querySelectorAll('rect,circle,ellipse,path,line,polyline,polygon,text'),function(el){
       if(el.closest('defs,clipPath,mask,title'))return;
       var cs=getComputedStyle(el),tag=el.tagName.toLowerCase();
