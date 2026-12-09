@@ -94,7 +94,9 @@
        Ein feiner Schatten zeigt die Kante der Slide. Lässt man auf halbem Weg los, rastet der Browser sanft ein (scroll-snap). */
     .intro-in{position:absolute;inset:0;will-change:transform}
     .has-intro .stage{position:relative;z-index:1;background:#fff;box-shadow:0 -14px 34px rgba(24,23,21,.08)}
-    .has-intro{scroll-snap-type:y proximity}
+    /* Einrasten nur zwischen Einstieg und Satz (.snap setzt das Skript, solange man nicht weiter unten ist), sonst springt die Seite
+       am Ende von der Fußzeile zurück zum Satz */
+    .has-intro.snap{scroll-snap-type:y proximity}
     .has-intro .intro,.has-intro .stage{scroll-snap-align:start}
     html.has-intro.lenis{scroll-snap-type:none}
     /* Kopfzeile friert (09.12., dritte Fassung): das WWTF-Zeichen steht von Anfang an oben rechts und bleibt beim Scrollen fest,
@@ -107,7 +109,7 @@
     .intro .hint>span{grid-area:1/1;max-width:12em;opacity:0}
     .intro .hint .tch{display:none}
     @media (hover:none){.intro .hint .tch{display:inline}.intro .hint .ptr{display:none}}
-    .intro .hint>span{transition:opacity 1.6s ease}
+    .intro .hint>span{transition:opacity 2s cubic-bezier(.45,0,.55,1)}
     .intro .l1.on,.intro .l2.on{opacity:1}
     .intro .l1.off,.intro .l2.off{opacity:0}
     .intro .hint .me{color:var(--navy)}
@@ -205,14 +207,15 @@
       l1.setAttribute('aria-hidden','true');l2.setAttribute('aria-hidden','true');
       function show(x){x.classList.remove('off');x.classList.add('on');}
       function hide(x){x.classList.remove('on');x.classList.add('off');}
-      // Dauerschleife, die Zeilen blenden ineinander über. 09.12. abends (ihr Wunsch): Überblendung wieder langsam (1,6 s),
-      // dafür steht jede Zeile kürzer: Zeile 1 2,0 s, Zeile 2 2,6 s (vorher 2,6 / 3,4 s bei 1,1 s Überblendung).
-      var seq=[[l1,2000],[l2,2600]],k=0;
+      // Dauerschleife. Wechsel (09.12. abends, ihr Wunsch: wieder so langsam wie am Anfang): die Zeile blendet in 2 s aus,
+      // nach 1,6 s beginnt die nächste in 2 s einzublenden (kaum Überlappung, kein harter leerer Moment). Ein Wechsel dauert so 3,6 s.
+      // Danach steht die Zeile voll da: Zeile 1 2,0 s, Zeile 2 2,6 s.
+      var FADE=2000,GAP=1600,seq=[[l1,2000],[l2,2600]],k=0;
       function step(){var cur=seq[k%2],nxt=seq[(k+1)%2];
         if(scrollY>=el.offsetHeight-1){setTimeout(step,600);return;}
-        hide(cur[0]);setTimeout(function(){show(nxt[0]);},350);k++;setTimeout(step,nxt[1]+1600);}
+        hide(cur[0]);setTimeout(function(){show(nxt[0]);},GAP);k++;setTimeout(step,GAP+FADE+nxt[1]);}
       requestAnimationFrame(function(){requestAnimationFrame(function(){el.classList.add('go');
-        setTimeout(function(){show(l1);setTimeout(step,seq[0][1]+1600);},400);});});
+        setTimeout(function(){show(l1);setTimeout(step,FADE+seq[0][1]);},400);});});
       // Schrift so groß wie der Satz darunter (das Fit-Skript setzt --fs auf .stage)
       var st=document.querySelector('.stage');
       function fs(){var v=st&&st.style.getPropertyValue('--fs');if(v)el.style.setProperty('--fs',v);}
@@ -224,6 +227,8 @@
       addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(par);},{passive:true});par();
       // Einrasten: am Handy und ohne Lenis macht es der Browser (scroll-snap im CSS). Mit Lenis (Computer, Calm aus) übernimmt es dieses Stück:
       // kommt die Seite zwischen Einstieg und Satz zur Ruhe, gleitet sie weiter in die Scrollrichtung.
+      function sn(){d.classList.toggle('snap',scrollY<el.offsetHeight+2);}
+      sn();addEventListener('scroll',sn,{passive:true});
       var tm=0,last=0,down=true;
       function settle(){var L=window.wmLenis;if(!L)return;var h=el.offsetHeight,y=scrollY;if(y>1&&y<h-1)L.scrollTo(down?h:0,{duration:1.2,easing:function(x){return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;}});}
       addEventListener('scroll',function(){if(!window.wmLenis)return;var y=scrollY;if(y!==last)down=y>last;last=y;clearTimeout(tm);tm=setTimeout(settle,180);},{passive:true});
