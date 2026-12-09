@@ -43,3 +43,7 @@ html .map .bt,html .map .bs,html .map .nt{stroke-width:8px}
 .fsw a:hover text.nm,.fsw a:focus-visible text.nm{fill:#005b94}
 .fsw a:focus-visible{outline:none}
 .fsw+.total{margin-top:48px}
+
+/* 09.12. abends: Abstand Kopfzeile → Überschrift am Handy auf allen Unterseiten so groß wie auf den Unter-Unterseiten (Personen, Projekte, Fellows).
+   Dort steht die unsichtbare Nachbarseiten-Leiste .sib mit 8 + 36 + 30 = 74 px davor, auf den Unterseiten waren es 8 + 36 + 24 = 68 px. */
+@media (max-width:899px){html .cols>.head{padding-top:calc(8px + 36px + 30px)}}
