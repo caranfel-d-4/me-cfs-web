@@ -63,3 +63,32 @@ html .pv-nb a.hl .t .s{display:inline-block;width:100%}
 html .pv-row,html .acc summary,html .ri,html .ri.nws,html .ri.nws.pv-nw,html .pv-nhd,html .pv-nopen .nh,html .vleg li{min-height:56px!important}
 html .ri,html .vleg li{padding-top:5px!important;padding-bottom:5px!important;row-gap:3px!important}
 }
+
+/* 09.12. abends: Knöpfe am Handy etwas größer – Schrift 24 px (Versalhöhe 15.8 px = Buchstaben im WWTF-Zeichen, 15.6 px; bisher 22 px = 14.5 px)
+   und mehr Innenrand, damit man sie besser sieht: Resources (Startseite, Kopfzeile), Calm mode, grüne Knöpfe */
+@media (max-width:899px){
+html .stage .rb,html .pv-btn,html .calm-sw{font-size:24px!important;padding:.36em .75em .32em!important;letter-spacing:.03em!important}
+html .sub-hd .sb-res{font-size:24px!important;height:40px!important;padding:0 .75em!important;letter-spacing:.03em!important}
+}
+
+/* 09.12. abends: Abstände im Text am Handy einheitlich (sichtbar, inkl. 16 px Grundabstand der Spalte):
+   Absatz → Absatz 16 · Überschrift → Inhalt 16 · Text/Grafik/Tabelle → nächster Block 32 · alles → Zwischenüberschrift 32 (vorher 64) */
+@media (max-width:899px){
+html .body>.sh{margin-top:16px!important}
+html .body>figure:not(.sh+*),html .body>.pv-tab:not(.sh+*),html .body>.total:not(.sh+*),html .body>.acc:not(.sh+*),html .body>.src-note,html .body>.zq:not(.sh+*),
+html .body>figure+*:not(.sh),html .body>.pv-tab+*:not(.sh),html .body>.total+*:not(.sh),html .body>.zq+*:not(.sh){margin-top:16px!important}
+}
+
+/* 09.12. abends: Wien-Karte lesbarer – Nummern dunkel statt hellgrau, Schrift über allen Linien mit weißem Rand */
+html .map .nt{fill:#4c4c4b}
+
+/* 09.12. abends: Punktegrafik auf mecfs/ – 100 Punkte = Menschen mit ME/CFS in Österreich, 20 gefüllt = schwer oder sehr schwer betroffen.
+   Eine Farbe (Dunkelblau), feine Linien, keine Symbole */
+.pdots{margin:0;display:flex;flex-direction:column;gap:12px}
+.pdots .g{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:5px}
+.pdots i{display:block;aspect-ratio:1;border-radius:50%;border:1px solid #181715;box-sizing:border-box}
+.pdots i.s{background:#005b94;border-color:#005b94}
+.pdots figcaption{display:flex;flex-direction:column;gap:4px;font-size:13px;line-height:1.3;color:#4c4c4b}
+.pdots figcaption span{display:flex;align-items:center;gap:8px}
+.pdots figcaption i{width:10px;flex:none}
+@media (min-width:900px){.pdots .g{gap:8px;max-width:640px}.pdots figcaption{font-size:15px}}

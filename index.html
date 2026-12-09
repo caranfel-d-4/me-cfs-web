@@ -142,7 +142,7 @@
     })();
   </script>
   <link rel="stylesheet" href="assets/m1111.css?v=43">
-  <link rel="stylesheet" href="assets/a1209.css?v=4">
+  <link rel="stylesheet" href="assets/a1209.css?v=6">
   <script defer src="assets/m1111.js?v=36"></script>
 </head>
 <body>
@@ -212,8 +212,8 @@
       function hide(x){x.classList.remove('on');x.classList.add('off');}
       // Dauerschleife. Wechsel (09.12. abends, ihr Wunsch: wieder so langsam wie am Anfang): die Zeile blendet in 2 s aus,
       // nach 1,6 s beginnt die nächste in 2 s einzublenden (kaum Überlappung, kein harter leerer Moment). Ein Wechsel dauert so 3,6 s.
-      // Danach steht die Zeile voll da: beide 1,5 s (09.12. abends, vorher 2,0 / 2,6 s).
-      var FADE=2000,GAP=1600,seq=[[l1,1500],[l2,1500]],k=0;
+      // Danach steht die Zeile voll da: beide 1,0 s (09.12. abends; vorher 1,5, davor 2,0 / 2,6 s).
+      var FADE=2000,GAP=1600,seq=[[l1,1000],[l2,1000]],k=0;
       function step(){var cur=seq[k%2],nxt=seq[(k+1)%2];
         if(scrollY>=el.offsetHeight-1){setTimeout(step,600);return;}
         hide(cur[0]);setTimeout(function(){show(nxt[0]);},GAP);k++;setTimeout(step,GAP+FADE+nxt[1]);}
