@@ -186,11 +186,18 @@
       var l1=el.querySelector('.l1'),l2=el.querySelector('.l2'),sw=el.querySelector('.calm-sw'),cue=el.querySelector('.scroll-cue');
       sw.setAttribute('aria-checked',String(!!(window.wmCalm&&wmCalm())));
       sw.addEventListener('click',function(){var on=sw.getAttribute('aria-checked')!=='true';sw.setAttribute('aria-checked',String(on));if(window.wmSetCalm)wmSetCalm(on);});
-      // Zeitfolge wie der Hallo-Bildschirm: 0,4 s Zeile 1 (1,6 s ein), steht, 3,6 s aus (1,3 s), 5,0 s Zeile 2 ein, 6,4 s Scrollpfeil
+      // Zeitfolge wie der Hallo-Bildschirm, in Schleife: Zeile 1 steht 3,2 s, Pause 1,4 s, Zeile 2 steht 4,2 s, Pause 1,4 s, wieder Zeile 1 …
+      // Scrollpfeil ab 6,4 s; Schleife ruht, solange der Einstieg nicht zu sehen ist
+      var hint=el.querySelector('.hint');hint.setAttribute('aria-label',hint.textContent.replace(/\s+/g,' ').replace('clicktap',matchMedia('(hover:none)').matches?'tap':'click'));
+      l1.setAttribute('aria-hidden','true');l2.setAttribute('aria-hidden','true');
+      function show(x){x.classList.remove('off');x.classList.add('on');}
+      function hide(x){x.classList.remove('on');x.classList.add('off');}
+      var seq=[[l1,3200],[l2,4200]],k=0;
+      function step(){var cur=seq[k%2];
+        if(scrollY>=el.offsetHeight-1){setTimeout(step,600);return;}
+        show(cur[0]);setTimeout(function(){hide(cur[0]);k++;setTimeout(step,1400);},cur[1]);}
       requestAnimationFrame(function(){requestAnimationFrame(function(){el.classList.add('go');
-        setTimeout(function(){l1.classList.add('on');},400);
-        setTimeout(function(){l1.classList.add('off');l1.classList.remove('on');},3600);
-        setTimeout(function(){l2.classList.add('on');l1.setAttribute('aria-hidden','true');},5000);
+        setTimeout(step,400);
         setTimeout(function(){el.classList.add('cue');},6400);});});
       // Ruhiges Gleiten zum Satz: sobald man aus dem Einstieg nach unten scrollt (und kurz innehält), führt die Seite sanft bis zum Satz
       // Schrift so groß wie der Satz darunter (das Fit-Skript setzt --fs auf .stage)
