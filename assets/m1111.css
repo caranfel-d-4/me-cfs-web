@@ -22,6 +22,10 @@ h1.big,.head .big,main>.big,body>.sub-hd~main>.big:first-child{font-weight:400!i
 /* Personen PE-A */
 .cols.person>.head{order:0}.cols.person>.pic{order:1}.cols.person>.acc{order:2}
 .cols.person .hsub,.cols.person figcaption{display:none!important}
+/* Personen PC (09.12.2026, Artifact „WMEW Zitate, Biobank-Punkte, Personenseiten“ C): Name als Titel, darunter Alter · seit wie B (Fließtext 18 px grau), Foto quadratisch von Rand zu Rand */
+.cols.person .head .pv-sub{margin:10px 0 0;font-size:18px;line-height:1.35;letter-spacing:0;text-transform:none;color:var(--mute)}
+.cols.person>.pic{margin:-6px calc(-1*var(--pad)) 0!important}
+.cols.person>.pic .photo{aspect-ratio:1/1;width:100%;height:auto}
 /* Resources: Nummern hell, News als grüner Knopf in der S4ME-Tabelle */
 .ri .n{color:#9d9d9c}
 .ri{min-height:72px;box-sizing:border-box;align-content:center}

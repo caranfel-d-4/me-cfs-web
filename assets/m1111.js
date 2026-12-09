@@ -23,10 +23,15 @@ function run(){
   var fam=quote&&/her father|her mother|family/i.test(quote.textContent);
   var acc=document.createElement('div');acc.className='acc';
   function row(t,html){var d=document.createElement('details');d.innerHTML='<summary>'+t+'</summary><div class="ac-b">'+html+'</div>';acc.appendChild(d);}
-  row('At a glance','<p>'+facts.join('<br>')+'</p>');
+  // PC 09.12.2026: Untertitel wie B unter dem Namen (Alter · seit), statt „At a glance“
+  var sub=document.createElement('p');sub.className='pv-sub';sub.textContent=facts.slice(0,2).join(' · ');
+  var hh=per.querySelector('.head');if(hh&&facts.length)hh.appendChild(sub);
   row(his?'His story':'Her story',story.map(function(p){return '<p>'+p.innerHTML+'</p>';}).join(''));
   if(quote)row(fam?'In her family’s words':(his?'In his words':'In her words'),'<p>'+quote.querySelector('p').innerHTML+'</p><p>'+((quote.querySelector('cite')||{}).textContent||'')+'</p>');
   var pic=per.querySelector('.pic');
+  // PC: Foto quadratisch und randlos, Ausschnitt je Person
+  var ph=pic&&pic.querySelector('.photo');
+  if(ph){ph.sizes='100vw';ph.style.objectPosition=(/Carmen/.test(name)?'75%':'40%')+' 50%';}
   [].slice.call(per.children).forEach(function(c){if(c!==pic&&!c.classList.contains('head'))c.remove();});
   per.appendChild(acc);
  }
