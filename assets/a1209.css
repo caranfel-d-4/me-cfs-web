@@ -121,3 +121,9 @@ html .cols>.vmap+.body,html .cols>.vmap~.body{margin-top:6px!important}
 html .side>.cap{margin-top:-8px!important}html .body>.cap{margin-top:32px!important}
 html .side>.cap+*,html .body>.cap+*{margin-top:16px!important}
 }
+
+/* 09.12. spät (ihr Wunsch): Punktegrafiken immer 10 Punkte pro Reihe (mecfs/ 100 Punkte = 10 Reihen, patients/ 41 Gutachten) */
+html .pdots .g,html .rv .dots{grid-template-columns:repeat(10,minmax(0,1fr))!important;gap:7px!important;max-width:280px!important}
+@media (min-width:900px){html .pdots .g,html .rv .dots{gap:9px!important;max-width:360px!important}}
+@media (max-width:899px){html .pv-dots{grid-template-columns:repeat(10,minmax(0,1fr))!important;max-width:280px!important;column-gap:7px!important;row-gap:7px!important;justify-items:stretch!important}
+html .pv-dots i{width:auto!important;height:auto!important;aspect-ratio:1}}
