@@ -67,7 +67,8 @@
     .foot .fb{line-height:1.9}
     .foot .fb .nw{white-space:nowrap}
     /* 10.12.2026 (ihr Wunsch): auf der Startseite keine Sticky-Fußzeile mehr; sie kommt normal am Ende und ist schmal */
-    html body>main+.fwrap{height:auto;clip-path:none}
+    /* ohne Abstand direkt unter dem ersten Bildschirm: so bleibt keine Kante der weißen Fläche als grauer Strich sichtbar (Safari) */
+    html body>main+.fwrap{height:auto;clip-path:none;margin-top:0}
     html body>main+.fwrap .fin2{height:auto;top:0}
     html body>main+.fwrap .foot{position:static;height:auto;padding:14px var(--pad) calc(14px + env(safe-area-inset-bottom))}
     @media (min-width:900px){html body>main+.fwrap .foot{padding:calc(16*var(--u)) var(--pad)}}
