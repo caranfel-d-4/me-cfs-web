@@ -184,10 +184,7 @@ html svg[data-fit] .amb{font-size:calc(28px*var(--k,1))!important}
 html .vleg li{padding-top:3px!important;padding-bottom:4px!important;row-gap:0!important}
 /* fellowships/002: zwei Absätze 16 px wie überall (vorher 14) */
 html .cols.proj .body .lead+.lead{margin-top:16px}
-/* resources/: ohne Nummern */
-html .ri .n{display:none!important}
-html .ri{grid-template-columns:minmax(0,1fr)!important}
-html .ri>*{grid-column:1!important}
+/* resources/: Nummern seit 10.12. wieder da (ihr Wunsch), Regel „ohne Nummern“ entfernt */
 }
 /* 10.12.2026: Computer an Handy angeglichen.
    1) Links im Text (.op) nicht mehr als umrandete Pille (sub.css), sondern unterstrichen wie am Handy; beim Zeigen dunkelblau. */
