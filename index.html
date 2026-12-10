@@ -141,8 +141,8 @@
     })();
   </script>
   <link rel="stylesheet" href="assets/m1111.css?v=44">
-  <link rel="stylesheet" href="assets/a1209.css?v=19">
-  <script defer src="assets/m1111.js?v=40"></script>
+  <link rel="stylesheet" href="assets/a1209.css?v=21">
+  <script defer src="assets/m1111.js?v=41"></script>
 </head>
 <body>
   <div class="intro"><div class="intro-in">
@@ -232,7 +232,16 @@
       function go(to){
         if(busy)return;var y0=scrollY;if(Math.abs(y0-to)<2)return;busy=true;
         var calm=window.wmCalm&&wmCalm(),L=window.wmLenis;
-        if(calm){d.classList.add('ifade');setTimeout(function(){if(L)L.scrollTo(to,{immediate:true,force:true});else scrollTo(0,to);d.classList.remove('ifade');done();},450);return;}
+        // Calm Mode (10.12.2026, ihr Wunsch: wie Variante 2 „Überblendung an Ort und Stelle“): keine Bewegung, kein Zoom.
+        // Was man sieht, löst sich in 0,7 s auf; der Satz (bzw. die Frage) entsteht an derselben Stelle, sichtbar ab 40 % der Zeit.
+        if(calm){var A=to>y0?el:document.querySelector('.stage'),B=to>y0?document.querySelector('.stage'):el;
+          if(!A||!B||!A.animate){if(L)L.scrollTo(to,{immediate:true,force:true});else scrollTo(0,to);done();return;}
+          A.style.transition=B.style.transition='none';if(mk)mk.classList.add('zt');
+          var fo=A.animate([{opacity:1},{opacity:0}],{duration:700,easing:'ease',fill:'forwards'});
+          setTimeout(function(){B.style.opacity='0';if(L)L.scrollTo(to,{immediate:true,force:true});var sb=d.style.scrollBehavior;d.style.scrollBehavior='auto';scrollTo(0,to);d.style.scrollBehavior=sb;
+            var fi=B.animate([{opacity:0},{opacity:1}],{duration:720,easing:'ease',fill:'forwards'});B.style.opacity='';
+            fi.finished.then(function(){fo.cancel();fi.cancel();A.style.transition=B.style.transition='';if(mk)mk.classList.remove('zt');done();});},700);
+          return;}
         // kommt die Bewegung von unten (Satz/Fußzeile) und ist der Schwung schon in den Einstieg gerutscht: trotzdem zurückzoomen
         if(window.wmZoom&&wmZoom(to,to===0&&came?Math.max(y0,H()):y0,done))return;
         if(L){L.scrollTo(to,{duration:DUR/1000,easing:ease,lock:true,force:true,onComplete:done});return;}

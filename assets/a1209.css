@@ -234,3 +234,5 @@ html .cols.person>.pic{margin-top:-26px!important;row-gap:0!important;gap:0!impo
 html .cols.person>.pic>.pv-ct{position:static;margin:0 var(--pad) 18px 0;padding:0 0 0 12px;min-height:0;line-height:1.35}
 html .cols.person>.pic>.credit{margin-top:8px!important}
 @media (min-width:900px){html .cols.person>.pic{margin-top:0!important}html .cols.person>.pic>.pv-ct{margin-right:0}}
+/* 10.12.2026: Calm Mode ohne Erscheinungseffekte – Scrollpfeil der Startseite zeichnet sich nicht, er steht einfach da */
+html.calm .scroll-cue .d,html.calm .scroll-cue .h{animation:none!important;stroke-dashoffset:0!important}

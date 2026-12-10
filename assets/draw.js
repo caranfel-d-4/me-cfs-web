@@ -5,6 +5,8 @@
 (function(){
   if(!('IntersectionObserver' in window))return;
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  // 10.12.2026 (ihr Wunsch): Calm Mode = keine Erscheinungseffekte, Grafiken stehen sofort da
+  if(window.wmCalm&&wmCalm())return;
   // Seit 04.12.2026 ruhiger (ihr Feedback „stressig“): weich auslaufende Kurve (easeOutSine-artig), doppelte Dauer,
   // größere Staffelung, Flächen wachsen aus 60 % statt aus 0, Schrift erst, wenn die Formen fast stehen.
   var EASE='cubic-bezier(.33,.0,.2,1)',DS=1500,DL=1600,STEP=120,MAXD=720,TXT=1000,TXD=900;
@@ -46,6 +48,9 @@
   }
 
   function play(items){
+    // Calm Mode erst später eingeschaltet: noch nicht gezeigte Grafiken sofort fertig hinstellen
+    if(window.wmCalm&&wmCalm()){items.forEach(function(it){var t=it.el.style;t.transition='none';t.transform='';t.transformBox='';t.transformOrigin='';t.opacity='';
+      if(it.k==='l'){t.strokeDasharray='';t.strokeDashoffset='';it.el.removeAttribute('pathLength');}});return;}
     var ns=0,nl=0,last=0;
     items.forEach(function(it){
       var el=it.el,d;
