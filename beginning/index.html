@@ -12,13 +12,13 @@
   <script src="../assets/vt.js?v=4"></script>
   <link rel="stylesheet" href="../assets/money.css?v=5">
   <link rel="stylesheet" href="../assets/mecfs.css?v=1">
-  <link rel="stylesheet" href="../assets/beginning.css?v=1">
   <link rel="stylesheet" href="../assets/p1-head.css?v=1">
   <link rel="stylesheet" href="../assets/sentence-bar.css?v=7">
   <link rel="stylesheet" href="../assets/sub.css?v=23">
   <link rel="stylesheet" href="../assets/m1111.css?v=44">
   <link rel="stylesheet" href="../assets/a1209.css?v=13">
-  <script defer src="../assets/m1111.js?v=36"></script>
+  <link rel="stylesheet" href="../assets/impact.css?v=1">
+  <script defer src="../assets/m1111.js?v=37"></script>
 </head>
 <body>
   <header class="sub-hd">
@@ -26,44 +26,49 @@
     <div class="hd-r"><a class="sb-prev" href="../call/004/" aria-label="back: Haider"><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"/></svg></a><a class="sb-res" href="../resources/">Resources</a></div>
     <span class="rd-bar" aria-hidden="true"></span>
   </header>
-  <!-- P1 A2: Unterseite „It is a beginning.“ (Kapitel 10, What's still missing) nach Webkonzept v2, Kapitel 10 und Akt 4 (kein eigener Wireframe). Reihenfolge: was weitergeht, was noch fehlt (dieselben Nullen wie auf ME/CFS), was man tun kann. Kein Appell, der letzte Satz ist eine Tatsache. Erzeugt aus ~/.claude/skills/wmew-subpage/templates/beginning.html und build.js, Änderungen dort machen -->
+  <!-- Impact so far, 10.12.2026 nach Canvas „WMEW Impact 12.04“, E2 Kreise mit Worten. Ersetzt die alte Seite „It is a beginning.“ (Ordner bleibt beginning/). Zitate sind Platzhalter. Stil: assets/impact.css, Verhalten: assets/impact.js -->
   <main>
-    <div class="cols">
+    <div class="cols im">
       <div class="head">
         <h1 class="big">Impact<br>so far</h1>
       </div>
       <div class="body">
-        <p class="lead">Since 2024, projects have started, researchers have joined the field, and a biobank is being built.</p>
-        <p class="lead">The way it was done, many small projects first and then a few large ones, is now being used beyond Vienna.</p>
-
-        <h2 class="sh">What continues</h2>
-        <ul class="cont">
-          <li><span class="d">2026–2029</span><span>The WE&amp;ME Foundation funds research internationally with about € 2 m.: first 6 to 7 exploratory projects, then 1 to 2 consolidating projects.</span></li>
-          <li><span class="d">from 2027</span><span>Two WE&amp;ME Awards a year for early-career researchers.</span></li>
-          <li><span class="d">from 2027</span><span>In Vienna, <a class="in" href="../call/">two consortia continue what worked</a>.</span></li>
+        <p class="lead">Since 2024, projects have started, researchers have joined the field, and a biobank is being built. Choose a circle to read more.</p>
+        <div class="im-f" role="group" aria-label="Show">
+          <button type="button" aria-pressed="true">All</button>
+          <button type="button" data-f="a" aria-pressed="false">Stories</button>
+          <button type="button" data-f="b" aria-pressed="false">What others say</button>
+          <button type="button" data-f="c" aria-pressed="false">With WE&amp;ME</button>
+          <button type="button" data-f="d" aria-pressed="false">Numbers</button>
+        </div>
+        <ul class="im-g">
+          <li><button type="button" data-l="a" data-k="Story" data-x="A project funded in the 2024 call grew into an FWF WE&amp;ME Award for Matthias Wielscher." data-h="../call/003/" data-g="Wielscher’s follow-up project" aria-pressed="false">From a project to an FWF award</button></li>
+          <li><button type="button" data-l="d" data-k="Numbers" data-x="7 exploratory projects, funded in the first call, ME/CFS 2024." data-h="../projects/" data-g="The 7 projects" aria-pressed="false">7 projects</button></li>
+          <li><button type="button" data-l="b" data-k="What others say" data-x="“Zitat zitat zitat zitat zitat.” Name, Science for ME forum" aria-pressed="false">Zitat zitat zitat</button></li>
+          <li><button type="button" data-l="a" data-k="Story · 06/2026" data-x="Early money for the biobank came before Discover-Me, an EU project that links ME/CFS biobanks across Europe." data-h="../biobank/" data-g="The biobank" aria-pressed="false">€&nbsp;200,000, then €&nbsp;7.5&nbsp;m.</button></li>
+          <li><button type="button" data-l="c" data-k="With WE&amp;ME · from 2027" data-x="Two WE&amp;ME Awards a year for early-career researchers." aria-pressed="false">Two awards a year</button></li>
+          <li><button type="button" data-l="a" data-k="Story" data-x="After a project in Vienna, Leonardo Vincenzi took a fellowship to the University of Cambridge." data-h="../fellowships/002/" data-g="Leonardo Vincenzi" aria-pressed="false">Vienna to Cambridge</button></li>
+          <li><button type="button" data-l="d" data-k="Numbers" data-x="13 of 41 reviews for the Consolidation Call 2026 came from members of Science for ME, an online forum where people with ME/CFS discuss research." data-h="../patients/" data-g="Reviewed together with patients" aria-pressed="false">13 of 41 reviews</button></li>
+          <li><button type="button" data-l="b" data-k="What others say" data-x="“Zitat zitat zitat.” Name, Science for ME forum" aria-pressed="false">Zitat zitat</button></li>
+          <li><button type="button" data-l="c" data-k="With WE&amp;ME · from 2027" data-x="In Vienna, two consortia continue what worked, with €&nbsp;2.0&nbsp;m." data-h="../call/" data-g="2 follow-up projects" aria-pressed="false">Two consortia continue</button></li>
+          <li><button type="button" data-l="d" data-k="Still" data-x="No biomarker yet. What began in 2024 is a start, not a result." data-h="../mecfs/" data-g="About ME/CFS" aria-pressed="false">0 biomarkers</button></li>
+          <li><button type="button" data-l="a" data-k="Story" data-x="Lukas Haider extended his research from multiple sclerosis to ME/CFS." data-h="../call/004/" data-g="Haider’s follow-up project" aria-pressed="false">From MS to ME/CFS</button></li>
+          <li><button type="button" data-l="d" data-k="Numbers" data-x="Three came to Vienna, three went abroad." data-h="../fellowships/" data-g="6 fellowships" aria-pressed="false">6 fellows</button></li>
+          <li><button type="button" data-l="c" data-k="With WE&amp;ME · 2026–2029" data-x="The WE&amp;ME Foundation funds research internationally with about €&nbsp;2&nbsp;m.: first 6 to 7 exploratory projects, then 1 to 2 consolidating projects." aria-pressed="false">The model goes on</button></li>
+          <li><button type="button" data-l="b" data-k="What others say" data-x="“Zitat zitat zitat zitat.” Name" aria-pressed="false">Zitat zitat zitat</button></li>
+          <li><button type="button" data-l="d" data-k="Numbers" data-x="Collect, store, share." data-h="../biobank/" data-g="The biobank" aria-pressed="false">1 biobank</button></li>
+          <li><button type="button" data-l="d" data-k="Still" data-x="No approved treatment for ME/CFS yet. Still too few doctors who know the disease." data-h="../mecfs/" data-g="About ME/CFS" aria-pressed="false">0 approved treatments</button></li>
         </ul>
       </div>
-      <aside class="side" aria-label="Notes">
-        <div class="nt">
-          <div><span>WWTF and the WE&amp;ME Foundation are separate funders.</span></div>
+      <aside class="side im-s" aria-label="Selected">
+        <div class="im-p" aria-live="polite">
+          <p class="k"></p>
+          <p class="t"></p>
+          <p class="x"></p>
+          <a class="in go" href="../" hidden><span></span></a>
         </div>
       </aside>
     </div>
-
-    <section class="zero" aria-labelledby="z-h">
-      <h2 class="sh" id="z-h">Since 2024</h2>
-      <div class="grid g6">
-        <div class="z"><span class="n">€ 3.1 m.</span><span class="l">funding</span></div>
-        <div class="z"><span class="n">7</span><span class="l">projects</span></div>
-        <div class="z"><span class="n">6</span><span class="l">fellows</span></div>
-        <div class="z"><span class="n">1</span><span class="l">biobank</span></div>
-        <div class="z still"><span class="n">0</span><span class="l">biomarkers</span></div>
-        <div class="z still"><span class="n">0</span><span class="l">approved treatments</span></div>
-      </div>
-      <p class="lead miss">Still too few doctors who know the disease. What began in 2024 is a start, not a result.</p>
-    </section>
-
-    <p class="last">€ 3.1 m. in three years, most of it private. No biomarker and no approved treatment yet.</p>
   </main>
 
   <nav class="sbar" aria-label="The sentence, chapter 9 of 9"><div class="sb-win"><p class="sb-trk"><a class="sg" href="../money/">€3.1 million</a> <span class="fw">for</span> <a class="sg" href="../mecfs/">ME/CFS</a> <a class="sg" href="../vienna/">research in Vienna</a> <a class="sg" href="../patients/">reviewed together with patients</a>: <a class="sg" href="../projects/">7 exploratory projects</a> <span class="sep">·</span> <a class="sg" href="../biobank/">1 biobank</a> <span class="sep">·</span> <a class="sg" href="../fellowships/">6 fellowships</a> <span class="sep">·</span> <a class="sg" href="../call/">2 follow-up projects</a> <span class="sep">·</span> <a class="sg cur" href="../beginning/" aria-current="page">Impact so far</a></p></div>
@@ -73,5 +78,6 @@
   </footer></div></div>
   <script src="../assets/sentence-bar.js?v=10"></script>
   <script src="../assets/draw.js?v=5"></script>
+  <script src="../assets/impact.js?v=1"></script>
 </body>
 </html>

@@ -128,7 +128,7 @@ function run(){
   [['into Vienna',ins],['out of Vienna',outs]].forEach(function(g){var h=document.createElement('p');h.className='pv-th';h.style.margin='28px 0 0';h.innerHTML='<span style="color:#9d9d9c">'+g[1].length+'</span> '+g[0];box.appendChild(h);var t=document.createElement('div');t.className='pv-tab';g[1].forEach(function(r){t.appendChild(row(null,r.n,r.w+' · '+r.m,''));});box.appendChild(t);});
   fnet.replaceWith(box);}
  // beginning/: Impact + Mosaik-Platzhalter
- if(/\/beginning\//.test(path)){var hb=document.querySelector('.head h1.big');if(hb)hb.textContent='Impact';
+ if(/\/beginning\//.test(path)&&!document.querySelector('.im')){var hb=document.querySelector('.head h1.big');if(hb)hb.textContent='Impact';
   var body=document.querySelector('.cols .body');var sec=document.createElement('div');
   sec.innerHTML='<h2 class="sh">Impact so far</h2><div class="pv-mo"><div class="w"><b>“Quote tbc”</b><span>Voice from the field · placeholder</span></div><div><b>What others say</b><span>Science for ME · tbc</span></div><div><b>Articles</b><span>Press · tbc</span></div><div><b>WE&amp;ME Award</b><span>from 2027</span></div><div><b>Beyond Vienna</b><span>WE&amp;ME calls 2026–2029</span></div><div class="w"><b>International view</b><span>tbc</span></div></div>';
   body.insertBefore(sec,body.querySelector('.sh'));}

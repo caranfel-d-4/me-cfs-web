@@ -1,0 +1,51 @@
+/* Impact so far (beginning/), 10.12.2026 nach Canvas „WMEW Impact 12.04“, Entwurf E2 Kreise mit Worten.
+   Regeln: Source Sans 3 (--grot), keine Symbole, eine Farbe gleichzeitig, feine Linien, keine Versalien außer Knöpfen und Satzleiste.
+   Ebenen: Stories Koralle, What others say Dunkelblau, With WE&ME Grün, Numbers Grau (#4c4c4b).
+   Größen Handy 13/18/22/28, Computer 15/18/24/36 wie Design-Audit 09.12. */
+.im{--a:#ec6a61;--b:#005b94;--c:#bad150;--d:#4c4c4b}
+
+/* Filter: Worte mit feiner Linie darunter, nur einer aktiv */
+.im-f{display:flex;flex-wrap:wrap;gap:4px 20px;margin:32px 0 0;padding:0;list-style:none}
+.im-f button{flex:none;white-space:nowrap;font:inherit;font-size:18px;line-height:1.2;color:#4c4c4b;background:none;border:0;border-bottom:1px solid transparent;padding:0;min-height:44px;cursor:pointer;text-transform:none}
+.im-f button[aria-pressed="true"]{color:var(--ink,#181715);border-bottom-color:var(--ink,#181715)}
+.im-f button:hover{color:var(--ink,#181715)}
+.im-f button:focus-visible{outline:2px solid #005b94;outline-offset:2px}
+
+@media (max-width:899px){.im-f{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:calc(-1*var(--pad));padding-right:var(--pad)}.im-f::-webkit-scrollbar{display:none}}
+
+/* Kreise mit Worten: Handy 3, Computer 4 pro Reihe */
+.im-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0 0;padding:0;list-style:none}
+.im-g button{width:100%;aspect-ratio:1;border-radius:50%;border:1px solid var(--ink,#181715);background:#fff;color:var(--ink,#181715);display:flex;align-items:center;justify-content:center;text-align:center;padding:10px;box-sizing:border-box;font:inherit;font-size:15px;line-height:1.1;cursor:pointer;text-transform:none;transition:background-color 160ms cubic-bezier(.4,0,.2,1),color 160ms cubic-bezier(.4,0,.2,1),border-color 160ms cubic-bezier(.4,0,.2,1)}
+.im-g button:focus-visible{outline:2px solid #005b94;outline-offset:3px}
+/* Farbe nur über den Filter: alle Kreise einer Ebene */
+.im[data-f="a"] .im-g [data-l="a"],.im[data-f="b"] .im-g [data-l="b"],.im[data-f="c"] .im-g [data-l="c"],.im[data-f="d"] .im-g [data-l="d"]{background:var(--lc);border-color:var(--lc);color:var(--lt)}
+.im-g [data-l="a"]{--lc:var(--a);--lt:#181715}
+.im-g [data-l="b"]{--lc:var(--b);--lt:#fff}
+.im-g [data-l="c"]{--lc:var(--c);--lt:#181715}
+.im-g [data-l="d"]{--lc:var(--d);--lt:#fff}
+/* angetippter Kreis: keine zweite Farbe, nur dickere Linie und halbfett */
+.im-g button[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--ink,#181715);font-weight:600}
+.im[data-f] .im-g button[aria-pressed="true"][data-l]{box-shadow:inset 0 0 0 2px var(--ink,#181715)}
+
+/* Feld mit der Geschichte */
+.im-p{background:#fff;border-top:1px solid var(--ink,#181715);padding:12px 0 14px;display:flex;flex-direction:column;gap:6px}
+.im-p .k{font-size:13px;line-height:1.3;color:#4c4c4b;margin:0}
+.im-p .t{font-size:22px;line-height:1.12;margin:0}
+.im-p .x{font-size:18px;line-height:1.45;margin:0}
+.im-p .go{display:inline-flex;align-items:center;gap:8px;font-size:18px;line-height:1.2;color:var(--ink,#181715);text-decoration:none;min-height:44px;margin-top:2px}
+.im-p .go svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.25;flex:none}
+.im-p .go:hover,.im-p .go:focus-visible{color:#005b94}
+.im-p .go[hidden]{display:none}
+/* volle Breite wie alle Unterseiten (keine rechte Spalte seit 03.11.): Feld auf Handy und Computer unten über der Satzleiste mitlaufend */
+.cols>.side.im-s{position:sticky;bottom:var(--sbh,52px);z-index:4;margin:24px calc(-1*var(--pad)) 0;padding:0 var(--pad);background:#fff}
+@media (min-width:900px){
+  .im-g{grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}
+  .im-g button{font-size:18px;padding:18px}
+  .im-f{gap:4px 28px}
+  html .cols>.side.im-s{margin-top:32px}
+  .im-p{padding-top:16px;gap:10px}
+  .im-p .k{font-size:15px}
+  .im-p .t{font-size:24px;line-height:1.1}
+  .im-p .x{max-width:52em}
+}
+html.calm .im-g button{transition:none}
