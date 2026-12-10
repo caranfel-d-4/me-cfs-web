@@ -226,3 +226,11 @@ html .pv-ct span{color:#181715}
 html .pv-nx{right:12px;bottom:12px;width:56px;height:56px}
 html .pic>.credit{margin:8px 0 0!important}
 }
+/* 10.12.2026 Personenseiten (ihr Wunsch): der Calm-Kreis rechts unten verdeckte den weißen Pfeil → Pfeil rechts in die Mitte des Fotos.
+   Abstand Untertitel → Foto auf den Standard (18 px; am Handy steht schon 26 px Zeilenabstand des Rasters, daher −8 wie Überschrift → Inhalt auf allen Unterseiten); Zähler 1/2 in eigener Zeile direkt unter dem Untertitel, die 18 px erst danach (ihr Wunsch). */
+html .pv-sl{position:relative}
+html .pv-nx{top:50%!important;bottom:auto!important;transform:translateY(-50%)}
+html .cols.person>.pic{margin-top:-26px!important;row-gap:0!important;gap:0!important}
+html .cols.person>.pic>.pv-ct{position:static;margin:0 var(--pad) 18px 0;padding:0 0 0 12px;min-height:0;line-height:1.35}
+html .cols.person>.pic>.credit{margin-top:8px!important}
+@media (min-width:900px){html .cols.person>.pic{margin-top:0!important}html .cols.person>.pic>.pv-ct{margin-right:0}}
