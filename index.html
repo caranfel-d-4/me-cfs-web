@@ -97,11 +97,10 @@
        wie die erste Schrift im Tutorial. Lässt man auf halbem Weg los, rastet der Browser sanft ein (scroll-snap). */
     .intro-in{position:absolute;inset:0}
     .has-intro .stage{position:relative;z-index:1;background:#fff}
-    /* Einrasten nur zwischen Einstieg und Satz (.snap setzt das Skript, solange man nicht weiter unten ist), sonst springt die Seite
-       am Ende von der Fußzeile zurück zum Satz */
-    .has-intro.snap{scroll-snap-type:y proximity}
-    .has-intro .intro,.has-intro .stage{scroll-snap-align:start}
-    html.has-intro.lenis{scroll-snap-type:none}
+    /* Einrasten macht seit 10.12. das Einstieg-Skript (eine Fahrt bis zum Satz), kein CSS-scroll-snap mehr.
+       Calm Mode: statt Fahrt kurze Überblendung (.ifade) */
+    .has-intro .intro,.has-intro .stage{transition:opacity .45s ease}
+    html.ifade .intro,html.ifade .stage{opacity:0}
     /* Kopfzeile friert (09.12., dritte Fassung): das WWTF-Zeichen steht von Anfang an oben rechts und bleibt beim Scrollen fest,
        bis der Satz erreicht ist; dann sitzt es wieder wie gewohnt über dem Satz (.past, gleiche Stelle, daher kein Sprung) */
     .has-intro .wwtf-mark{position:fixed;z-index:5}
@@ -213,8 +212,8 @@
       function hide(x){x.classList.remove('on');x.classList.add('off');}
       // Dauerschleife. Wechsel (09.12. abends, ihr Wunsch: wieder so langsam wie am Anfang): die Zeile blendet in 2 s aus,
       // nach 1,6 s beginnt die nächste in 2 s einzublenden (kaum Überlappung, kein harter leerer Moment). Ein Wechsel dauert so 3,6 s.
-      // Danach steht die Zeile voll da: beide 1,0 s (09.12. abends; vorher 1,5, davor 2,0 / 2,6 s).
-      var FADE=2000,GAP=1600,seq=[[l1,1000],[l2,1000]],k=0;
+      // Danach steht die Zeile voll da: beide 0,4 s (10.12., ihr Wunsch kürzer; vorher 1,0, 1,5, davor 2,0 / 2,6 s).
+      var FADE=2000,GAP=1600,seq=[[l1,400],[l2,400]],k=0;
       function step(){var cur=seq[k%2],nxt=seq[(k+1)%2];
         if(scrollY>=el.offsetHeight-1){setTimeout(step,600);return;}
         hide(cur[0]);setTimeout(function(){show(nxt[0]);},GAP);k++;setTimeout(step,GAP+FADE+nxt[1]);}
@@ -226,13 +225,43 @@
       fs();if(document.fonts)document.fonts.ready.then(function(){setTimeout(fs,50);});addEventListener('resize',function(){setTimeout(fs,120);});
       // 09.12. abends (ihr Wunsch): kein Parallax mehr. Der Einstieg wird als Ganzes wie ein Bild weggewischt: Schrift und Hintergrund
       // bewegen sich gleich schnell mit dem Finger nach oben, darunter kommt der Satz.
-      // Einrasten: am Handy und ohne Lenis macht es der Browser (scroll-snap im CSS). Mit Lenis (Computer, Calm aus) übernimmt es dieses Stück:
-      // kommt die Seite zwischen Einstieg und Satz zur Ruhe, gleitet sie weiter in die Scrollrichtung.
-      function sn(){d.classList.toggle('snap',scrollY<el.offsetHeight+2);}
-      sn();addEventListener('scroll',sn,{passive:true});
-      var tm=0,last=0,down=true;
-      function settle(){var L=window.wmLenis;if(!L)return;var h=el.offsetHeight,y=scrollY;if(y>1&&y<h-1)L.scrollTo(down?h:0,{duration:1.2,easing:function(x){return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;}});}
-      addEventListener('scroll',function(){if(!window.wmLenis)return;var y=scrollY;if(y!==last)down=y>last;last=y;clearTimeout(tm);tm=setTimeout(settle,180);},{passive:true});
+      // Einrasten (10.12.2026, ihr Wunsch „gleich richtig einrasten“): die erste Bewegung nach unten (Rad, Trackpad, Wisch, Taste)
+      // löst EINE ruhige Fahrt bis zum Satz aus; Eingaben währenddessen (Trackpad-Nachlauf, heftiger Wisch) werden geschluckt.
+      // Oben am Satz nach oben: dieselbe Fahrt zurück zur Einleitung. Ab dem Satz scrollt alles normal.
+      // Calm Mode / Bewegung reduzieren: keine Fahrt, Einleitung blendet aus, Satz ein.
+      var busy=false,ty=0,DUR=1200;
+      function H(){return el.offsetHeight;}
+      function ease(x){return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;}
+      function done(){setTimeout(function(){busy=false;},120);}
+      function go(to){
+        if(busy)return;var y0=scrollY;if(Math.abs(y0-to)<2)return;busy=true;
+        var calm=window.wmCalm&&wmCalm(),L=window.wmLenis;
+        if(calm){d.classList.add('ifade');setTimeout(function(){if(L)L.scrollTo(to,{immediate:true,force:true});else scrollTo(0,to);d.classList.remove('ifade');done();},450);return;}
+        if(L){L.scrollTo(to,{duration:DUR/1000,easing:ease,lock:true,force:true,onComplete:done});return;}
+        var t0=performance.now(),sb=d.style.scrollBehavior;d.style.scrollBehavior='auto';
+        (function f(now){var p=Math.min(1,(now-t0)/DUR);scrollTo(0,y0+(to-y0)*ease(p));if(p<1)requestAnimationFrame(f);else{d.style.scrollBehavior=sb;done();}})(t0);
+      }
+      // Wohin will diese Bewegung? null = normal scrollen lassen
+      function aim(dn){var h=H(),y=scrollY;if(y<h-1)return dn?h:0;if(!dn&&y<=h+1)return 0;return null;}
+      addEventListener('wheel',function(e){
+        if(busy){e.preventDefault();e.stopImmediatePropagation();return;}
+        if(!e.deltaY)return;var to=aim(e.deltaY>0);if(to===null)return;
+        e.preventDefault();e.stopImmediatePropagation();go(to);
+      },{capture:true,passive:false});
+      addEventListener('touchstart',function(e){ty=e.touches[0].clientY;},{passive:true});
+      addEventListener('touchmove',function(e){
+        if(busy){if(e.cancelable)e.preventDefault();return;}
+        var dy=ty-e.touches[0].clientY;if(Math.abs(dy)<6)return;var to=aim(dy>0);if(to===null)return;
+        if(e.cancelable)e.preventDefault();go(to);
+      },{passive:false});
+      addEventListener('keydown',function(e){
+        var t=e.target,k=e.key;if(e.altKey||e.ctrlKey||e.metaKey||(t&&t.closest&&t.closest('input,textarea,select,button,a,[contenteditable]')&&k===' '))return;
+        var dn=k==='ArrowDown'||k==='PageDown'||(k===' '&&!e.shiftKey),up=k==='ArrowUp'||k==='PageUp'||(k===' '&&e.shiftKey);
+        if(!dn&&!up)return;if(busy){e.preventDefault();return;}var to=aim(dn);if(to===null)return;e.preventDefault();go(to);
+      });
+      // Falls die Seite trotzdem dazwischen stehen bleibt (Bildlaufleiste gezogen, Größe geändert): in die letzte Richtung fertig fahren
+      var tm=0,last=scrollY,down=true;
+      addEventListener('scroll',function(){var y=scrollY;if(y!==last)down=y>last;last=y;if(busy)return;clearTimeout(tm);tm=setTimeout(function(){var h=H();if(!busy&&scrollY>1&&scrollY<h-1)go(down?h:0);},220);},{passive:true});
     })();
   </script>
   <script src="assets/kw-snap.js"></script>

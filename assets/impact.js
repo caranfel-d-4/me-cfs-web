@@ -11,11 +11,13 @@
   cs.forEach(function(b){b.addEventListener('click',function(){pick(b);});});
   fs.forEach(function(b){b.addEventListener('click',function(){
     fs.forEach(function(o){o.setAttribute('aria-pressed',o===b?'true':'false');});
-    if(b.dataset.f)im.dataset.f=b.dataset.f;else delete im.dataset.f;
+    if(b.dataset.f)im.dataset.f=b.dataset.f;else delete im.dataset.f;first();
   });});
   /* Handy: Feld bleibt über der Satzleiste stehen */
   var bar=document.querySelector('.sbar');
   function sb(){if(bar)document.documentElement.style.setProperty('--sbh',bar.offsetHeight+'px');}
   sb();addEventListener('resize',sb);
-  pick(cs[0]);
+  /* Feld zeigt den ersten Kreis der gewählten Ebene */
+  function first(){var f=im.dataset.f,c=f?im.querySelector('.im-g [data-l="'+f+'"]'):null;pick(c||cs[0]);}
+  first();
 })();
