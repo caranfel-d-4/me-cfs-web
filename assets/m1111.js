@@ -162,7 +162,7 @@ function run(){
  // Wien: Legenden-Tabelle weg
  if(/\/vienna\//.test(path))document.querySelectorAll('.pv-tab').forEach(function(t){if(t.querySelector('details'))t.remove();});
  // Consolidation: WWTF-Link weg, Team offen
- if(/\/call\/00[34]\//.test(path)){document.querySelectorAll('.cols.proj .lead a.op').forEach(function(a){var p=a.previousSibling;if(p&&p.nodeName==='BR')p.remove();a.remove();});var d=document.querySelector('.cols.proj .acc details');if(d)d.open=true;}
+ if(/\/call\/00[34]\//.test(path)){document.querySelectorAll('.cols.proj .lead a.op').forEach(function(a){var p=a.previousSibling;if(p&&p.nodeName==='BR')p.remove();a.remove();});var d=[].filter.call(document.querySelectorAll('.cols.proj .acc details'),function(x){var t=x.querySelector('summary');return t&&/description/i.test(t.textContent);})[0]||document.querySelector('.cols.proj .acc details');if(d)d.open=true;} // 10.12.: Description offen statt Team
  document.querySelectorAll('.pv-mx .h').forEach(function(h){var t=h.innerHTML.split('<br>')[0];h.innerHTML=t;});
  // patients: What patients added als Kreise
  var rv=document.querySelector('figure.rv .dots');
