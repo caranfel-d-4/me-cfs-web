@@ -73,7 +73,8 @@
     var mk=d.querySelector('.wwtf-mark');
     if(lp&&mk){var sy=function(){b.classList.toggle('onb',mk.classList.contains('onb'));};sy();new MutationObserver(sy).observe(mk,{attributes:true,attributeFilter:['class']});}
     // über der Satzleiste, auch wenn sie am Seitenende über der Fußzeile steht
-    var bar=d.querySelector('.sbar'),q=false;
+    // ohne Satzleiste (Startseite): über dem blauen Fußstreifen bleiben
+    var bar=d.querySelector('.sbar')||d.querySelector('.fwrap'),q=false;
     if(bar){var upd=function(){q=false;b.style.setProperty('--bb',Math.max(0,Math.round(d.documentElement.clientHeight-bar.getBoundingClientRect().top))+'px');};
       var req=function(){if(!q){q=true;requestAnimationFrame(upd);}};
       addEventListener('scroll',req,{passive:true});addEventListener('resize',req);upd();if(d.fonts&&d.fonts.ready)d.fonts.ready.then(upd);}
