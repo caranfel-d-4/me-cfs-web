@@ -88,7 +88,7 @@
        Man scrollt nach unten zum Satz: sobald man anfängt, gleitet die Seite ruhig bis zum Satz (Smooth Scroll, ihr Wunsch).
        Nur beim ersten Öffnen im Tab (sessionStorage wm-intro); Schriften wie überall (Source Sans 3, Satzgröße). */
     .intro{display:none}
-    .js .intro{display:block;position:relative;height:100vh;height:100svh;overflow:hidden;background:#fff}
+    .js .intro{display:block;position:relative;height:100vh;height:100svh;overflow:hidden;background:var(--navy,#005b94);color:#fff}
     .no-intro .intro{display:none!important}
     /* Vierte Fassung (09.12., nach „background-image-parallax“): der Satz liegt auf einer weißen Slide (.stage), die beim Scrollen
        von unten über den Einstieg gezogen wird; der Einstieg wird als Ganzes wie ein Bild nach oben weggewischt (Schrift und Hintergrund gleich schnell).
@@ -104,6 +104,9 @@
     /* Kopfzeile friert (09.12., dritte Fassung): das WWTF-Zeichen steht von Anfang an oben rechts und bleibt beim Scrollen fest,
        bis der Satz erreicht ist; dann sitzt es wieder wie gewohnt über dem Satz (.past, gleiche Stelle, daher kein Sprung) */
     .has-intro .wwtf-mark{position:fixed;z-index:5}
+    /* 10.12.2026 Variante 6: auf dem blauen Einstieg ist das Zeichen weiß, beim Zoom wird es dunkel */
+    .has-intro .wwtf-mark:not(.past),.has-intro .wwtf-mark.onb{fill:#fff}
+    .has-intro .wwtf-mark.zt{transition:fill .6s ease}
     .has-intro .wwtf-mark.past{position:absolute;top:calc(100vh + 12px);top:calc(100svh + 12px)}
     @media (min-width:900px){.has-intro .wwtf-mark.past{top:calc(100vh + 12*var(--u) + 4px);top:calc(100svh + 12*var(--u) + 4px)}}
     .intro .hint{position:absolute;inset:0;margin:0;display:grid;place-items:center;padding:0 var(--pad);text-align:center;font-size:var(--fs,44px);line-height:1.02;letter-spacing:-.022em;text-transform:none}
@@ -114,7 +117,7 @@
     .intro .hint>span{transition:opacity 2s cubic-bezier(.45,0,.55,1)}
     .intro .l1.on,.intro .l2.on{opacity:1}
     .intro .l1.off,.intro .l2.off{opacity:0}
-    .intro .hint .me{color:var(--navy)}
+    .intro .hint .me{color:#fff}
     .intro .calm-sw{opacity:0}
     .intro.go .calm-sw{opacity:1;transition:opacity 1.2s ease .6s,background-color .45s ease,color .45s ease,box-shadow .45s ease}
     /* Knopf Calm mode (dritte Fassung): unten rechts, Pille wie der Resources-Knopf, nur in WWTF-Dunkelblau mit weißer Schrift.
@@ -125,6 +128,14 @@
     .calm-sw[aria-pressed="true"]{background:#fff;color:var(--navy)}
     .calm-sw[aria-pressed="true"] .st{display:inline}
     .calm-sw:focus-visible{outline:2px solid var(--navy);outline-offset:3px}
+    /* 10.12.2026: auf dem dunkelblauen Einstieg umgekehrt – aus: weiße Pille, dunkelblaue Schrift; an: dunkelblau mit weißem Rand und weißer Schrift */
+    .intro .calm-sw{background:#fff;color:var(--navy);box-shadow:inset 0 0 0 2px #fff}
+    .intro .calm-sw[aria-pressed="true"]{background:var(--navy);color:#fff;box-shadow:inset 0 0 0 2px #fff}
+    .intro .calm-sw:focus-visible{outline-color:#fff}
+    /* Zoom aus dem C: Frage und Knopf blenden zuerst aus; die Vektorfassung des Satzes liegt fest über allem außer dem Zeichen */
+    .intro.zfade .hint,.intro.zfade .calm-sw{opacity:0!important;transition:opacity .4s ease!important}
+    .zvec{position:fixed;left:0;top:0;z-index:4;pointer-events:none;text-rendering:geometricPrecision}
+    .zcov{position:fixed;inset:0;z-index:4;background:var(--navy,#005b94);pointer-events:none}
     /* WWTF-Schriftzug (wwtf-mark-black.svg aus dem Design System) klein rechts oben im Eck; im Dunkelmodus in Textfarbe, damit er sichtbar bleibt */
     .wwtf-mark{position:absolute;top:12px;right:var(--pad);z-index:5;display:block;height:28px;width:auto;aspect-ratio:112.3/31.9;fill:#181715}
     /* Zeichen 28 px hoch wie auf den Unterseiten (26.10.2026), Satz rückt um den Zuwachs nach unten */
@@ -154,7 +165,7 @@
   <!-- Satzglieder führen später auf ihre Kapitel; bis die gebaut sind, zeigen sie auf # -->
   <main>
     <div class="stage">
-      <h1 class="sent b1"><a class="kw" href="money/">€3.1 million</a><br class="m"> for<br class="m2"> <a class="kw me" href="mecfs/">ME<span class="sl">/</span>CFS</a><br class="d"> <a class="kw" href="vienna/">research<br class="m2"> in Vienna</a></h1>
+      <h1 class="sent b1"><a class="kw" href="money/">€3.1 million</a><br class="m"> for<br class="m2"> <a class="kw me" href="mecfs/">ME<span class="sl">/</span><span class="cc">C</span>FS</a><br class="d"> <a class="kw" href="vienna/">research<br class="m2"> in Vienna</a></h1>
 
     <p class="lh"><a class="kw" href="patients/">reviewed together with patients</a>:</p>
 
@@ -202,7 +213,7 @@
       sw.setAttribute('aria-pressed',String(!!(window.wmCalm&&wmCalm())));
       sw.addEventListener('click',function(){var on=sw.getAttribute('aria-pressed')!=='true';sw.setAttribute('aria-pressed',String(on));if(window.wmSetCalm)wmSetCalm(on);});
       // Kopfzeile friert: Zeichen fest, bis der Satz erreicht ist
-      function pin(){if(mk)mk.classList.toggle('past',scrollY>=el.offsetHeight-1);}
+      function pin(){if(!mk)return;mk.classList.toggle('past',scrollY>=el.offsetHeight-1);if(!window.wmZooming)mk.classList.toggle('onb',scrollY<el.offsetHeight-1);}
       pin();addEventListener('scroll',pin,{passive:true});addEventListener('resize',pin);
       // Zeitfolge wie der Hallo-Bildschirm, in Schleife: Zeile 1 steht 3,2 s, Pause 1,4 s, Zeile 2 steht 4,2 s, Pause 1,4 s, wieder Zeile 1 …
       // Schleife ruht, solange der Einstieg nicht zu sehen ist
@@ -237,6 +248,7 @@
         if(busy)return;var y0=scrollY;if(Math.abs(y0-to)<2)return;busy=true;
         var calm=window.wmCalm&&wmCalm(),L=window.wmLenis;
         if(calm){d.classList.add('ifade');setTimeout(function(){if(L)L.scrollTo(to,{immediate:true,force:true});else scrollTo(0,to);d.classList.remove('ifade');done();},450);return;}
+        if(window.wmZoom&&wmZoom(to,y0,done))return;
         if(L){L.scrollTo(to,{duration:DUR/1000,easing:ease,lock:true,force:true,onComplete:done});return;}
         var t0=performance.now(),sb=d.style.scrollBehavior;d.style.scrollBehavior='auto';
         (function f(now){var p=Math.min(1,(now-t0)/DUR);scrollTo(0,y0+(to-y0)*ease(p));if(p<1)requestAnimationFrame(f);else{d.style.scrollBehavior=sb;done();}})(t0);
@@ -262,6 +274,89 @@
       // Falls die Seite trotzdem dazwischen stehen bleibt (Bildlaufleiste gezogen, Größe geändert): in die letzte Richtung fertig fahren
       var tm=0,last=scrollY,down=true;
       addEventListener('scroll',function(){var y=scrollY;if(y!==last)down=y>last;last=y;if(busy)return;clearTimeout(tm);tm=setTimeout(function(){var h=H();if(!busy&&scrollY>1&&scrollY<h-1)go(down?h:0);},220);},{passive:true});
+    })();
+  </script>
+  <script>
+    // Übergang Einstieg → Satz, Variante 6 „Zoom aus dem C“ (10.12.2026, ihre Idee, Vorschau „WMEW Übergang Einstieg → Satz“):
+    // Das Blau des Einstiegs ist das stark vergrößerte „C“ aus ME/CFS. Frage und Calm-Knopf blenden aus (0,4 s), dann fährt die Kamera
+    // in 1,8 s zurück bis zum ganzen Satz. Scharf, weil nicht ein Bild vergrößert wird: der Satz wird für die Dauer als SVG nachgebaut
+    // (jedes Wort an seiner gemessenen Stelle) und nur dessen Ausschnitt (viewBox) verändert; danach Tausch gegen die echte Seite.
+    // Rückweg (oben am Satz nach oben): derselbe Zoom rückwärts. Calm Mode: weiter nur Überblendung (im Einstieg-Skript).
+    (function(){
+      var d=document.documentElement,intro=document.querySelector('.intro'),st=document.querySelector('.stage'),mk=document.querySelector('.wwtf-mark');
+      if(!intro||!st||!st.querySelector('.cc'))return;
+      var NS='http://www.w3.org/2000/svg',ZD=1800;
+      function ease(x){return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;}
+      function jump(y){var L=window.wmLenis;if(L)L.scrollTo(y,{immediate:true,force:true});var sb=d.style.scrollBehavior;d.style.scrollBehavior='auto';scrollTo(0,y);d.style.scrollBehavior=sb;if(mk)mk.classList.toggle('past',y>=intro.offsetHeight-1);}
+      function wait(ms){return new Promise(function(r){setTimeout(r,ms);});}
+      // Satz als SVG: Flächen, Striche, Wörter, Unterstreichungen; Koordinaten = Bildschirm
+      function vec(W,H){
+        var sv=document.createElementNS(NS,'svg');sv.style.width=W+'px';sv.style.height=H+'px';sv.setAttribute('class','zvec');sv.setAttribute('aria-hidden','true');sv.setAttribute('preserveAspectRatio','none');
+        function add(t,a){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);sv.appendChild(e);return e;}
+        add('rect',{x:-9999,y:-9999,width:29999,height:29999,fill:'#fff'});
+        var cv=document.createElement('canvas').getContext('2d');
+        st.querySelectorAll('*').forEach(function(el){var cs=getComputedStyle(el);if(cs.display==='none'||cs.visibility==='hidden')return;var r=el.getBoundingClientRect();if(!r.width)return;
+          if(cs.backgroundColor&&cs.backgroundColor!=='rgba(0, 0, 0, 0)'&&cs.backgroundColor!=='transparent')add('rect',{x:r.left,y:r.top,width:r.width,height:r.height,rx:Math.min(parseFloat(cs.borderTopLeftRadius)||0,r.height/2),fill:cs.backgroundColor});
+          var bt=parseFloat(cs.borderTopWidth),bb=parseFloat(cs.borderBottomWidth);
+          if(bt>0&&cs.borderTopStyle!=='none')add('rect',{x:r.left,y:r.top,width:r.width,height:bt,fill:cs.borderTopColor});
+          if(bb>0&&cs.borderBottomStyle!=='none')add('rect',{x:r.left,y:r.bottom-bb,width:r.width,height:bb,fill:cs.borderBottomColor});});
+        var tw=document.createTreeWalker(st,NodeFilter.SHOW_TEXT),n;
+        while((n=tw.nextNode())){var el=n.parentElement,cs=getComputedStyle(el);if(!el.getClientRects().length)continue;
+          var fs=parseFloat(cs.fontSize);cv.font=cs.fontWeight+' '+fs+'px '+cs.fontFamily;var m=cv.measureText('Hg'),asc=m.fontBoundingBoxAscent||fs*.9,desc=m.fontBoundingBoxDescent||fs*.25;
+          var u=el.closest('u,.u');var re=/\S+/g,mm;
+          while((mm=re.exec(n.data))){var rg=document.createRange();rg.setStart(n,mm.index);rg.setEnd(n,mm.index+mm[0].length);var rs=rg.getClientRects();if(!rs.length)continue;
+            var r=rs[0],by=r.top+(r.height-(asc+desc))/2+asc;
+            var t=add('text',{x:r.left,y:by,fill:cs.color,'font-size':fs,'font-family':cs.fontFamily,'font-weight':cs.fontWeight,'letter-spacing':cs.letterSpacing==='normal'?0:cs.letterSpacing});t.textContent=cs.textTransform==='uppercase'?mm[0].toUpperCase():mm[0];
+            if(u)add('rect',{x:r.left,y:by+fs*.11,width:r.width,height:Math.max(1,fs*.03),fill:cs.color});}}
+        return sv;
+      }
+      // dickste Stelle im Strich des C (Canvas) → Ursprung und Startvergrößerung, damit das Blau am Anfang den ganzen Bildschirm füllt
+      function origin(W,H){
+        var cc=st.querySelector('.cc'),b=cc.getBoundingClientRect(),cs=getComputedStyle(cc),big=240,c=document.createElement('canvas'),g=c.getContext('2d');
+        var font='400 '+big+'px '+cs.fontFamily;g.font=font;var m=g.measureText('C'),asc=m.fontBoundingBoxAscent||big*.9,desc=m.fontBoundingBoxDescent||big*.25;
+        var w=Math.ceil(m.width)+4,h=Math.ceil(asc+desc)+4;c.width=w;c.height=h;g.font=font;g.fillText('C',2,2+asc);
+        // Summenfeld der gefüllten Pixel: so lässt sich für jeden Punkt schnell prüfen, ob ein Rechteck ganz im Strich liegt
+        var a=g.getImageData(0,0,w,h).data,P=new Int32Array((w+1)*(h+1)),x,y;
+        for(y=0;y<h;y++)for(x=0;x<w;x++)P[(y+1)*(w+1)+x+1]=(a[(y*w+x)*4+3]>200?1:0)+P[y*(w+1)+x+1]+P[(y+1)*(w+1)+x]-P[y*(w+1)+x];
+        function full(x0,y0,x1,y1){x0=Math.floor(x0);y0=Math.floor(y0);x1=Math.ceil(x1);y1=Math.ceil(y1);if(x0<0||y0<0||x1>w||y1>h)return false;
+          return P[y1*(w+1)+x1]-P[y0*(w+1)+x1]-P[y1*(w+1)+x0]+P[y0*(w+1)+x0]===(x1-x0)*(y1-y0);}
+        var sx=b.width/(w-4),sy=b.height/(asc+desc),best=null;
+        // Kandidaten im Strich; für jeden die kleinste Vergrößerung S, bei der der ganze Bildschirm im Strich liegt (Binärsuche)
+        for(y=2;y<h-2;y+=2)for(x=2;x<w-2;x+=2){if(!full(x-1,y-1,x+1,y+1))continue;
+          var px=b.left+(x-2)*sx,py=b.top+(y-2)*sy,lo=1,hi=4000,k;
+          if(!full(x-px/hi/sx,y-py/hi/sy,x+(W-px)/hi/sx,y+(H-py)/hi/sy))continue;
+          for(k=0;k<30;k++){var m2=Math.sqrt(lo*hi);if(full(x-px/m2/sx,y-py/m2/sy,x+(W-px)/m2/sx,y+(H-py)/m2/sy))hi=m2;else lo=m2;}
+          if(!best||hi<best.n)best={n:hi,x:px,y:py};}
+        return {x:best.x,y:best.y,S:best.n*1.15};
+      }
+      function run(sv,o,W,H,from,to){
+        return new Promise(function(res){var t0=performance.now(),flip=false;
+          (function f(){var q=Math.min(1,(performance.now()-t0)/ZD),v=from+(to-from)*q,sc=Math.pow(o.S,1-ease(v));
+            sv.setAttribute('viewBox',(o.x-o.x/sc).toFixed(3)+' '+(o.y-o.y/sc).toFixed(3)+' '+(W/sc).toFixed(3)+' '+(H/sc).toFixed(3));
+            if(mk&&!flip&&(to>from?v>.4:v<.6)){flip=true;mk.classList.toggle('onb',to<from);}
+            if(q<1)requestAnimationFrame(f);else res();})();});
+      }
+      window.wmZoom=function(to,y0,done){
+        var h=intro.offsetHeight,down=to>=h-1&&y0<h-1,up=to===0&&y0>=h-2;if(!down&&!up)return false;
+        window.wmZooming=true;if(mk)mk.classList.add('zt');
+        (async function(){try{
+          var W=innerWidth,H=innerHeight,cov,sv,o;
+          if(down){
+            intro.classList.add('zfade');await wait(420);
+            cov=document.createElement('div');cov.className='zcov';document.body.appendChild(cov);jump(h);await new Promise(requestAnimationFrame);
+            W=innerWidth;H=innerHeight;o=origin(W,H);sv=vec(W,H);document.body.appendChild(sv);
+            sv.setAttribute('viewBox',(o.x-o.x/o.S)+' '+(o.y-o.y/o.S)+' '+(W/o.S)+' '+(H/o.S));cov.remove();
+            await run(sv,o,W,H,0,1);sv.remove();intro.classList.remove('zfade');if(mk)mk.classList.remove('onb');
+          }else{
+            jump(h);await new Promise(requestAnimationFrame);o=origin(W,H);sv=vec(W,H);sv.setAttribute('viewBox','0 0 '+W+' '+H);document.body.appendChild(sv);
+            await run(sv,o,W,H,1,0);
+            cov=document.createElement('div');cov.className='zcov';document.body.appendChild(cov);sv.remove();intro.classList.add('zfade');
+            jump(0);if(mk)mk.classList.add('onb');await new Promise(requestAnimationFrame);cov.remove();await wait(30);intro.classList.remove('zfade');
+          }
+        }catch(e){document.querySelectorAll('.zvec,.zcov').forEach(function(x){x.remove();});intro.classList.remove('zfade');jump(to);}
+        window.wmZooming=false;if(mk)mk.classList.remove('zt');done();})();
+        return true;
+      };
     })();
   </script>
   <script src="assets/kw-snap.js"></script>
