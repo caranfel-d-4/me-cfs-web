@@ -212,3 +212,17 @@ html .rv .pv-dots i.ex{background:#ec6a61}
 html .rv .pstat .pn .k{color:#ec6a61}
 html .rv .pstat .d i{background:#ec6a61;border-radius:50%}
 }
+/* 10.12.2026: Personenseiten am Computer wie am Handy (m1111.js baut sie jetzt auf allen Breiten um) */
+@media (min-width:900px){
+html .cols.person .hsub,html .cols.person figcaption{display:none!important}
+html .cols.person .head .pv-sub{margin:14px 0 0;font-size:18px;line-height:1.35;letter-spacing:0;text-transform:none}
+html .cols.person>.pic{margin-top:40px!important}
+html .cols.person>.acc{grid-column:1/-1;grid-row:3;margin-top:40px}
+html .pv-sl{position:relative;display:grid;aspect-ratio:3/2;max-height:76vh;background:#181715;cursor:pointer;user-select:none;-webkit-user-select:none;outline-offset:-3px}
+html .pv-sl img{grid-area:1/1;width:100%;height:100%;object-fit:cover;display:block;visibility:hidden;-webkit-user-drag:none}
+html .pv-sl img.on{visibility:visible}
+html .pv-ct{align-self:flex-end;margin:0 0 6px;padding:6px 0 6px 12px;min-height:32px;border:0;background:none;font:inherit;line-height:1.2;cursor:pointer}
+html .pv-ct span{color:#181715}
+html .pv-nx{right:12px;bottom:12px;width:56px;height:56px}
+html .pic>.credit{margin:8px 0 0!important}
+}

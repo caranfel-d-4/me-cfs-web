@@ -1,18 +1,7 @@
-/* Handy-Feinschliff 11.11.2026: baut einzelne Seiten am Handy um (Projekt-/Personenseiten, Tabellen, Kopfzeilen-Punkte, News). Nur bis 899 px; ohne JavaScript bleibt die bisherige Seite. */
+/* 10.12.2026 (ihr Wunsch): Personenseiten am Computer wie am Handy – zwei Fotos als Diashow (wischen/klicken, Zähler, weißer Pfeil),
+   Fotonachweis unter dem Foto, Story und In their own words als Ausklapptabellen. Vorher nur bis 899 px im Block oben. */
 (function(){
-if(innerWidth>899)return;
 function run(){
- // Startseite: „Impact so far“ → „Impact“
- var g=document.querySelector('.b3 .sent .kw .g');if(g)g.remove();
- // Kopfzeile mit Punkten
- var sib=document.querySelector('.sib'),hd=document.querySelector('.sub-hd');
- if(sib&&hd){var nav=document.createElement('nav');nav.className='pv-nav';nav.setAttribute('aria-label',sib.getAttribute('aria-label')||'');
-  sib.querySelectorAll('a:not(.sib-up)').forEach(function(a){var b=document.createElement('a');b.href=a.href;b.setAttribute('aria-label',a.textContent);if(a.hasAttribute('aria-current'))b.setAttribute('aria-current','page');nav.appendChild(b);});
-  hd.appendChild(nav);}
- // Projektseite PQ-A
- var cur=sib&&sib.querySelector('[aria-current]');
- var proj=document.querySelector('.cols.proj .head .big');
- if(proj&&cur&&/^[0-9]{3}$/.test(cur.textContent.trim())){var p=document.createElement('p');p.className='big pv-num';p.textContent=cur.textContent.trim();proj.parentNode.insertBefore(p,proj);p.style.margin='0';}
  // Personen PE-A
  var per=document.querySelector('.cols.person');
  if(per){
@@ -69,6 +58,26 @@ function run(){
   [].slice.call(per.children).forEach(function(c){if(c!==pic&&!c.classList.contains('head'))c.remove();});
   per.appendChild(acc);
  }
+}
+/* sofort, damit der Handy-Block danach die Striche bis zum Rand ziehen kann */
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+})();
+/* Handy-Feinschliff 11.11.2026: baut einzelne Seiten am Handy um (Projekt-/Personenseiten, Tabellen, Kopfzeilen-Punkte, News). Nur bis 899 px; ohne JavaScript bleibt die bisherige Seite. */
+(function(){
+if(innerWidth>899)return;
+function run(){
+ // Startseite: „Impact so far“ → „Impact“
+ var g=document.querySelector('.b3 .sent .kw .g');if(g)g.remove();
+ // Kopfzeile mit Punkten
+ var sib=document.querySelector('.sib'),hd=document.querySelector('.sub-hd');
+ if(sib&&hd){var nav=document.createElement('nav');nav.className='pv-nav';nav.setAttribute('aria-label',sib.getAttribute('aria-label')||'');
+  sib.querySelectorAll('a:not(.sib-up)').forEach(function(a){var b=document.createElement('a');b.href=a.href;b.setAttribute('aria-label',a.textContent);if(a.hasAttribute('aria-current'))b.setAttribute('aria-current','page');nav.appendChild(b);});
+  hd.appendChild(nav);}
+ // Projektseite PQ-A
+ var cur=sib&&sib.querySelector('[aria-current]');
+ var proj=document.querySelector('.cols.proj .head .big');
+ if(proj&&cur&&/^[0-9]{3}$/.test(cur.textContent.trim())){var p=document.createElement('p');p.className='big pv-num';p.textContent=cur.textContent.trim();proj.parentNode.insertBefore(p,proj);p.style.margin='0';}
+ // Personen PE-A: seit 10.12.2026 eigener Block weiter unten (Handy und Computer)
  // Resources: News-Knopf seit 09.12.2026 in assets/news.js (Handy und Computer)
  // Striche von Rand zu Rand
  document.querySelectorAll('.acc,.rl,.ins,.lv-t,.steps,.how,.cont,.sites,.wish,.sel,.tl,.gh,.list').forEach(function(el){
