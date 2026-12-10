@@ -251,3 +251,26 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  function run(){/* 09.12.: Grafik F2 trägt die Überschrift wieder, nichts mehr entfernen */}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(run,200);});else setTimeout(run,200);
 })();
+/* 10.12.2026: patients/ am Computer mit den Handy-Grafiken (Jury als Punkttabelle, What patients added als Kreise).
+   Anders als am Handy bleiben Call-Name, „chair“ und Institution stehen (am Computer geht kein Text verloren). */
+(function(){
+ if(innerWidth<=899)return;
+ function run(){
+  var seats=document.querySelector('.seats');
+  if(seats){
+   var cols=[].map.call(seats.querySelectorAll('.col'),function(c){return {d:c.querySelector('.jh b').textContent,c:c.querySelector('.jh span').textContent,m:[].map.call(c.querySelectorAll('li>span'),function(s){return s.firstChild.textContent.replace(', chair','').trim();})};});
+   var info={};seats.querySelectorAll('li>span').forEach(function(s){var a=s.querySelector('a.pl'),n=s.firstChild.textContent.replace(', chair','').trim();if(info[n])return;var i=s.querySelector('i');info[n]={h:a?a.getAttribute('href'):'',ch:/, chair/.test(s.textContent),inst:i?i.textContent:''};});
+   var names=[];cols.forEach(function(c){c.m.forEach(function(n){if(names.indexOf(n)<0)names.push(n);});});
+   var ex='Keith Geraghty';names=names.filter(function(n){return n!==ex;}).concat([ex]);
+   var mx=document.createElement('div');mx.className='pv-mx dk-mx';
+   var h='<span class="h"></span>'+cols.map(function(c){return '<span class="h"><b>'+c.d+'</b><small>'+c.c+'</small></span>';}).join('');
+   names.forEach(function(n){var f=info[n]||{};var nm=f.h?'<a class="pl" href="'+f.h+'" target="_blank" rel="noopener">'+n+'</a>':n;
+    h+='<span class="nm'+(n===ex?' ex':'')+'"><span>'+nm+(f.ch?', chair':'')+'</span><small>'+f.inst+'</small></span>'+cols.map(function(c){return '<span class="c'+(n===ex?' ex':'')+'">'+(c.m.indexOf(n)>=0?'<i class="dt"></i>':'<i class="no"></i>')+'</span>';}).join('');});
+   mx.innerHTML=h;seats.replaceWith(mx);
+   var cap=document.querySelector('.seat-cap');if(cap)cap.innerHTML='<span style="color:#005b94">●</span> sat in this jury meeting · <span style="color:#ec6a61">●</span> expert by experience · WWTF’s international jury';
+  }
+  var rv=document.querySelector('figure.rv .dots');
+  if(rv){var g=document.createElement('div');g.className='pv-dots';rv.querySelectorAll('span').forEach(function(s){var i=document.createElement('i');if(s.classList.contains('ex'))i.className='ex';g.appendChild(i);});rv.replaceWith(g);}
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
+})();

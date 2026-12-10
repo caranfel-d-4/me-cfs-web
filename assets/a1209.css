@@ -189,3 +189,26 @@ html .ri .n{display:none!important}
 html .ri{grid-template-columns:minmax(0,1fr)!important}
 html .ri>*{grid-column:1!important}
 }
+/* 10.12.2026: Computer an Handy angeglichen.
+   1) Links im Text (.op) nicht mehr als umrandete Pille (sub.css), sondern unterstrichen wie am Handy; beim Zeigen dunkelblau. */
+html a.op{border:0!important;border-radius:0!important;padding:0!important;background:none!important;box-shadow:none!important;color:inherit!important;white-space:normal!important}
+html a.op:hover,html a.op:focus-visible{color:#005b94!important;background:none!important}
+/* 2) patients/: Jury-Punkttabelle und Kreise wie am Handy (m1111.js baut sie auch am Computer) */
+@media (min-width:900px){
+html .pv-mx.dk-mx{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,140px);align-items:stretch;margin-top:12px;border-top:0}
+html .dk-mx>*{border-bottom:1px solid #181715;display:flex;align-items:center;min-height:56px;box-sizing:border-box;padding:8px 0}
+html .dk-mx>.h{flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;gap:2px;padding:0 0 10px}
+html .dk-mx>.h b{font-weight:400;font-size:18px;line-height:1.15;color:#181715}
+html .dk-mx>.h small{font-size:15px;line-height:1.2;color:#4c4c4b}
+html .dk-mx .nm{flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;font-size:18px;line-height:1.2;color:#181715}
+html .dk-mx .nm small{font-size:15px;color:#4c4c4b}
+html .dk-mx .c{justify-content:center}
+html .dk-mx .dt{width:18px;height:18px;border-radius:99px;background:#005b94;display:block}
+html .dk-mx .ex .dt{background:#ec6a61}
+html .dk-mx .no{width:8px;height:1px;background:#9d9d9c;display:block}
+html .rv .pv-dots{display:grid;grid-template-columns:repeat(10,minmax(0,1fr))!important;gap:10px!important;max-width:440px!important;margin:14px 0 10px}
+html .rv .pv-dots i{display:block;aspect-ratio:1;border-radius:99px;background:#005b94}
+html .rv .pv-dots i.ex{background:#ec6a61}
+html .rv .pstat .pn .k{color:#ec6a61}
+html .rv .pstat .d i{background:#ec6a61;border-radius:50%}
+}
