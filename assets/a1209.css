@@ -236,3 +236,9 @@ html .cols.person>.pic>.credit{margin-top:8px!important}
 @media (min-width:900px){html .cols.person>.pic{margin-top:0!important}html .cols.person>.pic>.pv-ct{margin-right:0}}
 /* 10.12.2026: Calm Mode ohne Erscheinungseffekte – Scrollpfeil der Startseite zeichnet sich nicht, er steht einfach da */
 html.calm .scroll-cue .d,html.calm .scroll-cue .h{animation:none!important;stroke-dashoffset:0!important}
+/* 10.12.2026: Zitate auf den Personenseiten (in der Ausklappzeile) wie auf vienna/; oben kein Extraabstand, die Zeile hat ihren eigenen */
+html .ac-b>.zq{margin-top:4px!important;margin-bottom:8px}
+html .ac-b>.zq>p{margin:0 0 12px!important}
+/* 10.12.2026: Diashow am Computer – Fotos ragten bei max-height:76vh unten aus dem Rahmen und verdeckten die Ausklappzeilen */
+html .pv-sl{overflow:hidden}
+html .pv-sl img{min-height:0}

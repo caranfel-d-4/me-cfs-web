@@ -16,7 +16,8 @@ function run(){
   var hh=per.querySelector('.head');if(hh&&facts.length)hh.appendChild(sub);
   // 10.12.2026: Überschriften ohne Geschlecht (vorher His/Her story, aus dem Namen geraten)
   row('Story',story.map(function(p){return '<p>'+p.innerHTML+'</p>';}).join(''));
-  if(quote)row(fam?'In the family’s words':'In their own words','<p>'+quote.querySelector('p').innerHTML+'</p><p>'+((quote.querySelector('cite')||{}).textContent||'')+'</p>');
+  // 10.12.2026: Zitat im selben Format wie auf vienna/ (grünes Zeichen, 22/28 px, Quelle klein und grau), nicht als Fließtext
+  if(quote)row(fam?'In the family’s words':'In their own words','<blockquote class="zq"><span class="zq-m" aria-hidden="true">“</span>'+[].map.call(quote.querySelectorAll('p'),function(p){return '<p>'+p.innerHTML+'</p>';}).join('')+'<cite>'+((quote.querySelector('cite')||{}).textContent||'')+'</cite></blockquote>');
   var pic=per.querySelector('.pic');
   var name=(per.querySelector('.big')||{}).textContent||'';
   // PC + Moodboard 12.04 S. 3 (09.12.2026): zwei Fotos quadratisch und randlos, wischen oder antippen zum Weiterblättern; Ausschnitt je Foto
