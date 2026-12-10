@@ -16,19 +16,20 @@ function run(){
  // Personen PE-A
  var per=document.querySelector('.cols.person');
  if(per){
-  var name=(per.querySelector('.big')||{}).textContent||'';var his=/Martin/.test(name);
-  var facts=[].map.call(per.querySelectorAll('.hsub>span:not(.sr)'),function(s){return s.textContent;});
+    var facts=[].map.call(per.querySelectorAll('.hsub>span:not(.sr)'),function(s){return s.textContent;});
   var quote=per.querySelector('blockquote');
   var story=[].filter.call(per.querySelectorAll('p.lead'),function(p){return !p.closest('blockquote');});
-  var fam=quote&&/her father|her mother|family/i.test(quote.textContent);
+  var fam=quote&&/father|mother|parent|family/i.test(quote.textContent);
   var acc=document.createElement('div');acc.className='acc';
   function row(t,html){var d=document.createElement('details');d.innerHTML='<summary>'+t+'</summary><div class="ac-b">'+html+'</div>';acc.appendChild(d);}
   // PC 09.12.2026: Untertitel wie B unter dem Namen (Alter · seit), statt „At a glance“
   var sub=document.createElement('p');sub.className='pv-sub';sub.textContent=facts.slice(0,2).join(' · ');
   var hh=per.querySelector('.head');if(hh&&facts.length)hh.appendChild(sub);
-  row(his?'His story':'Her story',story.map(function(p){return '<p>'+p.innerHTML+'</p>';}).join(''));
-  if(quote)row(fam?'In her family’s words':(his?'In his words':'In her words'),'<p>'+quote.querySelector('p').innerHTML+'</p><p>'+((quote.querySelector('cite')||{}).textContent||'')+'</p>');
+  // 10.12.2026: Überschriften ohne Geschlecht (vorher His/Her story, aus dem Namen geraten)
+  row('Story',story.map(function(p){return '<p>'+p.innerHTML+'</p>';}).join(''));
+  if(quote)row(fam?'In the family’s words':'In their own words','<p>'+quote.querySelector('p').innerHTML+'</p><p>'+((quote.querySelector('cite')||{}).textContent||'')+'</p>');
   var pic=per.querySelector('.pic');
+  var name=(per.querySelector('.big')||{}).textContent||'';
   // PC + Moodboard 12.04 S. 3 (09.12.2026): zwei Fotos quadratisch und randlos, wischen oder antippen zum Weiterblättern; Ausschnitt je Foto
   var SL={Carmen:[['carmen-mirror','80%'],['carmen-bath','85%']],Mila:[['mila','40%'],['mila-lift','75%']],Martin:[['martin','40%'],['martin-basketball','15%']]};
   var key=/Carmen/.test(name)?'Carmen':/Martin/.test(name)?'Martin':'Mila',set=SL[key];
