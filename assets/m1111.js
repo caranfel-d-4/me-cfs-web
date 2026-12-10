@@ -199,15 +199,15 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   return {cap:top+(asc-cap),base:bot-desc};}
  function eq(){
   var logo=document.querySelector('.wwtf-mark'),s=document.querySelector('.stage .sent.b1'),lh=document.querySelector('.stage .lh'),b3s=document.querySelector('.stage .b3 .sent'),rb=document.querySelector('.stage .rb');
-  if(!logo||!s||!lh||!b3s||!rb)return;
-  [s,lh,b3s,rb].forEach(function(e){e.style.marginTop='0px';});
+  if(!logo||!s||!lh||!b3s)return;
+  [s,lh,b3s].concat(rb?[rb]:[]).forEach(function(e){e.style.marginTop='0px';});
   // Einstieg (09.12.): das Zeichen steht dort fest oben; zum Messen kurz an seinen Platz über dem Satz setzen
   var pinned=document.documentElement.classList.contains('has-intro')&&!logo.classList.contains('past');if(pinned)logo.classList.add('past');
   var list=document.querySelector('.stage .list');
   var a=G-(box(s).cap-logo.getBoundingClientRect().bottom);s.style.marginTop=a+'px';
   var b=G-(box(lh).cap-box(s).base);lh.style.marginTop=b+'px';
   var c=G-(box(b3s).cap-list.getBoundingClientRect().bottom);b3s.style.marginTop=c+'px';
-  var d=G-(rb.getBoundingClientRect().top-box(b3s).base);rb.style.marginTop=d+'px';
+  if(rb){var d=G-(rb.getBoundingClientRect().top-box(b3s).base);rb.style.marginTop=d+'px';} // seit 10.12. ohne Resources-Knopf auf der Startseite
   if(pinned)logo.classList.toggle('past',scrollY>=(document.querySelector('.intro')||{offsetHeight:0}).offsetHeight-1);
  }
  function later(){requestAnimationFrame(function(){requestAnimationFrame(eq);});}

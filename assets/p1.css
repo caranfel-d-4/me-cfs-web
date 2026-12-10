@@ -162,3 +162,6 @@ html div.total .d{font-size:13px!important;line-height:1.3!important;color:#4c4c
 @media (min-width:900px){html div.total .d{font-size:15px!important}}
 .fnet+.total{margin-top:48px}
 .total+dl.meta{margin-top:32px}
+
+/* 10.12.2026: Fußstreifen am Handy mindestens 13 px (unsere kleinste Schriftgröße), vorher 11.5 px */
+@media (max-width:899px){.fwrap .foot{font-size:13px}}
