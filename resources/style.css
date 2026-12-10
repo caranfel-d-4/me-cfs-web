@@ -146,6 +146,3 @@ main+.ff{border-top:1px solid var(--wire-soft,#e4e4e3)}
   .pv-nw .pv-ar{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;display:inline-block;vertical-align:middle;flex:none}
   .pv-nw .pv-ar.ur{transform:rotate(-45deg)}
 }
-
-/* 10.12.2026 (ihr Wunsch): Untertitel der Linkliste (Art · Sprache, z. B. „fact sheet · EN“) weglassen */
-html .ri>.m{display:none!important}
