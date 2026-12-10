@@ -63,6 +63,8 @@ function run(){
    tr.appendChild(nx);setTimeout(function(){nx.classList.add('on');},2000);
    // Zähler 1/2 seit 09.12.2026 rechts über dem Foto
    pic.innerHTML='';pic.appendChild(ct);pic.appendChild(tr);
+   // 10.12.2026 (ihr Wunsch): Fotonachweis direkt unter dem Foto statt am Seitenende
+   var cr=document.querySelector('main>.credit');if(cr)pic.appendChild(cr);
   }
   [].slice.call(per.children).forEach(function(c){if(c!==pic&&!c.classList.contains('head'))c.remove();});
   per.appendChild(acc);
@@ -95,8 +97,7 @@ function run(){
  // Consolidation-Projekte wie die 7 Projekte
  if(/\/call\/00[34]\//.test(path)){
   var acc=document.querySelector('.cols.proj .acc');
-  if(acc){var ds=acc.querySelectorAll('details');var per=ds[1]&&ds[1].querySelector('.ac-b p').innerHTML,fun=ds[2]&&ds[2].querySelector('.ac-b p').innerHTML;
-   if(ds[1]&&ds[2]){ds[1].querySelector('summary').textContent='Period & funding';ds[1].querySelector('.ac-b p').innerHTML=per+'<br>'+fun;ds[2].remove();}}
+  // 10.12.2026: „Period & funding“ steht jetzt im HTML zusammen wie bei den 2024-Projekten, hier nichts mehr zusammenlegen
   var cur=document.querySelector('.sib [aria-current]');var h=document.querySelector('.cols.proj .head h1.big');
   // Große Projektnummer über dem Titel seit 04.12.2026 entfernt: Nummern sind intern (Audit 04.12.)
  }
@@ -104,7 +105,8 @@ function run(){
  var ppl=document.querySelector('ol.ins.ppl');
  if(ppl){var info={'Mila Hermisson':'Age 23 · ME/CFS since 2018','Carmen Rinnhofer':'Age 31 · ME/CFS since 2022','Martin Privec':'Age 32 · ME/CFS since 2017'};
   var tab=document.createElement('div');tab.className='pv-tab';var i=0;
-  ppl.querySelectorAll('a').forEach(function(a){i++;tab.appendChild(row(null,a.textContent,info[a.textContent]||'',ARR,a.getAttribute('href')));});
+  // 10.12.2026 (ihr Wunsch): ohne Unterzeile – Untertitel in Tabellen nur auf Startseite und resources/
+  ppl.querySelectorAll('a').forEach(function(a){i++;tab.appendChild(row(null,a.textContent,'',ARR,a.getAttribute('href')));});
   ppl.replaceWith(tab);}
  // vienna/: Legende als Tabelle mit +
  var sites=document.querySelector('ul.sites');
@@ -218,7 +220,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   var made=[];
   // biobank/: Collect · Store · Share als Ausklapptabelle 01–03
   var how=document.querySelector('ul.how');
-  if(how){var t=tab();var i=0;how.querySelectorAll('li').forEach(function(li){i++;var n=li.querySelector('.n');var txt=n.nextElementSibling;t.appendChild(det(two(i),n.textContent,'<p>'+txt.innerHTML+'</p>'));});how.replaceWith(t);made.push(t);}
+  if(how){var t=tab();var i=0;how.querySelectorAll('li').forEach(function(li){i++;var n=li.querySelector('.n');var txt=n.nextElementSibling;t.appendChild(det(null,n.textContent,'<p>'+txt.innerHTML+'</p>'));});how.replaceWith(t);made.push(t);}
   // fellowships/: Eckdaten als Zeilen (Wert = Titel, Bezeichnung = Unterzeile)
   var meta=document.querySelector('dl.meta:not(.one)');
   if(meta&&/\/fellowships\//.test(location.pathname)){var t2=tab();meta.querySelectorAll('div').forEach(function(d){t2.appendChild(row(null,d.querySelector('dd').innerHTML,d.querySelector('dt').textContent));});meta.replaceWith(t2);t2.style.marginTop='48px';made.push(t2);}

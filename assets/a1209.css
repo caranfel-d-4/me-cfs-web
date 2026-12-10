@@ -154,3 +154,33 @@ html .rv .pstat .d i{background:#ec6a61}
 
 /* 09.12. spät (ihr Wunsch): Punkte in „One seat, from the start“ so groß wie in „What patients added“ (Textbreite − 9 Lücken à 8 px, durch 10) */
 @media (max-width:899px){html main figure i.dt{width:calc((100vw - 2*var(--pad) - 72px)/10)!important;height:calc((100vw - 2*var(--pad) - 72px)/10)!important}}
+
+/* Handy-Audit 10.12.2026, ihre Auswahl: keine eigenen Größen mehr. Große Zahlen 44 px (in dicht beschrifteten Grafiken 28 px = Zwischentitel),
+   Texte und Beschriftungen in Grafiken im Fließtextformat (18 px, #181715). Quellen und Fotonachweis bleiben 13 px #4c4c4b. */
+@media (max-width:899px){
+/* Personenseiten: Alter · seit in Fließtextfarbe; Fotozähler und Fotonachweis */
+html .cols.person .head .pv-sub{color:#181715!important}
+html .pv-ct{font-size:18px!important;color:#4c4c4b!important}
+html .pic>.credit{margin:8px var(--pad) 0!important;font-size:13px!important;line-height:1.3!important;color:#4c4c4b}
+/* Quellenhinweis mecfs/ wie alle Quellen 13 px */
+html .src-note{font-size:13px!important;line-height:1.3!important;color:#4c4c4b}
+/* patients/: Jury-Daten im Fließtextformat, Spalten dafür 64 px (70 bricht lange Namen um) */
+html .pv-mx .h{font-size:18px!important;color:#181715!important}
+html .pv-mx{grid-template-columns:minmax(0,1fr) 64px 64px calc(64px + var(--pad))!important}
+/* Beschriftung unter großen Zahlen und Summen */
+html .pstat .d,html body div.total .d{font-size:18px!important;line-height:1.35!important;color:#181715!important}
+/* Legenden und Beschriftungen von Grafiken in Fließtextfarbe (nur das bewusst Hellgraue bleibt hell) */
+html .seat-cap,html .vmap figcaption,html .vmap figcaption span,html .pdots figcaption,html figure .tl,html .vleg .vs{color:#181715!important}
+html svg[data-fit] text.nm,html svg[data-fit] text.yl,html svg[data-fit] text.nw,html svg[data-fit] text.sb,html svg[data-fit] text.tx,html .map text{fill:#181715!important;letter-spacing:0!important}
+/* große Zahlen in Grafiken: 37.5 × auf bioban/ 44 px wie Summen; Beträge im money/-Zeitstrahl 28 px (44 px würden sich dort überlappen) */
+html svg[data-fit]{--tx:44px!important}
+html svg[data-fit] .amb{font-size:calc(28px*var(--k,1))!important}
+/* vienna/-Legende: Zeilen 56 px wie alle Tabellen (zweizeilige dürfen höher sein) */
+html .vleg li{padding-top:3px!important;padding-bottom:4px!important;row-gap:0!important}
+/* fellowships/002: zwei Absätze 16 px wie überall (vorher 14) */
+html .cols.proj .body .lead+.lead{margin-top:16px}
+/* resources/: ohne Nummern */
+html .ri .n{display:none!important}
+html .ri{grid-template-columns:minmax(0,1fr)!important}
+html .ri>*{grid-column:1!important}
+}

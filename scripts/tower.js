@@ -12,10 +12,10 @@ const P = [ // Call 2024, von unten nach oben
 ];
 const C = [ // Consolidation Call 2026, von unten nach oben; from = Projekt aus dem Call 2024, auf dem es aufbaut
   // seit 04.12.2026 steht im Turm der Projektname (t), nicht die Person (ac)
-  {nr:'003', ac:'Wielscher', t:'Rare variants and epigenome', eur:999169, from:'002'},
-  {nr:'004', ac:'Haider', t:'Treatment response', eur:999930, from:'018'}
+  {nr:'003', ac:'Wielscher', t:'REVEAL-ME', eur:999169, from:'002'},
+  {nr:'004', ac:'Haider', t:'ME-RESET', eur:999930, from:'018'}
 ];
-const eur = n => '€ ' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+const eur = n => '€\u00a0' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
 const TOT = P.reduce((a, p) => a + p.eur, 0), CTOT = C.reduce((a, p) => a + p.eur, 0);
 const f1 = v => +v.toFixed(1);
 const TXT = [
