@@ -242,3 +242,5 @@ html .ac-b>.zq>p{margin:0 0 12px!important}
 /* 10.12.2026: Diashow am Computer – Fotos ragten bei max-height:76vh unten aus dem Rahmen und verdeckten die Ausklappzeilen */
 html .pv-sl{overflow:hidden}
 html .pv-sl img{min-height:0}
+/* 10.12.2026 (ihr Wunsch): patients/ „13/41“ ganz schwarz, auch die 13 (vorher Koralle) */
+html .rv .pstat .pn,html .rv .pstat .pn.n1,html .rv .pstat .pn .k{color:#181715!important}
