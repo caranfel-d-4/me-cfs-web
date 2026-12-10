@@ -241,3 +241,19 @@ html .pv-sl{overflow:hidden}
 html .pv-sl img{min-height:0}
 /* 10.12.2026 (ihr Wunsch): patients/ „13/41“ ganz schwarz, auch die 13 (vorher Koralle) */
 html .rv .pstat .pn,html .rv .pstat .pn.n1,html .rv .pstat .pn .k{color:#181715!important}
+
+/* 10.12.2026 (ihr Wunsch: Computer nach der aktuellen Handyfassung): Handy-Audit 10.12. auch am Computer –
+   Schrift in Grafiken, Legenden und unter großen Zahlen im Fließtextformat (18 px, #181715), statt 13–15 px grau.
+   Quellen und Fotonachweis bleiben klein (15 px #4c4c4b). Anordnung der Grafiken unverändert. */
+@media (min-width:900px){
+html svg[data-fit]{--ts:18px!important;--tl:18px!important}
+html svg[data-fit] text.nm,html svg[data-fit] text.yl,html svg[data-fit] text.nw,html svg[data-fit] text.sb,html svg[data-fit] text.tx,html .map text{fill:#181715!important;letter-spacing:0!important}
+html .pstat .d,html body div.total .d{font-size:18px!important;line-height:1.35!important;color:#181715!important}
+html .seat-cap,html .vmap figcaption,html .vmap figcaption span,html .pdots figcaption,html figure .tl,html figure figcaption.tl{font-size:18px!important;line-height:1.35!important;letter-spacing:0!important;color:#181715!important}
+}
+/* 10.12.2026: mecfs/ Personenliste am Computer wie am Handy – ganze Zeile ist der Link, gerader Pfeil → rechts (interne Links) */
+@media (min-width:900px){
+html .ins.ppl li{display:block;padding:0}
+html .ins.ppl a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:.34em 0 .18em}
+html .ins.ppl a::after{content:"";flex:none;width:24px;height:24px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h16M14 6l6 6-6 6'/%3E%3C/svg%3E");mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h16M14 6l6 6-6 6'/%3E%3C/svg%3E");-webkit-mask-size:100% 100%;mask-size:100% 100%}
+}
