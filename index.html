@@ -7,7 +7,7 @@
   <meta name="robots" content="noindex, nofollow">
   <title>ME/CFS research in Vienna</title>
   <link rel="preload" href="assets/fonts/source-sans-3-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/p1.css?v=8">
+  <link rel="stylesheet" href="assets/p1.css?v=9">
   <script src="assets/calm.js?v=2"></script>
   <script src="assets/vt.js?v=4"></script>
   <style>
@@ -66,12 +66,8 @@
     @media (min-width:900px){.foot{font-size:max(13px,calc(13.5*var(--u)))}}
     .foot .fb{line-height:1.9}
     .foot .fb .nw{white-space:nowrap}
-    /* 10.12.2026 (ihr Wunsch): auf der Startseite keine Sticky-Fußzeile mehr; sie kommt normal am Ende und ist schmal */
     /* ohne Abstand direkt unter dem ersten Bildschirm: so bleibt keine Kante der weißen Fläche als grauer Strich sichtbar (Safari) */
-    html body>main+.fwrap{height:auto;clip-path:none;margin-top:0}
-    html body>main+.fwrap .fin2{height:auto;top:0}
-    html body>main+.fwrap .foot{position:static;height:auto;padding:14px var(--pad) calc(14px + env(safe-area-inset-bottom))}
-    @media (min-width:900px){html body>main+.fwrap .foot{padding:calc(16*var(--u)) var(--pad)}}
+    html body>main+.fwrap{margin-top:0}
     .logo-btn{display:inline-block;vertical-align:middle;margin:0 .1em 0 .3em;line-height:0;border-radius:99px;overflow:hidden}
     .logo-btn svg{display:block;height:2.2em;width:auto;aspect-ratio:170.1/63.8}
     .logo-btn .lg-bg{fill:#008fd3;transition:fill 160ms cubic-bezier(.4,0,.2,1)}

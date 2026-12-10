@@ -129,20 +129,15 @@ html.calm .kw,html.calm .kw .u{transition:none}
 html.calm .scroll-cue .d,html.calm .scroll-cue .h{animation:none;stroke-dashoffset:0}
 html.calm .rb,html.calm .sub-hd .sb-res,html.calm .logo-btn .lg-bg,html.calm .wm-btn{transition-duration:.45s!important}
 
-/* Sticky Footer auf allen Seiten (09.12.2026, nach „sticky-footer“ von Olivier Larose): die Fußzeile liegt unter der Seite und wird
-   ans Ende aufgedeckt. Aufbau wie im Tutorial: Hülle .fwrap in Fußzeilenhöhe mit clip-path, darin .fin2 (100vh + Höhe), Fußzeile sticky unten.
-   WWTF-Dunkelblau mit weißer Schrift (WWTF-Grau #9d9d9c hätte mit weißer Schrift zu wenig Kontrast). Auf den Unterseiten schließt sie
-   direkt an die dunkelblaue Satzleiste an; eine feine helle Linie trennt beide. Oben groß der Titel der Website, unten Funded by. */
-.fwrap{--fh:72px;position:relative;height:var(--fh);margin-top:80px;clip-path:polygon(0% 0,100% 0%,100% 100%,0 100%)}
-@media (min-width:900px){.fwrap{--fh:80px;margin-top:calc(120*var(--u))}}
+/* Fußzeile (seit 09.12.2026): WWTF-Dunkelblau mit weißer Schrift, Funded by / co-funded by. Auf den Unterseiten direkt unter der
+   dunkelblauen Satzleiste; eine feine helle Linie trennt beide. Bis 10.12. als Sticky Footer (wurde aufgedeckt). */
+/* 10.12.2026 (ihr Wunsch): kein Aufdecken mehr. Die Fußzeile ist überall ein normaler schmaler dunkelblauer Streifen am Ende der Seite (wie auf der Startseite) */
+.fwrap{position:relative;margin-top:80px}
+@media (min-width:900px){.fwrap{margin-top:calc(120*var(--u))}}
 .sbar+.fwrap{margin-top:0}
-/* 09.12.: Fußzeile niedriger (72/80 px). Seiten ohne Satzleiste (Startseite, Resources): so hoch wie Satzleiste + Fußzeile der Unterseiten,
-   damit die dunkelblaue Fläche überall gleich wirkt (Satzleiste: Zeile 33 px + 2 × 7u bzw. 8u) */
-main+.fwrap{--fh:calc(72px + 33px + 14*var(--u))}
-@media (min-width:900px){main+.fwrap{--fh:calc(80px + 33px + 16*var(--u))}}
-.fwrap .fin2{position:relative;height:calc(100vh + var(--fh));top:-100vh}
-.fwrap .foot{position:sticky;top:calc(100vh - var(--fh));height:var(--fh);box-sizing:border-box;margin:0;border:0;display:flex;flex-direction:column;justify-content:center;gap:24px;padding:0 var(--pad) env(safe-area-inset-bottom);background:#005b94;color:#fff;font-size:max(11.5px,calc(11.5*var(--u)))}
-@media (min-width:900px){.fwrap .foot{flex-direction:column;justify-content:center;padding:0 var(--pad);font-size:max(13px,calc(13.5*var(--u)))}}
+.fwrap .fin2{position:relative}
+.fwrap .foot{position:static;box-sizing:border-box;margin:0;border:0;display:flex;flex-direction:column;justify-content:center;gap:24px;padding:14px var(--pad) calc(14px + env(safe-area-inset-bottom));background:#005b94;color:#fff;font-size:max(11.5px,calc(11.5*var(--u)))}
+@media (min-width:900px){.fwrap .foot{flex-direction:column;justify-content:center;padding:calc(16*var(--u)) var(--pad);font-size:max(13px,calc(13.5*var(--u)))}}
 .sbar+.fwrap .foot{border-top:1px solid rgba(255,255,255,.28)}
 .fwrap .ft{margin:0;font-size:44px;line-height:1.02;letter-spacing:-.02em;text-transform:none;color:#fff}
 @media (min-width:900px){.fwrap .ft{font-size:clamp(44px,4.6vw,80px);letter-spacing:-.012em}}
