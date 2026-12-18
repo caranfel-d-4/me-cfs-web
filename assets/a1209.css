@@ -257,3 +257,26 @@ html .ins.ppl li{display:block;padding:0}
 html .ins.ppl a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:.34em 0 .18em}
 html .ins.ppl a::after{content:"";flex:none;width:24px;height:24px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h16M14 6l6 6-6 6'/%3E%3C/svg%3E");mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h16M14 6l6 6-6 6'/%3E%3C/svg%3E");-webkit-mask-size:100% 100%;mask-size:100% 100%}
 }
+
+/* 18.12.2026 Canvas „WMEW Computer wie Handy“: Computer übersichtlicher wie am Handy. Text läuft weiter bis zum Seitenende (ihr Wunsch, keine schmale Textspalte). */
+@media (min-width:900px){
+/* Zwischentitel einheitlich 36 px (mecfs/ „Find out more…“ war 18) */
+html .side h2.cap{font-size:36px!important;line-height:1.15!important;margin:96px 0 16px!important;letter-spacing:0!important}
+/* Tabellenzeilen wie am Handy: mind. 56 px, Schrift 20 px */
+html .ins.ppl a{min-height:56px;font-size:20px!important;box-sizing:border-box;padding-top:12px!important;padding-bottom:12px!important}
+html .ri:not(.nws){min-height:56px!important;align-items:baseline;align-content:center;box-sizing:border-box}
+html .ri:not(.nws) .t{font-size:20px!important}
+html .ri:not(.nws) .n{font-size:15px!important}
+html .acc summary,html details>summary{min-height:56px;box-sizing:border-box;align-items:center}
+/* mecfs/ (2b): Punktmatrix links, Zahlen, Absatz und Quelle rechts daneben; Einleitung über beide Spalten */
+html .body:has(>figure.pdots){display:grid!important;grid-template-columns:minmax(0,560px) minmax(0,1fr);column-gap:64px;align-items:start}
+html .body:has(>figure.pdots)>.lead{grid-column:1/-1}
+html .body>figure.pdots{display:contents}
+html .body>figure.pdots>.g{grid-column:1;grid-row:span 3;margin-top:24px}
+html .body>figure.pdots>.pstat{grid-column:2;margin-top:24px}
+html .body>figure.pdots~.lead,html .body>figure.pdots~.src-note{grid-column:2}
+}
+/* Impact: Zitate im Feld im Format von vienna/ (.zq), etwas kleiner, damit das Feld die Kreise wenig verdeckt */
+html .im-p .zq{margin:4px 0 0!important}
+html .im-p .zq>.zq-m{font-size:96px!important}
+html .im-p .zq>p{font-size:22px!important;margin:0 0 6px!important}

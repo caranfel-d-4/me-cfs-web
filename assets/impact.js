@@ -3,9 +3,17 @@
   var im=document.querySelector('.im');if(!im)return;
   var fs=im.querySelectorAll('.im-f button'),cs=im.querySelectorAll('.im-g button'),p=document.querySelector('.im-p');
   var K=p.querySelector('.k'),T=p.querySelector('.t'),X=p.querySelector('.x'),G=p.querySelector('.go'),GL=G.querySelector('span');
+  /* 18.12.2026: Zitate („…“ Quelle) im Feld wie auf vienna/ als blockquote.zq (grünes „, Text, Quelle grau) */
+  function zq(x){
+    var q=X.nextElementSibling&&X.nextElementSibling.classList.contains('zq')?X.nextElementSibling:null;
+    var m=/^\u201c([\s\S]+)\u201d\s*(.*)$/.exec(x);
+    if(!m){if(q)q.remove();X.hidden=false;return;}
+    if(!q){q=document.createElement('blockquote');q.className='zq';q.innerHTML='<span class="zq-m" aria-hidden="true">\u201c</span><p></p><cite></cite>';X.after(q);}
+    q.querySelector('p').textContent=m[1];q.querySelector('cite').textContent=m[2];X.hidden=true;
+  }
   function pick(c){
     cs.forEach(function(b){b.setAttribute('aria-pressed',b===c?'true':'false');});
-    K.textContent=c.dataset.k;T.textContent=c.textContent;X.textContent=c.dataset.x;
+    K.textContent=c.dataset.k;T.textContent=c.textContent;X.textContent=c.dataset.x;zq(c.dataset.x||'');
     if(c.dataset.h){G.href=c.dataset.h;GL.textContent=c.dataset.g;G.hidden=false;}else{G.hidden=true;}
   }
   cs.forEach(function(b){b.addEventListener('click',function(){pick(b);});});
